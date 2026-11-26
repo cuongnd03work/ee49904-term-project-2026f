@@ -1,0 +1,49 @@
+trace,testbed,rtt_ms,policy,steps,mean_ms,p50_ms,p95_ms,p99_ms,total_sum_s,mean_eff_bw_mbps,splits_used
+report_car_0001.csv,scenario,5.0,fix:input,468,1511.669,153.078,2205.142,48312.964,707.4612,35.76,{'input': 468}
+report_car_0001.csv,scenario,5.0,fix:features0_2,468,2023.42,213.249,2947.396,64380.942,946.9607,35.76,{'features0_2': 468}
+report_car_0001.csv,scenario,5.0,fix:features2_4,468,818.796,137.575,1166.515,24285.752,383.1965,35.76,{'features2_4': 468}
+report_car_0001.csv,scenario,5.0,fix:features4_7,468,520.235,234.148,666.264,10375.493,243.47,35.76,{'features4_7': 468}
+report_car_0001.csv,scenario,5.0,fix:features7_13,468,529.075,327.659,631.885,7467.541,247.6072,35.76,{'features7_13': 468}
+report_car_0001.csv,scenario,5.0,fix:features13_17,468,1515.753,1088.547,1733.815,16232.332,709.3726,35.76,{'features13_17': 468}
+report_car_0001.csv,scenario,5.0,fix:all_local,468,1069.47,1069.47,1069.47,1069.47,500.5119,0.0,{'all_local': 468}
+report_car_0001.csv,scenario,5.0,oracle,468,198.732,137.575,631.885,1069.47,93.0068,36.78,"{'features2_4': 252, 'features4_7': 38, 'input': 149, 'all_local': 13, 'features7_13': 16}"
+report_car_0001.csv,scenario,20.0,fix:input,468,1526.669,168.078,2220.142,48327.964,714.4812,35.76,{'input': 468}
+report_car_0001.csv,scenario,20.0,fix:features0_2,468,2038.42,228.249,2962.396,64395.942,953.9807,35.76,{'features0_2': 468}
+report_car_0001.csv,scenario,20.0,fix:features2_4,468,833.796,152.575,1181.515,24300.752,390.2165,35.76,{'features2_4': 468}
+report_car_0001.csv,scenario,20.0,fix:features4_7,468,535.235,249.148,681.264,10390.493,250.49,35.76,{'features4_7': 468}
+report_car_0001.csv,scenario,20.0,fix:features7_13,468,544.075,342.659,646.885,7482.541,254.6272,35.76,{'features7_13': 468}
+report_car_0001.csv,scenario,20.0,fix:features13_17,468,1530.753,1103.547,1748.815,16247.332,716.3926,35.76,{'features13_17': 468}
+report_car_0001.csv,scenario,20.0,fix:all_local,468,1069.47,1069.47,1069.47,1069.47,500.5119,0.0,{'all_local': 468}
+report_car_0001.csv,scenario,20.0,oracle,468,213.284,152.575,646.885,1069.47,99.8169,36.86,"{'features2_4': 252, 'features4_7': 38, 'input': 149, 'all_local': 14, 'features7_13': 15}"
+report_car_0001.csv,scenario,50.0,fix:input,468,1556.669,198.078,2250.142,48357.964,728.5212,35.76,{'input': 468}
+report_car_0001.csv,scenario,50.0,fix:features0_2,468,2068.42,258.249,2992.396,64425.942,968.0207,35.76,{'features0_2': 468}
+report_car_0001.csv,scenario,50.0,fix:features2_4,468,863.796,182.575,1211.515,24330.752,404.2565,35.76,{'features2_4': 468}
+report_car_0001.csv,scenario,50.0,fix:features4_7,468,565.235,279.148,711.264,10420.493,264.53,35.76,{'features4_7': 468}
+report_car_0001.csv,scenario,50.0,fix:features7_13,468,574.075,372.659,676.885,7512.541,268.6672,35.76,{'features7_13': 468}
+report_car_0001.csv,scenario,50.0,fix:features13_17,468,1560.753,1133.547,1778.815,16277.332,730.4326,35.76,{'features13_17': 468}
+report_car_0001.csv,scenario,50.0,fix:all_local,468,1069.47,1069.47,1069.47,1069.47,500.5119,0.0,{'all_local': 468}
+report_car_0001.csv,scenario,50.0,oracle,468,242.327,182.575,676.885,1069.47,113.4092,36.94,"{'features2_4': 252, 'features4_7': 38, 'input': 149, 'all_local': 15, 'features7_13': 14}"
+random_0_100_10k.csv,scenario,5.0,fix:input,10000,339.788,103.517,877.767,4516.211,3397.8833,50.08,{'input': 10000}
+random_0_100_10k.csv,scenario,5.0,fix:features0_2,10000,462.019,147.215,1178.816,6026.638,4620.1944,50.08,{'features0_2': 10000}
+random_0_100_10k.csv,scenario,5.0,fix:features2_4,10000,231.195,112.725,500.947,2325.323,2311.9519,50.08,{'features2_4': 10000}
+random_0_100_10k.csv,scenario,5.0,fix:features4_7,10000,273.464,223.711,386.75,1152.921,2734.6437,50.08,{'features4_7': 10000}
+random_0_100_10k.csv,scenario,5.0,fix:features7_13,10000,355.339,320.311,435.097,974.51,3553.3949,50.08,{'features7_13': 10000}
+random_0_100_10k.csv,scenario,5.0,fix:features13_17,10000,1147.258,1072.963,1316.424,2460.526,11472.5769,50.08,{'features13_17': 10000}
+random_0_100_10k.csv,scenario,5.0,fix:all_local,10000,1069.47,1069.47,1069.47,1069.47,10694.698,0.0,{'all_local': 10000}
+random_0_100_10k.csv,scenario,5.0,oracle,10000,150.372,103.517,386.75,974.51,1503.7238,50.48,"{'input': 5801, 'features7_13': 173, 'features2_4': 3210, 'features4_7': 735, 'all_local': 81}"
+random_0_100_10k.csv,scenario,20.0,fix:input,10000,354.788,118.517,892.767,4531.211,3547.8833,50.08,{'input': 10000}
+random_0_100_10k.csv,scenario,20.0,fix:features0_2,10000,477.019,162.215,1193.816,6041.638,4770.1944,50.08,{'features0_2': 10000}
+random_0_100_10k.csv,scenario,20.0,fix:features2_4,10000,246.195,127.725,515.947,2340.323,2461.9519,50.08,{'features2_4': 10000}
+random_0_100_10k.csv,scenario,20.0,fix:features4_7,10000,288.464,238.711,401.75,1167.921,2884.6437,50.08,{'features4_7': 10000}
+random_0_100_10k.csv,scenario,20.0,fix:features7_13,10000,370.339,335.311,450.097,989.51,3703.3949,50.08,{'features7_13': 10000}
+random_0_100_10k.csv,scenario,20.0,fix:features13_17,10000,1162.258,1087.963,1331.424,2475.526,11622.5769,50.08,{'features13_17': 10000}
+random_0_100_10k.csv,scenario,20.0,fix:all_local,10000,1069.47,1069.47,1069.47,1069.47,10694.698,0.0,{'all_local': 10000}
+random_0_100_10k.csv,scenario,20.0,oracle,10000,165.247,118.517,401.75,989.51,1652.469,50.5,"{'input': 5801, 'features7_13': 168, 'features2_4': 3210, 'features4_7': 735, 'all_local': 86}"
+random_0_100_10k.csv,scenario,50.0,fix:input,10000,384.788,148.517,922.767,4561.211,3847.8833,50.08,{'input': 10000}
+random_0_100_10k.csv,scenario,50.0,fix:features0_2,10000,507.019,192.215,1223.816,6071.638,5070.1944,50.08,{'features0_2': 10000}
+random_0_100_10k.csv,scenario,50.0,fix:features2_4,10000,276.195,157.725,545.947,2370.323,2761.9519,50.08,{'features2_4': 10000}
+random_0_100_10k.csv,scenario,50.0,fix:features4_7,10000,318.464,268.711,431.75,1197.921,3184.6437,50.08,{'features4_7': 10000}
+random_0_100_10k.csv,scenario,50.0,fix:features7_13,10000,400.339,365.311,480.097,1019.51,4003.3949,50.08,{'features7_13': 10000}
+random_0_100_10k.csv,scenario,50.0,fix:features13_17,10000,1192.258,1117.963,1361.424,2505.526,11922.5769,50.08,{'features13_17': 10000}
+random_0_100_10k.csv,scenario,50.0,fix:all_local,10000,1069.47,1069.47,1069.47,1069.47,10694.698,0.0,{'all_local': 10000}
+random_0_100_10k.csv,scenario,50.0,oracle,10000,194.987,148.517,431.75,1019.51,1949.8672,50.52,"{'input': 5801, 'features7_13': 165, 'features2_4': 3210, 'features4_7': 735, 'all_local': 89}"

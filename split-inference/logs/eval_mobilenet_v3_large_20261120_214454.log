@@ -1,0 +1,29 @@
+=== Trace Evaluation (20261120_214454) ===
+Traces: report_car_0004.csv (50 steps)
+Model: mobilenet_v3_large | Layout: NCHW
+RTTs: [20.0] ms | Mode: both | Testbed: live (1.0x/1.0x)
+
+[1] Profiling all split points on live harness...
+  split               tx_bytes    dev_ms    ser_ms  deser_ms  remote_ms
+  input                603,823      0.02      0.31      0.35      50.09
+  features0_2          804,527      0.53      0.36      0.42      54.20
+  features2_4          302,767      2.71      0.26      0.29      42.11
+  features4_7          127,151      8.04      0.14      0.20      34.63
+  features7_13          89,519     12.15      0.13      0.18      30.44
+  features13_17        189,871     42.58      0.19      0.24       0.31
+  all_local                  0     42.25      0.00      0.00       0.00
+
+============================================================
+DATASET: report_car_0004.csv | mode=car (50 steps)
+============================================================
+
+[2] Testbed=LIVE (1.0x/1.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               412.68    363.52    754.60   1250.39     20.63     19.7  {'input': 50}
+  fix:features0_2         521.48    447.19    974.12   1631.00     26.07     19.7  {'features0_2': 50}
+  fix:features2_4         249.64    224.35    429.44    674.25     12.48     19.3  {'features2_4': 50}
+  fix:features4_7         148.41    136.76    232.33    339.70      7.42     18.3  {'features4_7': 50}
+  fix:features7_13        121.97    111.80    184.45    266.39      6.10     19.2  {'features7_13': 50}
+  fix:features13_17       185.02    165.27    293.35    450.06      9.25     18.8  {'features13_17': 50}
+  fix:all_local            42.98     43.05     43.48     51.84      2.15      0.0  {'all_local': 50}
+  oracle                   42.86     43.00     43.39     44.09      2.14      0.0  {'all_local': 50}

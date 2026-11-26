@@ -1,0 +1,273 @@
+=== Trace Evaluation (20261120_180250) ===
+Traces: report_bicycle_0002.csv (500 steps), report_bus_0003.csv (500 steps), report_car_0004.csv (500 steps), report_foot_0002.csv (500 steps), report_train_0003.csv (500 steps), report_tram_0002.csv (500 steps), random_0_100_10k.csv (500 steps)
+Model: mobilenet_v3_large | Layout: NCHW
+RTTs: [5.0, 20.0, 50.0] ms | Mode: both | Testbed: scenario (25.0x/40.0x)
+
+[1] Profiling all split points on live harness...
+  split               tx_bytes    dev_ms    ser_ms  deser_ms  remote_ms
+  input                603,823      0.01      0.25      0.30      49.41
+  features0_2          804,527      0.46      0.29      0.37      55.71
+  features2_4          302,767      2.24      0.15      0.20      40.93
+  features4_7          127,151      7.80      0.12      0.20      33.85
+  features7_13          89,519     11.82      0.11      0.15      30.34
+  features13_17        189,871     41.40      0.15      0.20       0.21
+  all_local                  0     42.61      0.00      0.00       0.00
+
+============================================================
+DATASET: report_bicycle_0002.csv | mode=bicycle (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1918.76    224.50   2033.95  48312.95    959.38     24.9  {'input': 500}
+  fix:features0_2        2565.60    308.19   2719.09  64380.70   1282.80     24.9  {'features0_2': 500}
+  fix:features2_4        1020.85    171.32   1078.61  24283.67    510.42     24.9  {'features2_4': 500}
+  fix:features4_7         603.70    246.93    627.96  10373.23    301.85     24.9  {'features4_7': 500}
+  fix:features7_13        584.89    333.71    601.96   7463.00    292.44     24.9  {'features7_13': 500}
+  fix:features13_17      1641.38   1108.63   1677.60  16229.95    820.69     24.9  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  239.83    171.32    601.96   1065.19    119.92     25.7  {'all_local': 17, 'features2_4': 329, 'features4_7': 68, 'features7_13': 18, 'input': 68}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1933.76    239.50   2048.95  48327.95    966.88     24.9  {'input': 500}
+  fix:features0_2        2580.60    323.19   2734.09  64395.70   1290.30     24.9  {'features0_2': 500}
+  fix:features2_4        1035.85    186.32   1093.61  24298.67    517.92     24.9  {'features2_4': 500}
+  fix:features4_7         618.70    261.93    642.96  10388.23    309.35     24.9  {'features4_7': 500}
+  fix:features7_13        599.89    348.71    616.96   7478.00    299.94     24.9  {'features7_13': 500}
+  fix:features13_17      1656.38   1123.63   1692.60  16244.95    828.19     24.9  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  254.32    186.32    616.96   1065.19    127.16     25.7  {'all_local': 17, 'features2_4': 329, 'features4_7': 68, 'features7_13': 18, 'input': 68}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1963.76    269.50   2078.95  48357.95    981.88     24.9  {'input': 500}
+  fix:features0_2        2610.60    353.19   2764.09  64425.70   1305.30     24.9  {'features0_2': 500}
+  fix:features2_4        1065.85    216.32   1123.61  24328.67    532.92     24.9  {'features2_4': 500}
+  fix:features4_7         648.70    291.93    672.96  10418.23    324.35     24.9  {'features4_7': 500}
+  fix:features7_13        629.89    378.71    646.96   7508.00    314.94     24.9  {'features7_13': 500}
+  fix:features13_17      1686.38   1153.63   1722.60  16274.95    843.19     24.9  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  283.30    216.32    646.96   1065.19    141.65     25.7  {'all_local': 17, 'features2_4': 329, 'features4_7': 68, 'features7_13': 18, 'input': 68}
+
+============================================================
+DATASET: report_bus_0003.csv | mode=bus (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1807.61    249.55   2241.42  48312.95    903.80     20.2  {'input': 500}
+  fix:features0_2        2417.51    341.57   2995.51  64380.70   1208.75     20.2  {'features0_2': 500}
+  fix:features2_4         965.11    183.88   1182.63  24283.67    482.56     20.2  {'features2_4': 500}
+  fix:features4_7         580.30    252.21    671.65  10373.23    290.15     20.2  {'features4_7': 500}
+  fix:features7_13        568.41    337.42    632.72   7463.00    284.20     20.2  {'features7_13': 500}
+  fix:features13_17      1606.43   1116.50   1742.84  16229.95    803.22     20.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  253.20    183.88    632.72   1065.19    126.60     20.9  {'features2_4': 372, 'input': 21, 'features4_7': 73, 'features7_13': 16, 'all_local': 18}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1822.61    264.55   2256.42  48327.95    911.30     20.2  {'input': 500}
+  fix:features0_2        2432.51    356.57   3010.51  64395.70   1216.25     20.2  {'features0_2': 500}
+  fix:features2_4         980.11    198.88   1197.63  24298.67    490.06     20.2  {'features2_4': 500}
+  fix:features4_7         595.30    267.21    686.65  10388.23    297.65     20.2  {'features4_7': 500}
+  fix:features7_13        583.41    352.42    647.72   7478.00    291.70     20.2  {'features7_13': 500}
+  fix:features13_17      1621.43   1131.50   1757.84  16244.95    810.72     20.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  267.65    198.88    647.72   1065.19    133.82     21.0  {'features2_4': 372, 'input': 21, 'features4_7': 73, 'features7_13': 15, 'all_local': 19}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1852.61    294.55   2286.42  48357.95    926.30     20.2  {'input': 500}
+  fix:features0_2        2462.51    386.57   3040.51  64425.70   1231.25     20.2  {'features0_2': 500}
+  fix:features2_4        1010.11    228.88   1227.63  24328.67    505.06     20.2  {'features2_4': 500}
+  fix:features4_7         625.30    297.21    716.65  10418.23    312.65     20.2  {'features4_7': 500}
+  fix:features7_13        613.41    382.42    677.72   7508.00    306.70     20.2  {'features7_13': 500}
+  fix:features13_17      1651.43   1161.50   1787.84  16274.95    825.72     20.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  296.51    228.88    677.72   1065.19    148.25     21.0  {'features2_4': 372, 'input': 21, 'features4_7': 73, 'features7_13': 15, 'all_local': 19}
+
+============================================================
+DATASET: report_car_0004.csv | mode=car (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               504.42    191.99    471.79    939.31    252.21     30.3  {'input': 500}
+  fix:features0_2         681.16    264.88    637.68   1260.59    340.58     30.3  {'features0_2': 500}
+  fix:features2_4         311.68    155.02    295.31    529.73    155.84     30.3  {'features2_4': 500}
+  fix:features4_7         305.88    240.09    299.01    397.45    152.94     30.3  {'features4_7': 500}
+  fix:features7_13        375.21    328.89    370.37    439.68    187.60     30.3  {'features7_13': 500}
+  fix:features13_17      1196.65   1098.40   1186.39   1333.40    598.32     30.3  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  168.30    155.02    295.31    397.45     84.15     30.5  {'features2_4': 372, 'input': 104, 'features4_7': 21, 'all_local': 3}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               519.42    206.99    486.79    954.31    259.71     30.3  {'input': 500}
+  fix:features0_2         696.16    279.88    652.68   1275.59    348.08     30.3  {'features0_2': 500}
+  fix:features2_4         326.68    170.02    310.31    544.73    163.34     30.3  {'features2_4': 500}
+  fix:features4_7         320.88    255.09    314.01    412.45    160.44     30.3  {'features4_7': 500}
+  fix:features7_13        390.21    343.89    385.37    454.68    195.10     30.3  {'features7_13': 500}
+  fix:features13_17      1211.65   1113.40   1201.39   1348.40    605.82     30.3  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  183.21    170.02    310.31    412.45     91.61     30.5  {'features2_4': 372, 'input': 104, 'features4_7': 21, 'all_local': 3}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               549.42    236.99    516.79    984.31    274.71     30.3  {'input': 500}
+  fix:features0_2         726.16    309.88    682.68   1305.59    363.08     30.3  {'features0_2': 500}
+  fix:features2_4         356.68    200.02    340.31    574.73    178.34     30.3  {'features2_4': 500}
+  fix:features4_7         350.88    285.09    344.01    442.45    175.44     30.3  {'features4_7': 500}
+  fix:features7_13        420.21    373.89    415.37    484.68    210.10     30.3  {'features7_13': 500}
+  fix:features13_17      1241.65   1143.40   1231.39   1378.40    620.82     30.3  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  213.03    200.02    340.31    442.45    106.52     30.5  {'features2_4': 372, 'input': 104, 'features4_7': 21, 'all_local': 3}
+
+============================================================
+DATASET: report_foot_0002.csv | mode=foot (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1385.93    256.82   1341.60  48312.95    692.97     20.1  {'input': 500}
+  fix:features0_2        1855.67    351.26   1796.60  64380.70    927.84     20.1  {'features0_2': 500}
+  fix:features2_4         753.68    187.52    731.45  24283.67    376.84     20.1  {'features2_4': 500}
+  fix:features4_7         491.50    253.74    482.17  10373.23    245.75     20.1  {'features4_7': 500}
+  fix:features7_13        505.89    338.50    499.32   7463.00    252.95     20.1  {'features7_13': 500}
+  fix:features13_17      1473.84   1118.79   1459.89  16229.95    736.92     20.1  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  247.75    187.52    482.17   1065.19    123.87     20.7  {'features4_7': 90, 'features2_4': 372, 'all_local': 13, 'input': 17, 'features7_13': 8}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1400.93    271.82   1356.60  48327.95    700.47     20.1  {'input': 500}
+  fix:features0_2        1870.67    366.26   1811.60  64395.70    935.34     20.1  {'features0_2': 500}
+  fix:features2_4         768.68    202.52    746.45  24298.67    384.34     20.1  {'features2_4': 500}
+  fix:features4_7         506.50    268.74    497.17  10388.23    253.25     20.1  {'features4_7': 500}
+  fix:features7_13        520.89    353.50    514.32   7478.00    260.45     20.1  {'features7_13': 500}
+  fix:features13_17      1488.84   1133.79   1474.89  16244.95    744.42     20.1  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  262.36    202.52    497.17   1065.19    131.18     20.7  {'features4_7': 90, 'features2_4': 372, 'all_local': 13, 'input': 17, 'features7_13': 8}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              1430.93    301.82   1386.60  48357.95    715.47     20.1  {'input': 500}
+  fix:features0_2        1900.67    396.26   1841.60  64425.70    950.34     20.1  {'features0_2': 500}
+  fix:features2_4         798.68    232.52    776.45  24328.67    399.34     20.1  {'features2_4': 500}
+  fix:features4_7         536.50    298.74    527.17  10418.23    268.25     20.1  {'features4_7': 500}
+  fix:features7_13        550.89    383.50    544.32   7508.00    275.45     20.1  {'features7_13': 500}
+  fix:features13_17      1518.84   1163.79   1504.89  16274.95    759.42     20.1  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  291.58    232.52    527.17   1065.19    145.79     20.7  {'features4_7': 90, 'features2_4': 372, 'all_local': 13, 'input': 17, 'features7_13': 8}
+
+============================================================
+DATASET: report_train_0003.csv | mode=train (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              3967.97    239.56  48312.95  48312.95   1983.99     21.6  {'input': 500}
+  fix:features0_2        5295.95    328.26  64380.70  64380.70   2647.98     21.6  {'features0_2': 500}
+  fix:features2_4        2048.36    178.87  24283.67  24283.67   1024.18     21.6  {'features2_4': 500}
+  fix:features4_7        1035.22    250.10  10373.23  10373.23    517.61     21.6  {'features4_7': 500}
+  fix:features7_13        888.69    335.94   7463.00   7463.00    444.34     21.6  {'features7_13': 500}
+  fix:features13_17      2285.75   1113.36  16229.95  16229.95   1142.88     21.6  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  294.81    178.87   1065.19   1065.19    147.41     24.1  {'features4_7': 61, 'features2_4': 338, 'input': 39, 'all_local': 52, 'features7_13': 10}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              3982.97    254.56  48327.95  48327.95   1991.49     21.6  {'input': 500}
+  fix:features0_2        5310.95    343.26  64395.70  64395.70   2655.48     21.6  {'features0_2': 500}
+  fix:features2_4        2063.36    193.87  24298.67  24298.67   1031.68     21.6  {'features2_4': 500}
+  fix:features4_7        1050.22    265.10  10388.23  10388.23    525.11     21.6  {'features4_7': 500}
+  fix:features7_13        903.69    350.94   7478.00   7478.00    451.84     21.6  {'features7_13': 500}
+  fix:features13_17      2300.75   1128.36  16244.95  16244.95   1150.38     21.6  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  308.22    193.87   1065.19   1065.19    154.11     24.2  {'features4_7': 61, 'features2_4': 338, 'input': 39, 'all_local': 53, 'features7_13': 9}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              4012.97    284.56  48357.95  48357.95   2006.49     21.6  {'input': 500}
+  fix:features0_2        5340.95    373.26  64425.70  64425.70   2670.48     21.6  {'features0_2': 500}
+  fix:features2_4        2093.36    223.87  24328.67  24328.67   1046.68     21.6  {'features2_4': 500}
+  fix:features4_7        1080.22    295.10  10418.23  10418.23    540.11     21.6  {'features4_7': 500}
+  fix:features7_13        933.69    380.94   7508.00   7508.00    466.84     21.6  {'features7_13': 500}
+  fix:features13_17      2330.75   1158.36  16274.95  16274.95   1165.38     21.6  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  335.04    223.87   1065.19   1065.19    167.52     24.2  {'features4_7': 61, 'features2_4': 338, 'input': 39, 'all_local': 53, 'features7_13': 9}
+
+============================================================
+DATASET: report_tram_0002.csv | mode=tram (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              4120.97    365.47  48312.95  48312.95   2060.48     15.2  {'input': 500}
+  fix:features0_2        5499.80    496.02  64380.70  64380.70   2749.90     15.2  {'features0_2': 500}
+  fix:features2_4        2125.07    242.00  24283.67  24283.67   1062.54     15.2  {'features2_4': 500}
+  fix:features4_7        1067.44    276.62  10373.23  10373.23    533.72     15.2  {'features4_7': 500}
+  fix:features7_13        911.37    354.61   7463.00   7463.00    455.69     15.2  {'features7_13': 500}
+  fix:features13_17      2333.86   1152.95  16229.95  16229.95   1166.93     15.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  341.20    242.00   1065.19   1065.19    170.60     16.8  {'features4_7': 135, 'features2_4': 286, 'input': 14, 'all_local': 49, 'features7_13': 16}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              4135.97    380.47  48327.95  48327.95   2067.98     15.2  {'input': 500}
+  fix:features0_2        5514.80    511.02  64395.70  64395.70   2757.40     15.2  {'features0_2': 500}
+  fix:features2_4        2140.07    257.00  24298.67  24298.67   1070.04     15.2  {'features2_4': 500}
+  fix:features4_7        1082.44    291.62  10388.23  10388.23    541.22     15.2  {'features4_7': 500}
+  fix:features7_13        926.37    369.61   7478.00   7478.00    463.19     15.2  {'features7_13': 500}
+  fix:features13_17      2348.86   1167.95  16244.95  16244.95   1174.43     15.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  354.73    257.00   1065.19   1065.19    177.37     16.8  {'features4_7': 135, 'features2_4': 286, 'input': 14, 'all_local': 49, 'features7_13': 16}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input              4165.97    410.47  48357.95  48357.95   2082.98     15.2  {'input': 500}
+  fix:features0_2        5544.80    541.02  64425.70  64425.70   2772.40     15.2  {'features0_2': 500}
+  fix:features2_4        2170.07    287.00  24328.67  24328.67   1085.04     15.2  {'features2_4': 500}
+  fix:features4_7        1112.44    321.62  10418.23  10418.23    556.22     15.2  {'features4_7': 500}
+  fix:features7_13        956.37    399.61   7508.00   7508.00    478.19     15.2  {'features7_13': 500}
+  fix:features13_17      2378.86   1197.95  16274.95  16274.95   1189.43     15.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  381.79    287.00   1065.19   1065.19    190.90     16.8  {'features4_7': 135, 'features2_4': 286, 'input': 14, 'all_local': 49, 'features7_13': 16}
+
+============================================================
+DATASET: random_0_100_10k.csv | mode=random (500 steps)
+============================================================
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               447.57    103.08    817.92   7018.11    223.78     50.2  {'input': 500}
+  fix:features0_2         605.41    146.41   1098.86   9359.93    302.70     50.2  {'features0_2': 500}
+  fix:features2_4         283.17    110.43    468.87   3577.75    141.58     50.2  {'features2_4': 500}
+  fix:features4_7         293.91    221.36    371.89   1677.51    146.95     50.2  {'features4_7': 500}
+  fix:features7_13        366.78    315.70    421.68   1340.88    183.39     50.2  {'features7_13': 500}
+  fix:features13_17      1178.77   1070.44   1295.23   3244.86    589.38     50.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  151.98    103.08    371.89   1065.19     75.99     51.0  {'input': 275, 'features7_13': 9, 'features2_4': 177, 'features4_7': 31, 'all_local': 8}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               462.57    118.08    832.92   7033.11    231.28     50.2  {'input': 500}
+  fix:features0_2         620.41    161.41   1113.86   9374.93    310.20     50.2  {'features0_2': 500}
+  fix:features2_4         298.17    125.43    483.87   3592.75    149.08     50.2  {'features2_4': 500}
+  fix:features4_7         308.91    236.36    386.89   1692.51    154.45     50.2  {'features4_7': 500}
+  fix:features7_13        381.78    330.70    436.68   1355.88    190.89     50.2  {'features7_13': 500}
+  fix:features13_17      1193.77   1085.44   1310.23   3259.86    596.88     50.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  166.74    118.08    386.89   1065.19     83.37     51.0  {'input': 275, 'features7_13': 9, 'features2_4': 177, 'features4_7': 31, 'all_local': 8}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               492.57    148.08    862.92   7063.11    246.28     50.2  {'input': 500}
+  fix:features0_2         650.41    191.41   1143.86   9404.93    325.20     50.2  {'features0_2': 500}
+  fix:features2_4         328.17    155.43    513.87   3622.75    164.08     50.2  {'features2_4': 500}
+  fix:features4_7         338.91    266.36    416.89   1722.51    169.45     50.2  {'features4_7': 500}
+  fix:features7_13        411.78    360.70    466.68   1385.88    205.89     50.2  {'features7_13': 500}
+  fix:features13_17      1223.77   1115.44   1340.23   3289.86    611.88     50.2  {'features13_17': 500}
+  fix:all_local          1065.19   1065.19   1065.19   1065.19    532.60      0.0  {'all_local': 500}
+  oracle                  196.26    148.08    416.89   1065.19     98.13     51.0  {'input': 275, 'features7_13': 9, 'features2_4': 177, 'features4_7': 31, 'all_local': 8}

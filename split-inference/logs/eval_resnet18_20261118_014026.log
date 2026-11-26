@@ -1,0 +1,46 @@
+=== Trace Evaluation (20261118_014026) ===
+Trace: report_car_0001.csv (50 steps) | Model: resnet18 | Layout: NCHW
+RTTs: [5.0, 20.0, 50.0] ms | Mode: both | Testbed: scenario (25.0x/40.0x)
+
+[1] Profiling all split points on live harness...
+  split               tx_bytes    dev_ms    ser_ms  deser_ms  remote_ms
+  input                603,813      0.01      0.42      0.80      21.91
+  stem                 804,517      2.87      0.55      0.78      17.65
+  layer1               804,517      5.45      0.52      0.98      16.73
+  layer2               403,109      8.30      0.35      1.05      13.86
+  layer3               202,405      7.41      0.21      0.28       2.81
+  layer4               102,053      8.35      0.16      0.22       0.09
+  all_local                  0      6.58      0.00      0.00       0.00
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=5.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               213.19    140.09    340.53   1567.89     10.66     34.1  {'input': 50}
+  fix:stem                352.97    255.57    522.64   2157.97     17.65     34.1  {'stem': 50}
+  fix:layer1              417.66    320.26    587.32   2222.66     20.88     34.1  {'layer1': 50}
+  fix:layer2              351.89    303.09    436.90   1256.30     17.59     34.1  {'layer2': 50}
+  fix:layer3              259.80    235.30    302.49    713.91     12.99     34.1  {'layer3': 50}
+  fix:layer4              248.85    236.49    270.37    477.81     12.44     34.1  {'layer4': 50}
+  fix:all_local           164.39    164.39    164.39    164.39      8.22      0.0  {'all_local': 50}
+  oracle                  138.99    140.09    164.39    164.39      6.95     41.9  {'all_local': 17, 'input': 33}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               228.19    155.09    355.53   1582.89     11.41     34.1  {'input': 50}
+  fix:stem                367.97    270.57    537.64   2172.97     18.40     34.1  {'stem': 50}
+  fix:layer1              432.66    335.26    602.32   2237.66     21.63     34.1  {'layer1': 50}
+  fix:layer2              366.89    318.09    451.90   1271.30     18.34     34.1  {'layer2': 50}
+  fix:layer3              274.80    250.30    317.49    728.91     13.74     34.1  {'layer3': 50}
+  fix:layer4              263.85    251.49    285.37    492.81     13.19     34.1  {'layer4': 50}
+  fix:all_local           164.39    164.39    164.39    164.39      8.22      0.0  {'all_local': 50}
+  oracle                  148.04    155.09    164.39    164.39      7.40     43.6  {'all_local': 22, 'input': 28}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=50.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               258.19    185.09    385.53   1612.89     12.91     34.1  {'input': 50}
+  fix:stem                397.97    300.57    567.64   2202.97     19.90     34.1  {'stem': 50}
+  fix:layer1              462.66    365.26    632.32   2267.66     23.13     34.1  {'layer1': 50}
+  fix:layer2              396.89    348.09    481.90   1301.30     19.84     34.1  {'layer2': 50}
+  fix:layer3              304.80    280.30    347.49    758.91     15.24     34.1  {'layer3': 50}
+  fix:layer4              293.85    281.49    315.37    522.81     14.69     34.1  {'layer4': 50}
+  fix:all_local           164.39    164.39    164.39    164.39      8.22      0.0  {'all_local': 50}
+  oracle                  160.78    164.39    164.39    164.39      8.04     49.0  {'all_local': 36, 'input': 14}

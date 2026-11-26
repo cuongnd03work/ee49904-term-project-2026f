@@ -30,16 +30,22 @@ from split_serve import _nodelay, recv_msg, send_msg
 # 1. CONFIG — CHỈNH CÁC THÔNG SỐ CỦA BẠN TẠI ĐÂY
 # ==============================================================================
 CONFIG = {
-    # Danh sách file trace CSV (có thể chạy 1 hoặc nhiều file cùng lúc)
-    #   - Dataset có sẵn: "../traces/report_car_0001.csv"
-    #   - Dataset tự sinh: "../traces/random_0_100_10k.csv"
+    # Danh sách file trace CSV (có thể chạy 1 hoặc nhiều file cùng lúc, hỗ trợ cả glob như "../traces/report_car_*.csv")
+    #   - Bộ 6 phương tiện Belgian 4G/LTE (>500 mẫu mỗi file):
+    #       bicycle (658), bus (758), car (581), foot (619), train (532), tram (659)
+    #   - Bộ tự sinh 10,000 mẫu ngẫu nhiên [0.1, 100.0] Mbps
     "TRACE_FILES": [
-        "../traces/report_car_0001.csv",
+        "../traces/report_bicycle_0002.csv",
+        "../traces/report_bus_0003.csv",
+        "../traces/report_car_0004.csv",
+        "../traces/report_foot_0002.csv",
+        "../traces/report_train_0003.csv",
+        "../traces/report_tram_0002.csv",
         "../traces/random_0_100_10k.csv",
     ],
 
     # Giới hạn số bước đọc từ mỗi trace (đặt None nếu muốn chạy hết cả file)
-    "MAX_STEPS": 10000,
+    "MAX_STEPS": 50,
 
     # Mô hình & layout bộ nhớ
     "MODEL": "mobilenet_v3_large",          # "resnet18" hoặc "mobilenet_v3_large"
@@ -64,7 +70,7 @@ CONFIG = {
     #   "live"     -> Chạy thật qua 2 tiến trình Client-Server TCP socket (1x/1x)
     #   "scenario" -> Chạy trên Scenario Model (dùng hằng số profile + slowdown/speedup)
     #   "both"     -> Chạy cả Live Harness (1x/1x) và Scenario Model (8x/20x)
-    "TESTBED": "scenario",
+    "TESTBED": "live",
 
     # Hệ số kịch bản (chỉ dùng khi TESTBED là "scenario" hoặc "both")
     "DEVICE_SLOWDOWN": 25.0,
@@ -299,10 +305,19 @@ def main():
 
     rtts = [float(x.strip()) for x in args.rtts.split(",") if x.strip()]
     base_dir = Path(__file__).resolve().parent
-    trace_paths = [
-        (base_dir / t.strip()).resolve() if not Path(t.strip()).is_absolute() else Path(t.strip())
-        for t in args.trace.split(",") if t.strip()
-    ]
+    trace_paths = []
+    for raw_t in args.trace.split(","):
+        t = raw_t.strip()
+        if not t:
+            continue
+        if any(ch in t for ch in "*?["):
+            matched = sorted(base_dir.glob(t))
+            if not matched:
+                raise FileNotFoundError(f"No trace files matched pattern: {t}")
+            trace_paths.extend(p.resolve() for p in matched)
+        else:
+            p = (base_dir / t).resolve() if not Path(t).is_absolute() else Path(t)
+            trace_paths.append(p)
     log_dir = (base_dir / CONFIG["LOG_DIR"]).resolve()
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -357,8 +372,14 @@ def main():
         testbeds = ["live", "scenario"] if args.testbed == "both" else [args.testbed]
 
         for trace_name, steps in traces:
+            if trace_name.startswith("report_") and len(trace_name.split("_")) >= 3:
+                mobility_mode = trace_name.split("_")[1]
+            elif trace_name.startswith("random_"):
+                mobility_mode = "random"
+            else:
+                mobility_mode = "custom"
             log(f"\n============================================================")
-            log(f"DATASET: {trace_name} ({len(steps)} steps)")
+            log(f"DATASET: {trace_name} | mode={mobility_mode} ({len(steps)} steps)")
             log(f"============================================================")
             for tb in testbeds:
                 ds = 1.0 if tb == "live" else args.device_slowdown
@@ -397,7 +418,8 @@ def main():
                                 }
 
                             row = {
-                                "trace": trace_name, "testbed": tb, "rtt_ms": rtt_ms, "policy": p_name,
+                                "trace": trace_name, "mobility_mode": mobility_mode,
+                                "testbed": tb, "rtt_ms": rtt_ms, "policy": p_name,
                                 "step_idx": step_idx, "elapsed_s": elapsed_s, "target_bw_mbps": bw_mbps,
                                 **res,
                             }
@@ -408,7 +430,8 @@ def main():
                         log(f"  {p_name:<20}{st['mean_ms']:>10.2f}{st['p50_ms']:>10.2f}{st['p95_ms']:>10.2f}"
                             f"{st['p99_ms']:>10.2f}{st['total_sum_s']:>10.2f}{st['mean_eff_bw']:>9.1f}  {st['splits_used']}")
                         summary_rows.append({
-                            "trace": trace_name, "testbed": tb, "rtt_ms": rtt_ms, "policy": p_name,
+                            "trace": trace_name, "mobility_mode": mobility_mode,
+                            "testbed": tb, "rtt_ms": rtt_ms, "policy": p_name,
                             "steps": st["steps"], "mean_ms": round(st["mean_ms"], 3),
                             "p50_ms": round(st["p50_ms"], 3), "p95_ms": round(st["p95_ms"], 3),
                             "p99_ms": round(st["p99_ms"], 3), "total_sum_s": round(st["total_sum_s"], 4),

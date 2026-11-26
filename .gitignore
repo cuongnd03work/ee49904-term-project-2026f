@@ -3,9 +3,10 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-*.log
+# *.log
 *.gz
 # run outputs — keep your own results in your team's repository, not here
 llm-netops-verifier/starter/runs/
-results*.csv
+# results*.csv
 *.npz
+TERM PROJECT REPORT TEMPLATES
