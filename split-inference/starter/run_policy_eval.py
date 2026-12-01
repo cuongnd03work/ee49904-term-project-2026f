@@ -38,7 +38,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from adaptive_policies import ALL_LOCAL, FixedPolicy, OraclePolicy, Scenario, make_policy
+from adaptive_policies import ALL_LOCAL, ExpectedLatencyPolicy, FixedPolicy, OraclePolicy, Scenario, make_policy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -47,6 +47,8 @@ FAMILIES = {
     "ema": [{"alpha": round(a / 10, 1)} for a in range(1, 10)],
     "hm": [{"k": 5}, {"k": 20}],
     "robust_hm": [{"k": 5}],
+    "exp_lat": [{"n_bins": b, "tail_weight": 0.0} for b in (10, 15, 20, 30)],
+    "exp_lat_cvar": [{"n_bins": b, "tail_weight": 0.1} for b in (10, 15, 20, 30)],
 }
 PROBE_MAX = 30
 
@@ -139,12 +141,21 @@ def run_fold(job):
         return tot / cnt
 
     tuned = {}
+    fitted_states = {}
     for fam, params_list in FAMILIES.items():
-        best, hi, lo = None, PROBE_MAX, 1
+        is_prob = fam in ("exp_lat", "exp_lat_cvar")
+        if is_prob:
+            for params in params_list:
+                key = (fam, params["n_bins"], params["tail_weight"])
+                fitted_states[key] = ExpectedLatencyPolicy.fit_state(
+                    train, n_bins=params["n_bins"], tail_weight=params["tail_weight"]
+                )
+        best, hi, lo = None, PROBE_MAX, (0 if is_prob else 1)
         while True:
             for params in params_list:
+                extra = {"model_state": fitted_states[(fam, params["n_bins"], params["tail_weight"])]} if is_prob else {}
                 for p in range(lo, hi + 1):
-                    m = train_mean(lambda: make_policy(fam, p, **params))
+                    m = train_mean(lambda: make_policy(fam, p, **params, **extra))
                     if best is None or m < best[0]:
                         best = (m, params, p)
             if best[2] < hi:                    # optimum inside the range → done
@@ -162,7 +173,9 @@ def run_fold(job):
     for r in rtts:
         sc = scs[r]
         policies = [FixedPolicy(c) for c in profile]
-        policies += [make_policy(f, t["probe_every"], **t["params"]) for f, t in tuned.items()]
+        for f, t in tuned.items():
+            extra = {"model_state": fitted_states[(f, t["params"]["n_bins"], t["params"]["tail_weight"])]} if f in ("exp_lat", "exp_lat_cvar") else {}
+            policies.append(make_policy(f, t["probe_every"], **t["params"], **extra))
         policies += [make_policy("last", 0)]                       # ablation: no probing
         for tr, bws in test.items():
             orc = simulate(OraclePolicy(), sc, bws)
@@ -176,7 +189,7 @@ def run_fold(job):
             for name, x in res.items():
                 rows.append({"model": model, "fold_mode": mode, "rtt_ms": r, "trace": tr, "policy": name,
                              "tuned_as": json.dumps(tuned[name.split("(")[0].split("+")[0]])
-                             if name.split("(")[0].split("+")[0] in tuned and "probe0" not in name else "",
+                             if name.split("(")[0].split("+")[0] in tuned and name != "last+probe0" else "",
                              "fixed_cut": fixed_train[r] if name == "best_fixed(train)" else
                              (hb if name == "best_fixed(hindsight)" else ""),
                              "_lat": x["lat"], "_cuts": x["cuts"], "_dns": x["decide_ns"],
@@ -244,7 +257,7 @@ def main():
                     if r["rtt_ms"] != r_ms:
                         continue
                     key = r["policy"]
-                    if key.startswith(("last", "ema", "hm", "robust_hm")) and "probe0" not in key:
+                    if key.startswith(("last", "ema", "hm", "robust_hm", "exp_lat")) and key != "last+probe0":
                         key = key.split("(")[0].split("+")[0] + " (tuned/fold)"
                     g = groups.setdefault(key, {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [],
                                                 "dns": [], "probes": 0})
@@ -255,8 +268,10 @@ def main():
                 f"{len(groups['oracle']['lat']):,} steps]")
             log(f"  {'policy':<24}{'mean':>8}{'p95':>9}{'p99':>9}{'dynReg':>8}{'dyn%':>7}{'statReg':>8}"
                 f"{'sw/100':>7}{'probes':>7}{'det%':>6}{'delay':>6}{'dec_us':>7}")
-            order = ["oracle", "best_fixed(hindsight)", "best_fixed(train)", "last (tuned/fold)",
-                     "ema (tuned/fold)", "hm (tuned/fold)", "robust_hm (tuned/fold)", "last+probe0"]
+            order = ["oracle", "best_fixed(hindsight)", "best_fixed(train)",
+                     "exp_lat (tuned/fold)", "exp_lat_cvar (tuned/fold)",
+                     "last (tuned/fold)", "ema (tuned/fold)", "hm (tuned/fold)",
+                     "robust_hm (tuned/fold)", "last+probe0"]
             for name in order + sorted(k for k in groups if k not in order):
                 g = groups[name]
                 st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
