@@ -35,6 +35,10 @@ Results go to `results/<fold>_<link>_M5_<ds>x<ts>[_norow0]_<timestamp>/`:
 
 ```bash
 --drop-row0            # drop each trace's first row (Nghia's no_row0)
+--timeout              # Nghia's hard timeout for every policy: abort at max(0.25 s, 2.5 x all_local);
+                       #   an aborted request costs device + ser + timeout (no result)
+--timeout-local-finish # timeout, and the aborted request also pays the rest of the model on the device
+                       #   (all_local - device time already spent), so every request still yields a result
 --link trace           # payload drains through the trace second by second
 --folds car,bus        # other held-out modes
 --ds 16 --ts 37        # other scenario factors
@@ -50,6 +54,15 @@ Kyuhee's own run is in `results/car_rate_M5_25x40/`.
 | oracle | 182.33 | 1047.6 |
 | best_fixed(train) | 343.52 | 1261.0 |
 | last | 239.50 | 1065.2 |
+
+Other saved runs (mobilenet + resnet18 unless noted), all car fold:
+
+| folder | row 0 | timeout |
+|---|---|---|
+| `results/car_rate_M5_25x40/` | kept | none |
+| `results/car_rate_M5_25x40_norow0_mobilenet/` | dropped | none (mobilenet only) |
+| `results/car_rate_M5_25x40_norow0_timeout/` | dropped | Nghia's (aborted = timeout, no result) |
+| `results/car_rate_M5_25x40_norow0_timeout_localfinish/` | dropped | timeout + finish locally |
 
 With `--drop-row0`, best_fixed(train) p99 drops to about 874, below the adaptive policies' 1065. Car's fixed-cut latency distribution has a jump right at the top 1%, so removing 8 rows moves the p99 across it.
 

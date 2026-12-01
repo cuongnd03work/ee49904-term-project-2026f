@@ -71,7 +71,8 @@ class NghiaWrap:
         self.pol.observe(StepFeedback(
             step_idx=i, split_point=c, nbytes_sent=int(p["bytes"]), t_dev_s=p["dev"] * ms, t_ser_s=p["ser"] * ms,
             t_wire_s=(p["transfer"] + p["rtt"] + p["deser"] + p["remote"]) * ms, t_deser_s=p["deser"] * ms,
-            t_remote_s=p["remote"] * ms, t_rtt_s=p["rtt"] * ms, t_e2e_s=p["total"] * ms))
+            t_remote_s=p["remote"] * ms, t_rtt_s=p["rtt"] * ms, t_e2e_s=p["total"] * ms,
+            timed_out=bool(p.get("timed_out", False))))
         self.i += 1
 
 
@@ -149,6 +150,29 @@ def p2_label(c):
 
 
 # ------------------------------------------------------------------ simulation
+TIMEOUT = {"on": False, "ratio": 2.5, "floor_ms": 250.0,     # Nghia: max(0.25 s, 2.5 x T_local)
+           "local_finish": False}   # (a): after the abort the device finishes the rest of the model locally
+
+
+def parts(sc, split, bws, i, link):
+    """realized_parts + optional hard timeout, as in Nghia's src/env/scenario_env.py:
+    if transfer+rtt+deser+remote exceeds the timeout, the request is aborted at the timeout
+    (latency = dev + ser + timeout, no result) and the client observes bytes / timeout."""
+    p = sc.realized_parts(split, bws, i, link)
+    p["timed_out"] = False
+    if TIMEOUT["on"] and split != ALL_LOCAL:
+        t_local = sc.latency(ALL_LOCAL, 1.0)
+        tmo = max(TIMEOUT["floor_ms"], TIMEOUT["ratio"] * t_local)
+        wire = p["transfer"] + p["rtt"] + p["deser"] + p["remote"]
+        if wire > tmo:
+            # remaining device work to still produce a result: all_local - what the device already ran
+            finish = max(0.0, t_local - p["dev"]) if TIMEOUT["local_finish"] else 0.0
+            p = {**p, "transfer": tmo, "rtt": 0.0, "deser": 0.0, "remote": 0.0, "timed_out": True,
+                 "local_finish": finish, "total": p["dev"] + p["ser"] + tmo + finish,
+                 "obs_bw": p["bytes"] * 8.0 / (tmo / 1000.0) / 1e6}
+    return p
+
+
 def run(policy, sc, bws, link):
     policy.reset(sc)
     lat, cuts, dns = [], [], []
@@ -157,8 +181,8 @@ def run(policy, sc, bws, link):
         c = policy.decide(bw)
         dns.append(time.perf_counter_ns() - t0)
         if isinstance(policy, OraclePolicy):          # clairvoyant: lowest realized latency
-            c = min(sc.splits, key=lambda s: sc.realized_parts(s, bws, i, link)["total"])
-        p = sc.realized_parts(c, bws, i, link)
+            c = min(sc.splits, key=lambda s: parts(sc, s, bws, i, link)["total"])
+        p = parts(sc, c, bws, i, link)
         lat.append(p["total"])
         cuts.append(c)
         if hasattr(policy, "observe_parts"):
@@ -173,6 +197,7 @@ G = {}
 
 def init(state):
     G.update(state)
+    TIMEOUT.update(state.get("timeout", {}))
 
 
 def train_mean(make):
@@ -211,7 +236,8 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
     cu_states = {(p["n_bins"], p["tail_weight"]): CP.ExpectedLatencyPolicy.fit_state(train, n_bins=p["n_bins"],
                                                                                        tail_weight=p["tail_weight"])
                  for fam in CU_FAMILIES for p in CU_FAMILIES[fam]}
-    state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states}
+    state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states,
+             "timeout": dict(TIMEOUT)}
     tuned = {}
     with ProcessPoolExecutor(max_workers=workers, initializer=init, initargs=(state,)) as ex:
         # Kyuhee + Cuong: params x probe_every, widened while the optimum sits on the upper edge
@@ -291,6 +317,11 @@ def main():
     ap.add_argument("--ds", type=float, default=25.0)
     ap.add_argument("--ts", type=float, default=40.0)
     ap.add_argument("--link", choices=["rate", "trace"], default="rate")
+    ap.add_argument("--timeout", action="store_true",
+                    help="hard timeout for every policy: abort at max(0.25 s, 2.5 x T_local) (Nghia's rule)")
+    ap.add_argument("--timeout-local-finish", action="store_true",
+                    help="with --timeout: an aborted request also pays the rest of the model on the device "
+                         "(all_local - device time already spent), so every request still yields a result")
     ap.add_argument("--drop-row0", action="store_true",
                     help="drop the first row of every trace (Nghia's no_row0); default keeps it")
     ap.add_argument("--workers", type=int, default=max(1, min(9, (os.cpu_count() or 2) - 1)))
@@ -303,8 +334,10 @@ def main():
             traces[p.name] = [float(r["bw_mbps"]) for r in csv.DictReader(f)]
     if a.drop_row0:
         traces = {k: v[1:] for k, v in traces.items()}
+    TIMEOUT["on"] = a.timeout or a.timeout_local_finish
+    TIMEOUT["local_finish"] = a.timeout_local_finish
     a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5_{a.ds:g}x{a.ts:g}"
-                                        + ("_norow0" if a.drop_row0 else "") + time.strftime("_%Y%m%d_%H%M%S"))
+                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + time.strftime("_%Y%m%d_%H%M%S"))
     a.out.mkdir(parents=True, exist_ok=True)
     rows, lines = [], []
 
@@ -312,7 +345,7 @@ def main():
         print(s, flush=True); lines.append(s)
 
     log(f"=== all team policies · M5 profiles · {a.ds:g}x/{a.ts:g}x · link={a.link} · RTT {rtts} · folds {a.folds} "
-        f"· row0={'dropped' if a.drop_row0 else 'kept'} ===")
+        f"· row0={'dropped' if a.drop_row0 else 'kept'} · timeout={('on+local_finish' if a.timeout_local_finish else 'on') if TIMEOUT['on'] else 'off'} ===")
     for model in a.models.split(","):
         profile = json.loads((REPO / "profiles" / f"{model}.json").read_text())["splits"]
         for fold in a.folds.split(","):
