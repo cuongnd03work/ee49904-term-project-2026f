@@ -1,0 +1,17 @@
+trace,mobility_mode,testbed,rtt_ms,policy,steps,mean_ms,p50_ms,p95_ms,p99_ms,total_sum_s,mean_eff_bw_mbps,splits_used
+report_car_0004.csv,car,live,20.0,fix:input,50,363.304,308.733,709.277,1203.186,18.1652,19.59,{'input': 50}
+report_car_0004.csv,car,live,20.0,fix:stem,50,475.089,405.448,924.373,1586.279,23.7545,19.66,{'stem': 50}
+report_car_0004.csv,car,live,20.0,fix:layer1,50,474.064,403.626,935.627,1591.518,23.7032,19.66,{'layer1': 50}
+report_car_0004.csv,car,live,20.0,fix:layer2,50,266.581,229.841,495.767,830.9,13.329,19.64,{'layer2': 50}
+report_car_0004.csv,car,live,20.0,fix:layer3,50,160.345,142.785,272.846,436.021,8.0172,19.4,{'layer3': 50}
+report_car_0004.csv,car,live,20.0,fix:layer4,50,101.774,92.955,164.517,244.764,5.0887,19.0,{'layer4': 50}
+report_car_0004.csv,car,live,20.0,fix:all_local,50,7.939,7.51,8.82,23.576,0.3969,0.0,{'all_local': 50}
+report_car_0004.csv,car,live,20.0,oracle,50,7.563,7.521,8.011,8.286,0.3781,0.0,{'all_local': 50}
+report_car_0004.csv,car,scenario,20.0,fix:input,50,341.648,288.096,681.534,1173.327,17.0824,19.72,{'input': 50}
+report_car_0004.csv,car,scenario,20.0,fix:stem,50,502.126,430.773,954.988,1610.251,25.1063,19.72,{'stem': 50}
+report_car_0004.csv,car,scenario,20.0,fix:layer1,50,553.976,482.624,1006.839,1662.101,27.6988,19.72,{'layer1': 50}
+report_car_0004.csv,car,scenario,20.0,fix:layer2,50,419.281,383.529,646.191,974.515,20.964,19.72,{'layer2': 50}
+report_car_0004.csv,car,scenario,20.0,fix:layer3,50,331.256,313.304,445.189,610.044,16.5628,19.72,{'layer3': 50}
+report_car_0004.csv,car,scenario,20.0,fix:layer4,50,261.445,252.394,318.891,402.011,13.0723,19.72,{'layer4': 50}
+report_car_0004.csv,car,scenario,20.0,fix:all_local,50,185.795,185.795,185.795,185.795,9.2897,0.0,{'all_local': 50}
+report_car_0004.csv,car,scenario,20.0,oracle,50,181.096,185.795,185.795,185.795,9.0548,37.63,"{'all_local': 43, 'input': 7}"

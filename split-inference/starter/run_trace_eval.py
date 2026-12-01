@@ -78,7 +78,7 @@ CONFIG = {
 
     # Cấu hình hệ thống cho Live Harness
     "PORT": 8472,
-    "THREADS": 0,                 # 0 = tự động chia nửa số core cho client/server
+    "THREADS": 4,                 # Ghim 4 thread cho mỗi process client/server (giống --selftest của split_serve.py)
     "PROFILE_REPEATS": 15,        # Số lần lặp (lấy median) để profile hằng số mỗi điểm cắt cho Oracle
 
     # Thư mục lưu log và CSV kết quả

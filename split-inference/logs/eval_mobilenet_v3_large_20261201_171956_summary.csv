@@ -1,0 +1,17 @@
+trace,mobility_mode,testbed,rtt_ms,policy,steps,mean_ms,p50_ms,p95_ms,p99_ms,total_sum_s,mean_eff_bw_mbps,splits_used
+report_car_0004.csv,car,live,20.0,fix:input,50,403.643,351.031,741.764,1237.295,20.1822,19.62,{'input': 50}
+report_car_0004.csv,car,live,20.0,fix:features0_2,50,506.175,432.004,964.226,1617.329,25.3087,19.68,{'features0_2': 50}
+report_car_0004.csv,car,live,20.0,fix:features2_4,50,241.66,217.596,412.627,655.986,12.083,19.41,{'features2_4': 50}
+report_car_0004.csv,car,live,20.0,fix:features4_7,50,144.543,131.363,222.537,340.807,7.2271,18.6,{'features4_7': 50}
+report_car_0004.csv,car,live,20.0,fix:features7_13,50,118.994,111.494,171.947,254.436,5.9497,19.27,{'features7_13': 50}
+report_car_0004.csv,car,live,20.0,fix:features13_17,50,177.901,157.5,284.034,444.098,8.895,18.91,{'features13_17': 50}
+report_car_0004.csv,car,live,20.0,fix:all_local,50,46.176,46.087,47.966,50.561,2.3088,0.0,{'all_local': 50}
+report_car_0004.csv,car,live,20.0,oracle,50,46.118,45.594,49.538,54.867,2.3059,0.0,{'all_local': 50}
+report_car_0004.csv,car,scenario,20.0,fix:input,50,341.761,288.208,681.652,1173.454,17.088,19.72,{'input': 50}
+report_car_0004.csv,car,scenario,20.0,fix:features0_2,50,463.376,392.022,916.244,1571.514,23.1688,19.72,{'features0_2': 50}
+report_car_0004.csv,car,scenario,20.0,fix:features2_4,50,250.691,223.838,421.118,667.716,12.5345,19.72,{'features2_4': 50}
+report_car_0004.csv,car,scenario,20.0,fix:features4_7,50,306.991,295.714,378.565,482.126,15.3496,19.72,{'features4_7': 50}
+report_car_0004.csv,car,scenario,20.0,fix:features7_13,50,393.151,385.212,443.541,516.453,19.6576,19.72,{'features7_13': 50}
+report_car_0004.csv,car,scenario,20.0,fix:features13_17,50,1235.099,1218.259,1341.977,1496.623,61.755,19.72,{'features13_17': 50}
+report_car_0004.csv,car,scenario,20.0,fix:all_local,50,1127.303,1127.303,1127.303,1127.303,56.3652,0.0,{'all_local': 50}
+report_car_0004.csv,car,scenario,20.0,oracle,50,242.062,223.838,378.565,482.126,12.1031,19.72,"{'features2_4': 42, 'input': 4, 'features4_7': 4}"
