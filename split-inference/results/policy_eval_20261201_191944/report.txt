@@ -1,0 +1,83 @@
+=== LOMO policy eval · Belgian 4G/LTE 40 traces · 25x/40x · RTT [5.0, 20.0, 50.0] · link=trace ===
+
+######## resnet18
+  fold test=bicycle  tuned: last  probe59; ema {'alpha': 0.4} probe53; hm {'k': 5} probe26; robust_hm {'k': 5} probe29 | best_fixed(train) {'5.0': 'all_local', '20.0': 'all_local', '50.0': 'all_local'}
+  fold test=bus      tuned: last  probe107; ema {'alpha': 0.3} probe53; hm {'k': 5} probe29; robust_hm {'k': 5} probe29 | best_fixed(train) {'5.0': 'all_local', '20.0': 'all_local', '50.0': 'all_local'}
+  fold test=car      tuned: last  probe53; ema {'alpha': 0.4} probe53; hm {'k': 5} probe26; robust_hm {'k': 5} probe29 | best_fixed(train) {'5.0': 'all_local', '20.0': 'all_local', '50.0': 'all_local'}
+  fold test=foot     tuned: last  probe53; ema {'alpha': 0.4} probe53; hm {'k': 5} probe59; robust_hm {'k': 5} probe29 | best_fixed(train) {'5.0': 'all_local', '20.0': 'all_local', '50.0': 'all_local'}
+  fold test=train    tuned: last  probe29; ema {'alpha': 0.3} probe26; hm {'k': 5} probe29; robust_hm {'k': 5} probe29 | best_fixed(train) {'5.0': 'all_local', '20.0': 'all_local', '50.0': 'all_local'}
+  fold test=tram     tuned: last  probe59; ema {'alpha': 0.4} probe53; hm {'k': 5} probe59; robust_hm {'k': 5} probe26 | best_fixed(train) {'5.0': 'all_local', '20.0': 'all_local', '50.0': 'all_local'}
+
+  [resnet18 · RTT 5 ms · all 40 traces, each tested in its held-out fold · 18,036 steps]
+  policy                      mean      p95      p99  dynReg   dyn% statReg sw/100 probes  det% delay dec_us
+  oracle                     140.5    157.2    157.2     0.0    0.0   -15.1   20.2      0 100.0     0    3.6
+  best_fixed(hindsight)      155.5    157.2    199.7    15.1   10.7     0.0    0.1      0  49.8     0    0.1
+  best_fixed(train)          157.2    157.2    157.2    16.7   11.9     1.6    0.0      0  49.7     0    0.1
+  last (tuned/fold)          159.5    157.2    238.2    19.1   13.6     4.0    4.1    318  49.7     0    3.4
+  ema (tuned/fold)           158.5    157.2    248.4    18.0   12.8     3.0    4.3    362  50.1     0    3.0
+  hm (tuned/fold)            160.1    157.2    250.7    19.6   14.0     4.6    5.7    502  49.2     0    3.5
+  robust_hm (tuned/fold)     162.1    157.2    256.7    21.6   15.4     6.6    7.0    633  48.8     0    4.1
+  last+probe0                158.1    157.2    157.2    17.7   12.6     2.6    0.4     40  49.7     0    3.5
+
+  [resnet18 · RTT 20 ms · all 40 traces, each tested in its held-out fold · 18,036 steps]
+  policy                      mean      p95      p99  dynReg   dyn% statReg sw/100 probes  det% delay dec_us
+  oracle                     146.2    157.2    157.2     0.0    0.0   -10.5   20.9      0 100.0     0    3.4
+  best_fixed(hindsight)      156.7    157.2    169.9    10.5    7.2     0.0    0.0      0  49.8     0    0.1
+  best_fixed(train)          157.2    157.2    157.2    11.0    7.5     0.5    0.0      0  49.8     0    0.1
+  last (tuned/fold)          160.7    157.2    251.6    14.5    9.9     4.0    4.0    319  49.7     0    3.3
+  ema (tuned/fold)           160.0    157.2    258.4    13.8    9.5     3.4    4.3    371  49.7     0    3.4
+  hm (tuned/fold)            161.1    157.2    261.4    14.9   10.2     4.4    5.8    510  49.3     0    3.7
+  robust_hm (tuned/fold)     162.6    157.2    271.6    16.4   11.2     5.9    7.0    634  49.0     0    3.9
+  last+probe0                158.2    157.2    157.2    12.0    8.2     1.5    0.4     40  49.8     0    3.2
+
+  [resnet18 · RTT 50 ms · all 40 traces, each tested in its held-out fold · 18,036 steps]
+  policy                      mean      p95      p99  dynReg   dyn% statReg sw/100 probes  det% delay dec_us
+  oracle                     154.0    157.2    157.2     0.0    0.0    -3.1   15.4      0 100.0     0    3.2
+  best_fixed(hindsight)      157.2    157.2    157.2     3.1    2.0     0.0    0.0      0  49.8     0    0.1
+  best_fixed(train)          157.2    157.2    157.2     3.1    2.0     0.0    0.0      0  49.8     0    0.1
+  last (tuned/fold)          161.2    157.2    281.1     7.1    4.6     4.0    3.8    321  50.3     0    3.6
+  ema (tuned/fold)           161.0    157.2    287.2     7.0    4.5     3.9    4.3    382  49.8     0    3.6
+  hm (tuned/fold)            162.5    157.2    291.2     8.5    5.5     5.4    5.8    522  49.6     0    3.7
+  robust_hm (tuned/fold)     163.7    157.2    301.5     9.7    6.3     6.5    7.0    635  49.6     0    4.0
+  last+probe0                158.2    157.2    157.2     4.2    2.7     1.1    0.4     40  49.8     0    3.6
+
+######## mobilenet_v3_large
+  fold test=bicycle  tuned: last  probe2; ema {'alpha': 0.9} probe2; hm {'k': 5} probe1; robust_hm {'k': 5} probe1 | best_fixed(train) {'5.0': 'features2_4', '20.0': 'features2_4', '50.0': 'features2_4'}
+  fold test=bus      tuned: last  probe2; ema {'alpha': 0.9} probe3; hm {'k': 5} probe1; robust_hm {'k': 5} probe1 | best_fixed(train) {'5.0': 'features2_4', '20.0': 'features2_4', '50.0': 'features2_4'}
+  fold test=car      tuned: last  probe2; ema {'alpha': 0.9} probe3; hm {'k': 5} probe1; robust_hm {'k': 5} probe1 | best_fixed(train) {'5.0': 'features2_4', '20.0': 'features2_4', '50.0': 'features2_4'}
+  fold test=foot     tuned: last  probe2; ema {'alpha': 0.9} probe3; hm {'k': 5} probe1; robust_hm {'k': 5} probe1 | best_fixed(train) {'5.0': 'features2_4', '20.0': 'features2_4', '50.0': 'features2_4'}
+  fold test=train    tuned: last  probe1; ema {'alpha': 0.9} probe2; hm {'k': 5} probe1; robust_hm {'k': 5} probe1 | best_fixed(train) {'5.0': 'features2_4', '20.0': 'features2_4', '50.0': 'features2_4'}
+  fold test=tram     tuned: last  probe2; ema {'alpha': 0.9} probe3; hm {'k': 5} probe1; robust_hm {'k': 5} probe1 | best_fixed(train) {'5.0': 'features2_4', '20.0': 'features2_4', '50.0': 'features2_4'}
+
+  [mobilenet_v3_large · RTT 5 ms · all 40 traces, each tested in its held-out fold · 18,036 steps]
+  policy                      mean      p95      p99  dynReg   dyn% statReg sw/100 probes  det% delay dec_us
+  oracle                     191.0    404.4   1065.2     0.0    0.0   -43.8   26.1      0 100.0     0    3.0
+  best_fixed(hindsight)      234.8    457.5   1987.4    43.8   22.9     0.0    0.0      0  44.0     0    0.1
+  best_fixed(train)          246.9    546.4   2074.4    55.9   29.3    12.1    0.0      0  45.9     0    0.1
+  last (tuned/fold)          214.5    445.9   1071.7    23.5   12.3   -20.3   26.6    149  61.7     1    3.4
+  ema (tuned/fold)           212.9    445.3   1065.2    21.9   11.5   -21.9   24.3    112  61.3     1    3.3
+  hm (tuned/fold)            220.1    458.5   1095.4    29.1   15.2   -14.7   10.1    201  49.7     0    3.9
+  robust_hm (tuned/fold)     252.4   1065.2   1065.2    61.4   32.1    17.6   16.1    851  44.8     0    4.0
+  last+probe0                508.3   1065.2   1065.2   317.3  166.1   273.5   16.7     40  42.7     1    3.0
+
+  [mobilenet_v3_large · RTT 20 ms · all 40 traces, each tested in its held-out fold · 18,036 steps]
+  policy                      mean      p95      p99  dynReg   dyn% statReg sw/100 probes  det% delay dec_us
+  oracle                     205.8    419.4   1065.2     0.0    0.0   -44.0   26.1      0 100.0     0    3.2
+  best_fixed(hindsight)      249.8    472.5   2002.4    44.0   21.4     0.0    0.0      0  44.0     0    0.1
+  best_fixed(train)          261.9    561.4   2089.4    56.1   27.2    12.1    0.0      0  45.9     0    0.1
+  last (tuned/fold)          230.0    464.6   1086.7    24.2   11.8   -19.8   26.6    157  61.7     1    3.2
+  ema (tuned/fold)           228.3    462.4   1080.2    22.4   10.9   -21.5   24.3    116  61.2     1    3.1
+  hm (tuned/fold)            235.3    475.3   1110.4    29.5   14.3   -14.5   10.1    207  49.6     0    3.5
+  robust_hm (tuned/fold)     267.9   1065.2   1065.2    62.1   30.2    18.1   16.4    871  44.6     0    3.8
+  last+probe0                558.5   1065.2   1065.2   352.6  171.3   308.7   15.8     40  41.1     1    3.1
+
+  [mobilenet_v3_large · RTT 50 ms · all 40 traces, each tested in its held-out fold · 18,036 steps]
+  policy                      mean      p95      p99  dynReg   dyn% statReg sw/100 probes  det% delay dec_us
+  oracle                     235.4    449.4   1065.2     0.0    0.0   -44.5   26.0      0 100.0     0    3.0
+  best_fixed(hindsight)      279.8    502.5   2032.4    44.5   18.9     0.0    0.0      0  44.1     0    0.1
+  best_fixed(train)          291.9    591.4   2119.4    56.5   24.0    12.1    0.0      0  46.1     0    0.1
+  last (tuned/fold)          262.3    510.3   1116.5    27.0   11.4   -17.5   26.9    191  61.5     1    3.1
+  ema (tuned/fold)           259.6    503.4   1109.4    24.2   10.3   -20.2   24.4    131  60.9     1    3.1
+  hm (tuned/fold)            265.3    509.1   1140.4    30.0   12.7   -14.5   10.3    221  49.4     0    3.4
+  robust_hm (tuned/fold)     298.1   1065.2   1089.6    62.7   26.6    18.3   16.7    908  44.3     0    3.6
+  last+probe0                731.0   1065.2   1065.2   495.7  210.6   451.2   10.4     40  27.7     1    2.8

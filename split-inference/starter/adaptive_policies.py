@@ -57,6 +57,45 @@ class Scenario:
     def best(self, bw_mbps: float) -> str:
         return min(self.splits, key=lambda s: self.latency(s, bw_mbps))
 
+    # --- realized latency of request i on a trace (what the request actually experiences) ---
+    # link="rate":  the request sees one constant rate, bws[i], for its whole transfer (= run_trace_eval).
+    # link="trace": the payload drains through the trace second by second, starting when the device
+    #               finishes (i + (dev+ser)/1000 s); a zero/near-zero second delays it until the link
+    #               returns. The observed effective bandwidth is payload bits / transfer time.
+    def realized(self, split: str, bws: list[float], i: int, link: str = "rate"):
+        p = self.realized_parts(split, bws, i, link)
+        return p["total"], p["obs_bw"]
+
+    def realized_parts(self, split: str, bws: list[float], i: int, link: str = "rate") -> dict:
+        """Per-term breakdown (ms) of request i's realized latency, plus the observed bandwidth."""
+        e = self.profile[split]
+        dev = e["dev_ms"] * self.ds
+        if split == ALL_LOCAL:
+            return {"dev": dev, "ser": 0.0, "transfer": 0.0, "rtt": 0.0, "deser": 0.0, "remote": 0.0,
+                    "bytes": 0, "total": dev, "obs_bw": None}
+        if link == "rate":
+            transfer_ms = (e["tx_bytes"] * 8.0) / (max(bws[i], 1e-6) * 1e6) * 1000.0
+            obs = bws[i]
+        else:
+            start = i + (dev + e["ser_ms"]) / 1000.0
+            bits, tau = e["tx_bytes"] * 8.0, start
+            while bits > 0:
+                sec = int(tau)
+                rate = max(bws[min(sec, len(bws) - 1)], 1e-6) * 1e6           # bit/s
+                cap = rate * (sec + 1 - tau)
+                if cap >= bits:
+                    tau += bits / rate
+                    bits = 0.0
+                else:
+                    bits -= cap
+                    tau = sec + 1
+            transfer_ms = (tau - start) * 1000.0
+            obs = e["tx_bytes"] * 8.0 / (transfer_ms / 1000.0) / 1e6
+        remote = e["remote_ms"] / max(self.ts, 1e-6)
+        total = dev + e["ser_ms"] + transfer_ms + self.rtt_ms + e["deser_ms"] + remote
+        return {"dev": dev, "ser": e["ser_ms"], "transfer": transfer_ms, "rtt": self.rtt_ms,
+                "deser": e["deser_ms"], "remote": remote, "bytes": e["tx_bytes"], "total": total, "obs_bw": obs}
+
 
 # ------------------------------------------------------------------ estimators
 class LastSample:

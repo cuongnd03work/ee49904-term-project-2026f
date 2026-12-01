@@ -66,13 +66,17 @@ def load_trace(path: Path) -> list[float]:
 def simulate(policy, sc: Scenario, bws: list[float]) -> dict:
     policy.reset(sc)
     lat, cuts, dns = [], [], []
-    for bw in bws:
+    link = getattr(sc, "link", "rate")
+    for i, bw in enumerate(bws):
         t0 = time.perf_counter_ns()
         c = policy.decide(bw)
         dns.append(time.perf_counter_ns() - t0)
-        lat.append(sc.latency(c, bw))
+        if link != "rate" and isinstance(policy, OraclePolicy):     # clairvoyant: min realized latency
+            c = min(sc.splits, key=lambda s: sc.realized(s, bws, i, link)[0])
+        l, obs = sc.realized(c, bws, i, link)
+        lat.append(l)
         cuts.append(c)
-        policy.observe(c, None if c == ALL_LOCAL else bw)
+        policy.observe(c, obs)
     return {"lat": lat, "cuts": cuts, "decide_ns": dns, "probes": policy.probes}
 
 
@@ -125,10 +129,12 @@ def summarize(lat, oracle_lat, hind_lat, cuts, oracle_cuts_list, dns, probes) ->
 
 def run_fold(job):
     """Tune on the training modes, evaluate on the held-out mode. One process per (model, mode)."""
-    model, mode, profile, traces, rtts, ds, ts = job
+    model, mode, profile, traces, rtts, ds, ts, link = job
     train = {k: v for k, v in traces.items() if k.split("_")[1] != mode}
     test = {k: v for k, v in traces.items() if k.split("_")[1] == mode}
     scs = {r: Scenario(profile, r, ds, ts) for r in rtts}
+    for sc_ in scs.values():
+        sc_.link = link
 
     def train_mean(make):
         tot = cnt = 0
@@ -195,6 +201,9 @@ def main():
     ap.add_argument("--traces", type=Path, default=ROOT / "traces")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--link", choices=["rate", "trace"], default="rate",
+                    help="rate: one constant rate per request (= run_trace_eval); "
+                         "trace: payload drains through the trace second by second")
     a = ap.parse_args()
 
     models = [m.strip() for m in a.models.split(",") if m.strip()]
@@ -207,7 +216,7 @@ def main():
     jobs = []
     for m in models:
         prof = json.loads((a.profiles / f"{m}.json").read_text())["splits"]
-        jobs += [(m, mode, prof, traces, rtts, a.device_slowdown, a.tail_speedup) for mode in modes]
+        jobs += [(m, mode, prof, traces, rtts, a.device_slowdown, a.tail_speedup, a.link) for mode in modes]
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         results = list(ex.map(run_fold, jobs))
@@ -219,7 +228,7 @@ def main():
         print(s, flush=True); report.append(s)
 
     log(f"=== LOMO policy eval · Belgian 4G/LTE {len(traces)} traces · {a.device_slowdown:g}x/{a.tail_speedup:g}x "
-        f"· RTT {rtts} ===")
+        f"· RTT {rtts} · link={a.link} ===")
     for model, mode, tuned, fixed_train, rows in results:
         tuned_all.setdefault(model, {})[mode] = {"tuned": tuned, "best_fixed_train": {str(k): v for k, v in fixed_train.items()}}
         for r in rows:

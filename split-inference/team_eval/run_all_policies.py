@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""
+All team policies (Kyuhee, Cuong, Nghia) in ONE loop, with ONE latency model (Kyuhee's
+Scenario.realized_parts, --link rate|trace), ONE tuning rule (mean latency on the fold's training
+traces, all RTTs pooled), and ONE set of metrics (run_policy_eval.summarize + deadline miss%).
+
+  Kyuhee : last, ema, hm, robust_hm (+ last+probe0 ablation)      — starter/adaptive_policies.py
+  Cuong  : exp_lat, exp_lat_cvar                                  — cuong_policies.py (= origin/Cuong ae77dfd starter/adaptive_policies.py)
+  Nghia  : adaptive_p1, ans_ns (+ vanilla_ans baseline)           — origin/Nghia src/policy/*
+
+Run from split-inference/team_eval (see README.md):
+    $SPLIT_VENV/bin/python run_all_policies.py                 # = Kyuhee's car run (rate, 25x/40x, RTT 5/20/50)
+Grids are each author's own; Nghia's two-stage grids are reproduced from run_unified_lomo_benchmark.py.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import itertools
+import json
+import os
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent          # split-inference/team_eval
+REPO = HERE.parent                                # split-inference
+NGHIA = REPO                                      # Nghia's code lives at split-inference/src, configs/
+sys.path[:0] = [str(REPO / "starter"), str(HERE), str(REPO)]
+
+from adaptive_policies import ALL_LOCAL, FixedPolicy, OraclePolicy, Scenario, make_policy  # noqa: E402
+from run_policy_eval import percentile, summarize  # noqa: E402
+import cuong_policies as CP  # noqa: E402
+from src.policy.adaptive_policy import AdaptivePolicy  # noqa: E402
+from src.policy.bandit_policy import ANSConfig, NonStationaryANSPolicy, make_vanilla_ans_policy  # noqa: E402
+from src.policy.base import AdaptiveConfig, StepFeedback  # noqa: E402
+from src.policy.cost_model import CostModel  # noqa: E402
+
+PROBE_MAX = 30
+KY_FAMILIES = {"last": [{}], "ema": [{"alpha": round(a / 10, 1)} for a in range(1, 10)],
+               "hm": [{"k": 5}, {"k": 20}], "robust_hm": [{"k": 5}]}
+CU_FAMILIES = {"exp_lat": [{"n_bins": b, "tail_weight": 0.0} for b in (10, 15, 20, 30)],
+               "exp_lat_cvar": [{"n_bins": b, "tail_weight": 0.1} for b in (10, 15, 20, 30)]}
+M5_PROFILE_NGHIA = HERE / "profiles_nghia_format"   # team M5 profiles (profiles/*.json) in Nghia's JSON layout
+
+
+# ------------------------------------------------------------------ Nghia adapter
+class NghiaWrap:
+    """Runs a Nghia BaseSplitPolicy inside Kyuhee's loop; feedback comes from realized_parts."""
+
+    def __init__(self, factory, name, model):
+        self.factory, self.name, self.model = factory, name, model
+
+    def reset(self, sc):
+        self.sc, self.probes, self.i = sc, 0, 0
+        cm = CostModel.load_json(M5_PROFILE_NGHIA / f"{self.model}_nchw_profile.json",
+                                 device_slowdown=sc.ds, tail_speedup=sc.ts)
+        self.pol = self.factory()
+        self.pol.reset(cm, trace_meta={"trace_id": "t"})
+
+    def decide(self, true_bw):
+        d = self.pol.decide(self.i)
+        if d.mode == "PROBE":
+            self.probes += 1
+        return d.split_point
+
+    def observe_parts(self, c, p, i):
+        ms = 1e-3
+        self.pol.observe(StepFeedback(
+            step_idx=i, split_point=c, nbytes_sent=int(p["bytes"]), t_dev_s=p["dev"] * ms, t_ser_s=p["ser"] * ms,
+            t_wire_s=(p["transfer"] + p["rtt"] + p["deser"] + p["remote"]) * ms, t_deser_s=p["deser"] * ms,
+            t_remote_s=p["remote"] * ms, t_rtt_s=p["rtt"] * ms, t_e2e_s=p["total"] * ms))
+        self.i += 1
+
+
+def p1_factory(cfg):
+    return lambda: AdaptivePolicy(copy.deepcopy(cfg), name="adaptive_p1")
+
+
+def p2_factory(cfg):
+    return lambda: NonStationaryANSPolicy(copy.deepcopy(cfg), name="ans_ns")
+
+
+def p1_base():
+    b = AdaptiveConfig.from_json(NGHIA / "configs" / "adaptive_v1_default.json")
+    b.estimator.bocpd_backend = "numpy"
+    return b
+
+
+def p2_base():
+    b = ANSConfig.from_json(NGHIA / "configs" / "ans_v2_default.json")
+    b.drift.bocpd_backend = "numpy"
+    return b
+
+
+def p1_stage1():
+    out = []
+    for a_lo, a_hi, lam, cp, th in itertools.product([0.15, 0.25, 0.35], [0.75, 0.85, 0.95], [30.0, 50.0, 80.0],
+                                                    [0.40, 0.50, 0.65], [0.05, 0.08, 0.12]):
+        c = p1_base()
+        c.estimator.alpha_low, c.estimator.alpha_high, c.estimator.hazard_lam = a_lo, a_hi, lam
+        c.estimator.cp_threshold, c.decision.hysteresis_theta = cp, th
+        out.append(c)
+    return out
+
+
+def p1_stage2(base):
+    out = []
+    for lag, k in itertools.product([1, 2], [4, 6, 8]):
+        c = copy.deepcopy(base)
+        c.estimator.cp_lag, c.fallback.probe_k_min, c.fallback.probe_k_max = lag, k, max(10, 2 * k)
+        out.append(c)
+    return out
+
+
+def p2_stage1():
+    out = []
+    for proxy, g, ucb, lam, th in itertools.product(["flops", "device_stage_ratio"], [0.75, 0.85, 0.92],
+                                                   [0.002, 0.005, 0.015], [0.05, 0.15, 0.25], [0.05, 0.08, 0.12]):
+        c = p2_base()
+        c.features.tail_proxy, c.regressor.discount_gamma, c.decision.alpha_ucb = proxy, g, ucb
+        c.regressor.ridge_lambda, c.decision.hysteresis_theta = lam, th
+        out.append(c)
+    return out
+
+
+def p2_stage2(base):
+    out = []
+    for g_rst, cp, k in itertools.product([0.15, 0.25, 0.40], [0.40, 0.50, 0.65], [4, 6, 8]):
+        c = copy.deepcopy(base)
+        c.regressor.gamma_reset, c.drift.cp_threshold = g_rst, cp
+        c.fallback.probe_k_min, c.fallback.probe_k_max = k, max(10, 2 * k)
+        out.append(c)
+    return out
+
+
+def p1_label(c):
+    return (f"a_lo={c.estimator.alpha_low},a_hi={c.estimator.alpha_high},lam={c.estimator.hazard_lam},"
+            f"cp={c.estimator.cp_threshold},lag={c.estimator.cp_lag},theta={c.decision.hysteresis_theta},"
+            f"k_min={c.fallback.probe_k_min}")
+
+
+def p2_label(c):
+    return (f"proxy={c.features.tail_proxy},gamma={c.regressor.discount_gamma},ucb={c.decision.alpha_ucb},"
+            f"lam={c.regressor.ridge_lambda},theta={c.decision.hysteresis_theta},g_rst={c.regressor.gamma_reset},"
+            f"cp={c.drift.cp_threshold},k_min={c.fallback.probe_k_min}")
+
+
+# ------------------------------------------------------------------ simulation
+def run(policy, sc, bws, link):
+    policy.reset(sc)
+    lat, cuts, dns = [], [], []
+    for i, bw in enumerate(bws):
+        t0 = time.perf_counter_ns()
+        c = policy.decide(bw)
+        dns.append(time.perf_counter_ns() - t0)
+        if isinstance(policy, OraclePolicy):          # clairvoyant: lowest realized latency
+            c = min(sc.splits, key=lambda s: sc.realized_parts(s, bws, i, link)["total"])
+        p = sc.realized_parts(c, bws, i, link)
+        lat.append(p["total"])
+        cuts.append(c)
+        if hasattr(policy, "observe_parts"):
+            policy.observe_parts(c, p, i)
+        else:
+            policy.observe(c, p["obs_bw"])
+    return {"lat": lat, "cuts": cuts, "decide_ns": dns, "probes": getattr(policy, "probes", 0)}
+
+
+G = {}
+
+
+def init(state):
+    G.update(state)
+
+
+def train_mean(make):
+    tot = cnt = 0
+    for r in G["rtts"]:
+        sc = G["scs"][r]
+        for bws in G["train"].values():
+            lat = run(make(), sc, bws, G["link"])["lat"]
+            tot += sum(lat)
+            cnt += len(lat)
+    return tot / cnt
+
+
+def task(t):
+    kind, key, payload = t
+    if kind == "ky":
+        fam, params, p = payload
+        return key, train_mean(lambda: make_policy(fam, p, **params))
+    if kind == "cu":
+        fam, params, p = payload
+        st = G["cu_states"][(params["n_bins"], params["tail_weight"])]
+        return key, train_mean(lambda: CP.make_policy(fam, p, **params, model_state=st))
+    if kind in ("p1", "p2"):
+        cfg = payload
+        fac = p1_factory(cfg) if kind == "p1" else p2_factory(cfg)
+        return key, train_mean(lambda: NghiaWrap(fac, kind, G["model"]))
+    raise ValueError(kind)
+
+
+def pmap(ex, tasks):
+    return dict(ex.map(task, tasks, chunksize=1))
+
+
+def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
+    scs = {r: Scenario(profile, r, ds, ts) for r in rtts}
+    cu_states = {(p["n_bins"], p["tail_weight"]): CP.ExpectedLatencyPolicy.fit_state(train, n_bins=p["n_bins"],
+                                                                                       tail_weight=p["tail_weight"])
+                 for fam in CU_FAMILIES for p in CU_FAMILIES[fam]}
+    state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states}
+    tuned = {}
+    with ProcessPoolExecutor(max_workers=workers, initializer=init, initargs=(state,)) as ex:
+        # Kyuhee + Cuong: params x probe_every, widened while the optimum sits on the upper edge
+        for kind, fams in (("ky", KY_FAMILIES), ("cu", CU_FAMILIES)):
+            for fam, plist in fams.items():
+                lo, hi, best = (0 if kind == "cu" else 1), PROBE_MAX, None
+                while True:
+                    res = pmap(ex, [(kind, (i, p), (fam, prm, p)) for i, prm in enumerate(plist)
+                                    for p in range(lo, hi + 1)])
+                    for (i, p), m in res.items():
+                        if best is None or m < best[0]:
+                            best = (m, plist[i], p)
+                    if best[2] < hi:
+                        break
+                    lo, hi = hi + 1, hi * 2
+                tuned[fam] = {"params": best[1], "probe_every": best[2], "train_mean_ms": round(best[0], 3)}
+                print(f"    [{model}] {fam:13s} {best[1]} probe{best[2]}  train mean {best[0]:.2f}", flush=True)
+        # Nghia: two-stage grids, same objective (mean)
+        for kind, s1, s2, lab in (("p1", p1_stage1, p1_stage2, p1_label), ("p2", p2_stage1, p2_stage2, p2_label)):
+            c1 = s1()
+            r1 = pmap(ex, [(kind, i, c) for i, c in enumerate(c1)])
+            b1 = min(r1, key=r1.get)
+            c2 = s2(c1[b1])
+            r2 = pmap(ex, [(kind, i, c) for i, c in enumerate(c2)])
+            b2 = min(r2, key=r2.get)
+            cfg = c2[b2]
+            name = "adaptive_p1" if kind == "p1" else "ans_ns"
+            tuned[name] = {"cfg": cfg, "params": lab(cfg), "train_mean_ms": round(r2[b2], 3)}
+            print(f"    [{model}] {name:13s} {lab(cfg)}  train mean {r2[b2]:.2f}", flush=True)
+    fixed_train = {}
+    for r in rtts:
+        means = {c: sum(sum(run(FixedPolicy(c), scs[r], b, link)["lat"]) for b in train.values()) for c in profile}
+        fixed_train[r] = min(means, key=means.get)
+    return scs, cu_states, tuned, fixed_train
+
+
+def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
+    groups = {}
+    for r, sc in scs.items():
+        for tr, bws in test.items():
+            orc = run(OraclePolicy(), sc, bws, link)
+            fixed = {c: run(FixedPolicy(c), sc, bws, link) for c in profile}
+            hb = min(fixed, key=lambda c: sum(fixed[c]["lat"]))
+            res = {"oracle": orc, "best_fixed(train)": fixed[fixed_train[r]], "best_fixed(hindsight)": fixed[hb],
+                   **{f"fix:{c}": v for c, v in fixed.items()}}
+            for fam in KY_FAMILIES:
+                t = tuned[fam]
+                res[fam] = run(make_policy(fam, t["probe_every"], **t["params"]), sc, bws, link)
+            res["last+probe0"] = run(make_policy("last", 0), sc, bws, link)
+            for fam in CU_FAMILIES:
+                t = tuned[fam]
+                st = cu_states[(t["params"]["n_bins"], t["params"]["tail_weight"])]
+                res[fam] = run(CP.make_policy(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
+            res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
+            res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
+            van = make_vanilla_ans_policy(p2_base(), name="vanilla_ans")
+            res["vanilla_ans"] = run(NghiaWrap(lambda: copy.deepcopy(van), "van", model), sc, bws, link)
+            for name, x in res.items():
+                g = groups.setdefault((r, name), {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [],
+                                                   "dns": [], "probes": 0})
+                g["lat"] += x["lat"]; g["olat"] += orc["lat"]; g["hlat"] += fixed[hb]["lat"]
+                g["cuts"] += x["cuts"]; g["pairs"].append((x["cuts"], orc["cuts"]))
+                g["dns"] += x["decide_ns"]; g["probes"] += x["probes"]
+    return groups
+
+
+OWNER = {"last": "Kyuhee", "ema": "Kyuhee", "hm": "Kyuhee", "robust_hm": "Kyuhee", "last+probe0": "Kyuhee(ablation)",
+         "exp_lat": "Cuong", "exp_lat_cvar": "Cuong", "adaptive_p1": "Nghia", "ans_ns": "Nghia",
+         "vanilla_ans": "Nghia(baseline)"}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", default="mobilenet_v3_large,resnet18")
+    ap.add_argument("--folds", default="car")
+    ap.add_argument("--rtts", default="5,20,50")
+    ap.add_argument("--ds", type=float, default=25.0)
+    ap.add_argument("--ts", type=float, default=40.0)
+    ap.add_argument("--link", choices=["rate", "trace"], default="rate")
+    ap.add_argument("--drop-row0", action="store_true",
+                    help="drop the first row of every trace (Nghia's no_row0); default keeps it")
+    ap.add_argument("--workers", type=int, default=max(1, min(9, (os.cpu_count() or 2) - 1)))
+    ap.add_argument("--out", type=Path, default=None)
+    a = ap.parse_args()
+    rtts = [float(x) for x in a.rtts.split(",")]
+    traces = {}
+    for p in sorted((REPO / "traces").glob("report_*.csv")):
+        with p.open() as f:
+            traces[p.name] = [float(r["bw_mbps"]) for r in csv.DictReader(f)]
+    if a.drop_row0:
+        traces = {k: v[1:] for k, v in traces.items()}
+    a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5_{a.ds:g}x{a.ts:g}"
+                                        + ("_norow0" if a.drop_row0 else "") + time.strftime("_%Y%m%d_%H%M%S"))
+    a.out.mkdir(parents=True, exist_ok=True)
+    rows, lines = [], []
+
+    def log(s):
+        print(s, flush=True); lines.append(s)
+
+    log(f"=== all team policies · M5 profiles · {a.ds:g}x/{a.ts:g}x · link={a.link} · RTT {rtts} · folds {a.folds} "
+        f"· row0={'dropped' if a.drop_row0 else 'kept'} ===")
+    for model in a.models.split(","):
+        profile = json.loads((REPO / "profiles" / f"{model}.json").read_text())["splits"]
+        for fold in a.folds.split(","):
+            train = {k: v for k, v in traces.items() if k.split("_")[1] != fold}
+            test = {k: v for k, v in traces.items() if k.split("_")[1] == fold}
+            t0 = time.time()
+            log(f"\n######## {model} · test={fold} ({len(test)} traces) · train {len(train)} traces")
+            scs, cu_states, tuned, fixed_train = tune_fold(model, profile, train, rtts, a.ds, a.ts, a.link, a.workers)
+            groups = evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, a.link)
+            t_local = scs[rtts[0]].latency(ALL_LOCAL, 1.0)
+            for r in rtts:
+                names = sorted({n for (rr, n) in groups if rr == r and not n.startswith("fix:")},
+                               key=lambda n: sum(groups[(r, n)]["lat"]) / len(groups[(r, n)]["lat"]))
+                log(f"\n  [{model} · test={fold} · RTT {r:g} ms · best_fixed(train)={fixed_train[r]}]")
+                log(f"  {'policy':<22}{'owner':<17}{'mean':>8}{'p95':>8}{'p99':>9}{'dynReg':>8}{'dyn%':>7}"
+                    f"{'statReg':>8}{'vsTrain%':>9}{'miss%':>7}{'sw/100':>7}{'probes':>7}{'det%':>6}{'delay':>6}{'dec_us':>8}")
+                bft = sum(groups[(r, "best_fixed(train)")]["lat"]) / len(groups[(r, "best_fixed(train)")]["lat"])
+                for n in names:
+                    g = groups[(r, n)]
+                    st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
+                    miss = 100 * sum(x > t_local + 1e-9 for x in g["lat"]) / len(g["lat"])
+                    vs_train = 100 * (st["mean_ms"] - bft) / bft
+                    log(f"  {n:<22}{OWNER.get(n, 'reference'):<17}{st['mean_ms']:8.1f}{st['p95_ms']:8.1f}{st['p99_ms']:9.1f}"
+                        f"{st['regret_dyn_ms']:8.1f}{st['regret_dyn_pct']:7.1f}{st['regret_static_ms']:8.1f}{vs_train:9.1f}"
+                        f"{miss:7.2f}{st['switch_per_100']:7.1f}{st['probes']:7d}{st['detected_pct']:6.1f}"
+                        f"{str(st['delay_median']):>6}{st['decide_us_p99']:8.1f}")
+                    rows.append({"model": model, "fold": fold, "rtt_ms": r, "policy": n, "owner": OWNER.get(n, "reference"),
+                                 "vs_best_fixed_train_pct": round(vs_train, 2), "deadline_miss_pct": round(miss, 2),
+                                 "tuned": json.dumps({k: v for k, v in tuned.get(n, {}).items() if k != "cfg"}),
+                                 **{k: v for k, v in st.items() if k != "cuts_used"},
+                                 "cuts_used": json.dumps(st["cuts_used"])})
+            # pooled over all RTTs, in the team table format
+            names = {n for (_, n) in groups if not n.startswith("fix:")}
+            pooled = {}
+            for n in names:
+                g = {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [], "dns": [], "probes": 0}
+                for r in rtts:
+                    x = groups[(r, n)]
+                    for k in ("lat", "olat", "hlat", "cuts", "pairs", "dns"):
+                        g[k] += x[k]
+                    g["probes"] += x["probes"]
+                pooled[n] = g
+            mean = lambda xs: sum(xs) / len(xs)
+            o_m, bt_m, bh_m = (mean(pooled[k]["lat"]) for k in ("oracle", "best_fixed(train)", "best_fixed(hindsight)"))
+            log(f"\n  [{model} · test={fold} · pooled over RTT {rtts}]")
+            log(f"  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | "
+                f"Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |")
+            log("  |---|---|---|---|---|---|---|---|---|---|")
+            ref = ["oracle", "best_fixed(hindsight)", "best_fixed(train)"]
+            rest = sorted((n for n in names if n not in ref), key=lambda n: mean(pooled[n]["lat"]))
+            for n in ref + rest:
+                g = pooled[n]
+                st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
+                m = st["mean_ms"]
+                miss = 100 * sum(x > t_local + 1e-9 for x in g["lat"]) / len(g["lat"])
+                rp = 0.0 if n.startswith("best_fixed") else st["decide_us_p99"]
+                log(f"  | {n} | {OWNER.get(n, 'Ref')} | {m:.2f} | {st['p99_ms']:.1f} | {100 * (m - o_m) / o_m:+.2f}% | "
+                    f"{100 * (bt_m - m) / bt_m:+.2f}% | {100 * (bh_m - m) / bh_m:+.2f}% | {miss:.2f}% | "
+                    f"{st['switch_per_100']:.2f} | {rp:.1f} |")
+                rows.append({"model": model, "fold": fold, "rtt_ms": "pooled", "policy": n,
+                             "owner": OWNER.get(n, "Ref"), "vs_best_fixed_train_pct": round(100 * (m - bt_m) / bt_m, 2),
+                             "deadline_miss_pct": round(miss, 2),
+                             "tuned": json.dumps({k: v for k, v in tuned.get(n, {}).items() if k != "cfg"}),
+                             **{k: v for k, v in st.items() if k != "cuts_used"}, "cuts_used": json.dumps(st["cuts_used"])})
+            log(f"\n  tuned: " + "; ".join(f"{k}={ {kk: vv for kk, vv in v.items() if kk != 'cfg'} }" for k, v in tuned.items()))
+            log(f"  fold time {time.time() - t0:.0f} s")
+    with (a.out / "summary.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader(); w.writerows(rows)
+    (a.out / "report.txt").write_text("\n".join(lines) + "\n")
+    log(f"Saved {a.out}")
+
+
+if __name__ == "__main__":
+    main()
