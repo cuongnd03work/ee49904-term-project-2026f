@@ -1,0 +1,49 @@
+
+============================================================================================
+VARIANT: no_row0__tmo_on | row0=no_row0 | hard_timeout=True | folds=['bicycle', 'bus', 'car', 'foot', 'train', 'tram'] | models=['resnet18', 'mobilenet_v3_large'] | rtts=[5.0, 20.0, 50.0]
+ds=25x | ts=40x | families=['ema', 'exp_lat', 'exp_lat_cvar', 'hm', 'last', 'p1', 'p2', 'robust_hm'] | workers=16 | fast_grid=False
+============================================================================================
+
+>>> [Fold test=bicycle] Train: 38 traces | Test: 2 traces
+  [P1 Tune | fold=bicycle] Done in 316.0s (12 scopes)
+  [P2 Tune | fold=bicycle] Done in 568.6s (12 scopes)
+  [Teammate Tune | fold=bicycle] Done in 28.5s (48 scopes)
+  [Fold test=bicycle] Complete in 973.6s
+
+>>> [Fold test=bus    ] Train: 29 traces | Test: 11 traces
+  [P1 Tune | fold=bus] Done in 240.3s (12 scopes)
+  [P2 Tune | fold=bus] Done in 429.3s (12 scopes)
+  [Teammate Tune | fold=bus] Done in 22.4s (48 scopes)
+  [Fold test=bus    ] Complete in 920.5s
+
+>>> [Fold test=car    ] Train: 32 traces | Test: 8 traces
+  [P1 Tune | fold=car] Done in 271.5s (12 scopes)
+  [P2 Tune | fold=car] Done in 422.4s (12 scopes)
+  [Teammate Tune | fold=car] Done in 24.8s (48 scopes)
+  [Fold test=car    ] Complete in 858.3s
+
+>>> [Fold test=foot   ] Train: 32 traces | Test: 8 traces
+  [P1 Tune | fold=foot] Done in 280.9s (12 scopes)
+  [P2 Tune | fold=foot] Done in 425.4s (12 scopes)
+  [Teammate Tune | fold=foot] Done in 25.2s (48 scopes)
+  [Fold test=foot   ] Complete in 866.5s
+
+>>> [Fold test=train  ] Train: 37 traces | Test: 3 traces
+  [P1 Tune | fold=train] Done in 304.3s (12 scopes)
+  [P2 Tune | fold=train] Done in 567.2s (12 scopes)
+  [Teammate Tune | fold=train] Done in 28.0s (48 scopes)
+  [Fold test=train  ] Complete in 961.4s
+
+>>> [Fold test=tram   ] Train: 32 traces | Test: 8 traces
+  [P1 Tune | fold=tram] Done in 282.7s (12 scopes)
+  [P2 Tune | fold=tram] Done in 430.1s (12 scopes)
+  [Teammate Tune | fold=tram] Done in 24.9s (48 scopes)
+  [Fold test=tram   ] Complete in 889.6s
+
+[VARIANT no_row0__tmo_on] Done in 5474.5s -> results/unified_lomo_ds25_ts40/no_row0__tmo_on
+
+============================================================================================
+UNIFIED 6-FOLD LOMO BENCHMARK COMPLETE in 5474.8s!
+  Root output -> results/unified_lomo_ds25_ts40
+  Summary     -> results/unified_lomo_ds25_ts40/CROSS_VARIANT_SUMMARY.md
+============================================================================================

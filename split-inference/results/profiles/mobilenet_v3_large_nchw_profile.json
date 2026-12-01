@@ -1,0 +1,99 @@
+{
+  "model_name": "mobilenet_v3_large",
+  "channels_last": false,
+  "split_order": [
+    "input",
+    "features0_2",
+    "features2_4",
+    "features4_7",
+    "features7_13",
+    "features13_17",
+    "all_local"
+  ],
+  "entries": {
+    "input": {
+      "split_point": "input",
+      "raw_numel": 150528,
+      "raw_fp32_bytes": 602112,
+      "tx_bytes_fp32": 603823,
+      "dev_ms_1x": 0.0,
+      "remote_ms_1x": 15.873283031396568,
+      "ser_ms": 1.4855859917588532,
+      "deser_ms": 1.2923830072395504
+    },
+    "features0_2": {
+      "split_point": "features0_2",
+      "raw_numel": 200704,
+      "raw_fp32_bytes": 802816,
+      "tx_bytes_fp32": 804527,
+      "dev_ms_1x": 0.9051929810084403,
+      "remote_ms_1x": 14.968090050388128,
+      "ser_ms": 1.5247989795170724,
+      "deser_ms": 1.349601021502167
+    },
+    "features2_4": {
+      "split_point": "features2_4",
+      "raw_numel": 75264,
+      "raw_fp32_bytes": 301056,
+      "tx_bytes_fp32": 302767,
+      "dev_ms_1x": 3.824835002887994,
+      "remote_ms_1x": 12.048448028508574,
+      "ser_ms": 0.9804440196603537,
+      "deser_ms": 1.1867510038428009
+    },
+    "features4_7": {
+      "split_point": "features4_7",
+      "raw_numel": 31360,
+      "raw_fp32_bytes": 125440,
+      "tx_bytes_fp32": 127151,
+      "dev_ms_1x": 7.399572990834713,
+      "remote_ms_1x": 8.473710040561855,
+      "ser_ms": 0.796067004557699,
+      "deser_ms": 1.112589961849153
+    },
+    "features7_13": {
+      "split_point": "features7_13",
+      "raw_numel": 21952,
+      "raw_fp32_bytes": 87808,
+      "tx_bytes_fp32": 89519,
+      "dev_ms_1x": 12.235070986207575,
+      "remote_ms_1x": 3.638212045188993,
+      "ser_ms": 0.7472499855794013,
+      "deser_ms": 1.114200975280255
+    },
+    "features13_17": {
+      "split_point": "features13_17",
+      "raw_numel": 47040,
+      "raw_fp32_bytes": 188160,
+      "tx_bytes_fp32": 189871,
+      "dev_ms_1x": 15.6163300271146,
+      "remote_ms_1x": 0.2569530042819679,
+      "ser_ms": 0.7864090148359537,
+      "deser_ms": 1.1420919909141958
+    },
+    "all_local": {
+      "split_point": "all_local",
+      "raw_numel": 0,
+      "raw_fp32_bytes": 0,
+      "tx_bytes_fp32": 0,
+      "dev_ms_1x": 15.873283031396568,
+      "remote_ms_1x": 0.0,
+      "ser_ms": 0.0,
+      "deser_ms": 0.0
+    }
+  },
+  "metadata": {
+    "source": "splitlib.profile_stages",
+    "threads": 4,
+    "repeats": 20,
+    "has_q2_overrides": true,
+    "stage_jitter_max_over_min": {
+      "features0_2": 1.11,
+      "features2_4": 1.13,
+      "features4_7": 1.091,
+      "features7_13": 1.068,
+      "features13_17": 1.248,
+      "head": 1.277
+    }
+  }
+}

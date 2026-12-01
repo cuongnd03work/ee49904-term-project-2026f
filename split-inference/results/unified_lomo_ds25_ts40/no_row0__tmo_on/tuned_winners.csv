@@ -1,0 +1,433 @@
+variant,fold_mode,policy,tuning_mode,model_scope,tune_rtt,objective,params,config_file
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.12584,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.13192,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.11436,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.13784,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.14648,"a_lo=0.35, a_hi=0.85, lam=30.0, cp_th=0.4, lag=2, theta=0.12, k_min=4",fold_bicycle__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.12795,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.12387,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.13672,"a_lo=0.25, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.1315,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.14033,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_bicycle__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.12174,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,bicycle,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.13055,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bicycle__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.18012,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_bicycle__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.19633,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_bicycle__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.16096,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=8",fold_bicycle__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__per_rtt,resnet18,rtt20,0.14079,"proxy=flops, gamma=0.92, ucb=0.015, lam=0.15, theta=0.12, g_rst=0.15, cp_th=0.4, k_min=4",fold_bicycle__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__per_rtt,resnet18,rtt5,0.14803,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=4",fold_bicycle__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__per_rtt,resnet18,rtt50,0.13017,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_bicycle__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.18103,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_bicycle__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,bicycle,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.139,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_bicycle__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,bicycle,ans_ns,shared_model__per_rtt,shared,rtt20,0.1619,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.15, cp_th=0.5, k_min=4",fold_bicycle__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,bicycle,ans_ns,shared_model__per_rtt,shared,rtt5,0.17245,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_bicycle__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,bicycle,ans_ns,shared_model__per_rtt,shared,rtt50,0.14725,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.65, k_min=4",fold_bicycle__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,bicycle,ans_ns,shared_model__pooled_rtt,shared,pooled,0.16143,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_bicycle__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,bicycle,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,225.116,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,211.299,{'alpha': 0.7} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,253.303,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__per_rtt,resnet18,rtt20,274.6,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__per_rtt,resnet18,rtt5,261.301,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__per_rtt,resnet18,rtt50,302.281,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,229.939,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,bicycle,ema,per_model__pooled_rtt,resnet18,pooled,279.394,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bicycle,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,239.547,"{'n_bins': 30, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bicycle,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,223.737,"{'n_bins': 10, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,bicycle,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,268.659,"{'n_bins': 20, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,bicycle,exp_lat,per_model__per_rtt,resnet18,rtt20,317.601,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bicycle,exp_lat,per_model__per_rtt,resnet18,rtt5,304.563,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bicycle,exp_lat,per_model__per_rtt,resnet18,rtt50,343.673,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bicycle,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,245.098,"{'n_bins': 30, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bicycle,exp_lat,per_model__pooled_rtt,resnet18,pooled,321.946,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,262.398,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,249.742,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,289.022,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,354.667,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,342.372,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,391.702,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,268.023,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,368.396,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bicycle,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,235.204,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,220.922,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,263.083,{'k': 5} probe=2,
+no_row0__tmo_on,bicycle,hm,per_model__per_rtt,resnet18,rtt20,291.575,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,hm,per_model__per_rtt,resnet18,rtt5,277.372,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,hm,per_model__per_rtt,resnet18,rtt50,321.946,{'k': 5} probe=2,
+no_row0__tmo_on,bicycle,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,239.81,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,hm,per_model__pooled_rtt,resnet18,pooled,297.196,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,last,per_model__per_rtt,mobilenet_v3_large,rtt20,227.686,{} probe=2,
+no_row0__tmo_on,bicycle,last,per_model__per_rtt,mobilenet_v3_large,rtt5,213.288,{} probe=2,
+no_row0__tmo_on,bicycle,last,per_model__per_rtt,mobilenet_v3_large,rtt50,255.54,{} probe=3,
+no_row0__tmo_on,bicycle,last,per_model__per_rtt,resnet18,rtt20,284.511,{} probe=2,
+no_row0__tmo_on,bicycle,last,per_model__per_rtt,resnet18,rtt5,269.984,{} probe=2,
+no_row0__tmo_on,bicycle,last,per_model__per_rtt,resnet18,rtt50,311.826,{} probe=2,
+no_row0__tmo_on,bicycle,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,232.239,{} probe=2,
+no_row0__tmo_on,bicycle,last,per_model__pooled_rtt,resnet18,pooled,288.774,{} probe=2,
+no_row0__tmo_on,bicycle,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,254.251,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,239.639,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,283.394,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__per_rtt,resnet18,rtt20,348.416,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__per_rtt,resnet18,rtt5,333.589,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__per_rtt,resnet18,rtt50,377.364,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,259.095,{'k': 5} probe=1,
+no_row0__tmo_on,bicycle,robust_hm,per_model__pooled_rtt,resnet18,pooled,353.123,{'k': 5} probe=1,
+no_row0__tmo_on,bus,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.12777,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_bus__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.13472,"a_lo=0.35, a_hi=0.75, lam=50.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.11783,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.14408,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.4, lag=2, theta=0.05, k_min=4",fold_bus__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.14976,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_bus__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.13265,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.4, lag=2, theta=0.12, k_min=4",fold_bus__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.1266,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,bus,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.14286,"a_lo=0.25, a_hi=0.75, lam=80.0, cp_th=0.4, lag=2, theta=0.05, k_min=4",fold_bus__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,bus,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.13542,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,bus,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.14185,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,bus,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.12661,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,bus,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.13463,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_bus__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,bus,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.18546,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_bus__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.19779,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_bus__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.16397,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=8",fold_bus__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__per_rtt,resnet18,rtt20,0.14812,"proxy=flops, gamma=0.92, ucb=0.015, lam=0.15, theta=0.08, g_rst=0.15, cp_th=0.4, k_min=4",fold_bus__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__per_rtt,resnet18,rtt5,0.15649,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.08, g_rst=0.15, cp_th=0.5, k_min=4",fold_bus__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__per_rtt,resnet18,rtt50,0.13777,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_bus__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.18674,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_bus__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,bus,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.14767,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.08, g_rst=0.15, cp_th=0.65, k_min=4",fold_bus__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,bus,ans_ns,shared_model__per_rtt,shared,rtt20,0.16803,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_bus__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,bus,ans_ns,shared_model__per_rtt,shared,rtt5,0.18107,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_bus__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,bus,ans_ns,shared_model__per_rtt,shared,rtt50,0.15637,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.08, g_rst=0.4, cp_th=0.4, k_min=4",fold_bus__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,bus,ans_ns,shared_model__pooled_rtt,shared,pooled,0.16755,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_bus__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,bus,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,229.884,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,bus,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,216.144,{'alpha': 0.7} probe=5,
+no_row0__tmo_on,bus,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,257.934,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,bus,ema,per_model__per_rtt,resnet18,rtt20,285.18,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bus,ema,per_model__per_rtt,resnet18,rtt5,272.073,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bus,ema,per_model__per_rtt,resnet18,rtt50,312.35,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bus,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,234.778,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,bus,ema,per_model__pooled_rtt,resnet18,pooled,289.868,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,bus,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,242.766,"{'n_bins': 15, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,bus,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,229.786,"{'n_bins': 15, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,bus,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,276.312,"{'n_bins': 15, 'tail_weight': 0.0} probe=3",
+no_row0__tmo_on,bus,exp_lat,per_model__per_rtt,resnet18,rtt20,323.213,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bus,exp_lat,per_model__per_rtt,resnet18,rtt5,310.182,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bus,exp_lat,per_model__per_rtt,resnet18,rtt50,349.272,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bus,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,249.742,"{'n_bins': 15, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,bus,exp_lat,per_model__pooled_rtt,resnet18,pooled,327.556,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,269.679,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,244.849,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,294.064,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,371.122,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,359.129,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,395.165,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,272.446,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,375.139,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,bus,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,241.034,{'k': 5} probe=1,
+no_row0__tmo_on,bus,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,227.114,{'k': 5} probe=1,
+no_row0__tmo_on,bus,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,268.502,{'k': 5} probe=2,
+no_row0__tmo_on,bus,hm,per_model__per_rtt,resnet18,rtt20,305.612,{'k': 5} probe=1,
+no_row0__tmo_on,bus,hm,per_model__per_rtt,resnet18,rtt5,290.728,{'k': 5} probe=1,
+no_row0__tmo_on,bus,hm,per_model__per_rtt,resnet18,rtt50,333.761,{'k': 5} probe=2,
+no_row0__tmo_on,bus,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,245.773,{'k': 5} probe=2,
+no_row0__tmo_on,bus,hm,per_model__pooled_rtt,resnet18,pooled,310.63,{'k': 5} probe=1,
+no_row0__tmo_on,bus,last,per_model__per_rtt,mobilenet_v3_large,rtt20,232.738,{} probe=4,
+no_row0__tmo_on,bus,last,per_model__per_rtt,mobilenet_v3_large,rtt5,218.828,{} probe=3,
+no_row0__tmo_on,bus,last,per_model__per_rtt,mobilenet_v3_large,rtt50,260.365,{} probe=3,
+no_row0__tmo_on,bus,last,per_model__per_rtt,resnet18,rtt20,296.314,{} probe=2,
+no_row0__tmo_on,bus,last,per_model__per_rtt,resnet18,rtt5,282.098,{} probe=2,
+no_row0__tmo_on,bus,last,per_model__per_rtt,resnet18,rtt50,323.393,{} probe=2,
+no_row0__tmo_on,bus,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,237.319,{} probe=3,
+no_row0__tmo_on,bus,last,per_model__pooled_rtt,resnet18,pooled,300.602,{} probe=2,
+no_row0__tmo_on,bus,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,259.968,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,245.22,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,289.223,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__per_rtt,resnet18,rtt20,363.193,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__per_rtt,resnet18,rtt5,348.384,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__per_rtt,resnet18,rtt50,392.443,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,264.803,{'k': 5} probe=1,
+no_row0__tmo_on,bus,robust_hm,per_model__pooled_rtt,resnet18,pooled,368.007,{'k': 5} probe=1,
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.13339,"a_lo=0.35, a_hi=0.85, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.13987,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.12138,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.4, lag=2, theta=0.05, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.14621,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.15119,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.13534,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.13169,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_car__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.14417,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_car__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.13979,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_car__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.14599,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_car__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.12975,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_car__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.13851,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_car__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.19314,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.20833,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.17042,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=8",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,resnet18,rtt20,0.14832,"proxy=flops, gamma=0.92, ucb=0.015, lam=0.15, theta=0.12, g_rst=0.15, cp_th=0.4, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,resnet18,rtt5,0.15246,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,resnet18,rtt50,0.1376,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.19192,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_car__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.14604,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_car__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__per_rtt,shared,rtt20,0.17145,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.15, cp_th=0.4, k_min=4",fold_car__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__per_rtt,shared,rtt5,0.18191,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_car__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__per_rtt,shared,rtt50,0.15639,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.65, k_min=4",fold_car__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__pooled_rtt,shared,pooled,0.17087,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_car__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,car,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,231.639,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,car,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,218.096,{'alpha': 0.7} probe=5,
+no_row0__tmo_on,car,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,259.735,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,car,ema,per_model__per_rtt,resnet18,rtt20,286.787,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,car,ema,per_model__per_rtt,resnet18,rtt5,273.252,{'alpha': 0.4} probe=5,
+no_row0__tmo_on,car,ema,per_model__per_rtt,resnet18,rtt50,314.126,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,car,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,236.566,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,car,ema,per_model__pooled_rtt,resnet18,pooled,291.461,{'alpha': 0.4} probe=5,
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,246.834,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,233.394,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,275.642,"{'n_bins': 30, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,resnet18,rtt20,325.466,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,resnet18,rtt5,312.441,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,resnet18,rtt50,351.513,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,252.813,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__pooled_rtt,resnet18,pooled,329.806,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,265.8,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,247.628,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,292.555,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,380.038,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,368.188,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,403.782,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,271.723,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,384.003,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,242.695,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,228.523,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,270.196,{'k': 5} probe=2,
+no_row0__tmo_on,car,hm,per_model__per_rtt,resnet18,rtt20,305.587,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,resnet18,rtt5,291.531,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,resnet18,rtt50,335.793,{'k': 5} probe=2,
+no_row0__tmo_on,car,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,247.306,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__pooled_rtt,resnet18,pooled,311.382,{'k': 5} probe=1,
+no_row0__tmo_on,car,last,per_model__per_rtt,mobilenet_v3_large,rtt20,234.475,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,mobilenet_v3_large,rtt5,220.301,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,mobilenet_v3_large,rtt50,262.265,{} probe=3,
+no_row0__tmo_on,car,last,per_model__per_rtt,resnet18,rtt20,298.119,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,resnet18,rtt5,283.771,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,resnet18,rtt50,324.737,{} probe=2,
+no_row0__tmo_on,car,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,239.047,{} probe=2,
+no_row0__tmo_on,car,last,per_model__pooled_rtt,resnet18,pooled,302.209,{} probe=2,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,262.529,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,248.059,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,291.523,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,resnet18,rtt20,365.244,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,resnet18,rtt5,350.411,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,resnet18,rtt50,394.929,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,267.371,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__pooled_rtt,resnet18,pooled,370.195,{'k': 5} probe=1,
+no_row0__tmo_on,foot,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.12652,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.13283,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_foot__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.11695,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.14059,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.14758,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_foot__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.13002,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_foot__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.12572,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,foot,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.13947,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,foot,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.13329,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,foot,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.13957,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,foot,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.12446,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,foot,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.13244,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_foot__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,foot,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.18333,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_foot__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.19965,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_foot__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.16294,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=8",fold_foot__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__per_rtt,resnet18,rtt20,0.14237,"proxy=flops, gamma=0.92, ucb=0.015, lam=0.15, theta=0.08, g_rst=0.15, cp_th=0.4, k_min=4",fold_foot__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__per_rtt,resnet18,rtt5,0.15139,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.08, g_rst=0.15, cp_th=0.5, k_min=4",fold_foot__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__per_rtt,resnet18,rtt50,0.13209,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_foot__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.18262,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_foot__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,foot,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.14163,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_foot__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,foot,ans_ns,shared_model__per_rtt,shared,rtt20,0.16406,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.15, cp_th=0.5, k_min=4",fold_foot__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,foot,ans_ns,shared_model__per_rtt,shared,rtt5,0.17569,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_foot__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,foot,ans_ns,shared_model__per_rtt,shared,rtt50,0.15001,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.15, cp_th=0.4, k_min=4",fold_foot__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,foot,ans_ns,shared_model__pooled_rtt,shared,pooled,0.16387,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_foot__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,foot,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,224.799,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,foot,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,211.005,{'alpha': 0.7} probe=3,
+no_row0__tmo_on,foot,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,253.108,{'alpha': 0.8} probe=4,
+no_row0__tmo_on,foot,ema,per_model__per_rtt,resnet18,rtt20,274.39,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,foot,ema,per_model__per_rtt,resnet18,rtt5,261.051,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,foot,ema,per_model__per_rtt,resnet18,rtt50,301.776,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,foot,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,229.712,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,foot,ema,per_model__pooled_rtt,resnet18,pooled,279.073,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,foot,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,237.323,"{'n_bins': 10, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,foot,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,223.932,"{'n_bins': 10, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,foot,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,267.193,"{'n_bins': 15, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,foot,exp_lat,per_model__per_rtt,resnet18,rtt20,317.378,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,foot,exp_lat,per_model__per_rtt,resnet18,rtt5,304.342,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,foot,exp_lat,per_model__per_rtt,resnet18,rtt50,343.448,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,foot,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,245.345,"{'n_bins': 15, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,foot,exp_lat,per_model__pooled_rtt,resnet18,pooled,321.723,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,261.129,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,248.493,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,292.003,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,354.723,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,342.478,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,384.021,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,267.208,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,363.76,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,foot,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,235.561,{'k': 5} probe=1,
+no_row0__tmo_on,foot,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,221.15,{'k': 5} probe=1,
+no_row0__tmo_on,foot,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,263.495,{'k': 5} probe=1,
+no_row0__tmo_on,foot,hm,per_model__per_rtt,resnet18,rtt20,292.489,{'k': 5} probe=1,
+no_row0__tmo_on,foot,hm,per_model__per_rtt,resnet18,rtt5,278.326,{'k': 5} probe=1,
+no_row0__tmo_on,foot,hm,per_model__per_rtt,resnet18,rtt50,323.236,{'k': 5} probe=2,
+no_row0__tmo_on,foot,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,240.069,{'k': 5} probe=1,
+no_row0__tmo_on,foot,hm,per_model__pooled_rtt,resnet18,pooled,298.212,{'k': 5} probe=1,
+no_row0__tmo_on,foot,last,per_model__per_rtt,mobilenet_v3_large,rtt20,227.332,{} probe=2,
+no_row0__tmo_on,foot,last,per_model__per_rtt,mobilenet_v3_large,rtt5,212.953,{} probe=2,
+no_row0__tmo_on,foot,last,per_model__per_rtt,mobilenet_v3_large,rtt50,255.268,{} probe=3,
+no_row0__tmo_on,foot,last,per_model__per_rtt,resnet18,rtt20,283.804,{} probe=2,
+no_row0__tmo_on,foot,last,per_model__per_rtt,resnet18,rtt5,269.54,{} probe=2,
+no_row0__tmo_on,foot,last,per_model__per_rtt,resnet18,rtt50,310.853,{} probe=2,
+no_row0__tmo_on,foot,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,231.911,{} probe=2,
+no_row0__tmo_on,foot,last,per_model__pooled_rtt,resnet18,pooled,288.066,{} probe=2,
+no_row0__tmo_on,foot,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,254.343,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,239.757,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,283.738,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__per_rtt,resnet18,rtt20,347.721,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__per_rtt,resnet18,rtt5,332.998,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__per_rtt,resnet18,rtt50,377.226,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,259.28,{'k': 5} probe=1,
+no_row0__tmo_on,foot,robust_hm,per_model__pooled_rtt,resnet18,pooled,352.649,{'k': 5} probe=1,
+no_row0__tmo_on,train,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.11569,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.12226,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.10559,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.12458,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.13469,"a_lo=0.15, a_hi=0.75, lam=30.0, cp_th=0.4, lag=2, theta=0.12, k_min=4",fold_train__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.11494,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.11442,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,train,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.12321,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,train,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.11992,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,train,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.12639,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,train,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.11054,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,train,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.11895,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_train__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,train,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.16839,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_train__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.18324,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_train__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.15263,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.5, k_min=6",fold_train__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__per_rtt,resnet18,rtt20,0.1295,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.15, theta=0.12, g_rst=0.25, cp_th=0.4, k_min=4",fold_train__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__per_rtt,resnet18,rtt5,0.13655,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.08, g_rst=0.15, cp_th=0.4, k_min=4",fold_train__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__per_rtt,resnet18,rtt50,0.118,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.4, k_min=4",fold_train__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.16945,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_train__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,train,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.12691,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.4, k_min=4",fold_train__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,train,ans_ns,shared_model__per_rtt,shared,rtt20,0.14877,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_train__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,train,ans_ns,shared_model__per_rtt,shared,rtt5,0.16002,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_train__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,train,ans_ns,shared_model__per_rtt,shared,rtt50,0.13564,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.15, cp_th=0.4, k_min=4",fold_train__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,train,ans_ns,shared_model__pooled_rtt,shared,pooled,0.1495,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.4, k_min=4",fold_train__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,train,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,220.492,{'alpha': 0.4} probe=5,
+no_row0__tmo_on,train,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,206.167,{'alpha': 0.4} probe=7,
+no_row0__tmo_on,train,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,248.549,{'alpha': 0.5} probe=4,
+no_row0__tmo_on,train,ema,per_model__per_rtt,resnet18,rtt20,264.982,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,train,ema,per_model__per_rtt,resnet18,rtt5,250.968,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,train,ema,per_model__per_rtt,resnet18,rtt50,293.207,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,train,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,225.18,{'alpha': 0.4} probe=7,
+no_row0__tmo_on,train,ema,per_model__pooled_rtt,resnet18,pooled,269.719,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,train,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,231.146,"{'n_bins': 10, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,train,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,217.432,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,train,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,262.654,"{'n_bins': 30, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,train,exp_lat,per_model__per_rtt,resnet18,rtt20,310.627,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,train,exp_lat,per_model__per_rtt,resnet18,rtt5,280.883,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,train,exp_lat,per_model__per_rtt,resnet18,rtt50,336.779,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,train,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,239.504,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,train,exp_lat,per_model__pooled_rtt,resnet18,pooled,309.43,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,256.136,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,238.161,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,281.201,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,347.921,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,335.619,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,372.521,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,260.317,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,352.02,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,train,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,228.796,{'k': 5} probe=1,
+no_row0__tmo_on,train,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,214.192,{'k': 5} probe=1,
+no_row0__tmo_on,train,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,257.164,{'k': 5} probe=1,
+no_row0__tmo_on,train,hm,per_model__per_rtt,resnet18,rtt20,279.131,{'k': 5} probe=1,
+no_row0__tmo_on,train,hm,per_model__per_rtt,resnet18,rtt5,265.084,{'k': 5} probe=1,
+no_row0__tmo_on,train,hm,per_model__per_rtt,resnet18,rtt50,310.269,{'k': 5} probe=2,
+no_row0__tmo_on,train,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,233.384,{'k': 5} probe=1,
+no_row0__tmo_on,train,hm,per_model__pooled_rtt,resnet18,pooled,285.018,{'k': 5} probe=1,
+no_row0__tmo_on,train,last,per_model__per_rtt,mobilenet_v3_large,rtt20,222.504,{} probe=2,
+no_row0__tmo_on,train,last,per_model__per_rtt,mobilenet_v3_large,rtt5,208.129,{} probe=2,
+no_row0__tmo_on,train,last,per_model__per_rtt,mobilenet_v3_large,rtt50,250.721,{} probe=2,
+no_row0__tmo_on,train,last,per_model__per_rtt,resnet18,rtt20,275.56,{} probe=2,
+no_row0__tmo_on,train,last,per_model__per_rtt,resnet18,rtt5,261.137,{} probe=2,
+no_row0__tmo_on,train,last,per_model__per_rtt,resnet18,rtt50,303.139,{} probe=2,
+no_row0__tmo_on,train,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,227.118,{} probe=2,
+no_row0__tmo_on,train,last,per_model__pooled_rtt,resnet18,pooled,279.945,{} probe=2,
+no_row0__tmo_on,train,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,247.513,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,232.717,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,276.959,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__per_rtt,resnet18,rtt20,334.634,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__per_rtt,resnet18,rtt5,319.944,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__per_rtt,resnet18,rtt50,364.682,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,252.396,{'k': 5} probe=1,
+no_row0__tmo_on,train,robust_hm,per_model__pooled_rtt,resnet18,pooled,339.753,{'k': 5} probe=1,
+no_row0__tmo_on,tram,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.12286,"a_lo=0.35, a_hi=0.75, lam=50.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.12896,"a_lo=0.35, a_hi=0.75, lam=50.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.11228,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.13554,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.14342,"a_lo=0.15, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_tram__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.12485,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.08, k_min=4",fold_tram__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.12135,"a_lo=0.35, a_hi=0.75, lam=30.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,tram,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.13404,"a_lo=0.15, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.12, k_min=4",fold_tram__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,tram,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.12909,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,tram,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.13673,"a_lo=0.25, a_hi=0.75, lam=30.0, cp_th=0.5, lag=2, theta=0.05, k_min=4",fold_tram__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,tram,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.11953,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,tram,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.1279,"a_lo=0.35, a_hi=0.75, lam=80.0, cp_th=0.65, lag=2, theta=0.05, k_min=4",fold_tram__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,tram,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.18018,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_tram__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.19612,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_tram__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.16127,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=8",fold_tram__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__per_rtt,resnet18,rtt20,0.13351,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.5, k_min=4",fold_tram__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__per_rtt,resnet18,rtt5,0.13962,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.25, theta=0.08, g_rst=0.25, cp_th=0.4, k_min=4",fold_tram__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__per_rtt,resnet18,rtt50,0.1234,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_tram__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.17972,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.05, theta=0.05, g_rst=0.4, cp_th=0.65, k_min=4",fold_tram__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,tram,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.13174,"proxy=flops, gamma=0.92, ucb=0.002, lam=0.25, theta=0.12, g_rst=0.15, cp_th=0.65, k_min=4",fold_tram__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,tram,ans_ns,shared_model__per_rtt,shared,rtt20,0.15664,"proxy=device_stage_ratio, gamma=0.85, ucb=0.002, lam=0.05, theta=0.05, g_rst=0.25, cp_th=0.65, k_min=4",fold_tram__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,tram,ans_ns,shared_model__per_rtt,shared,rtt5,0.16958,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.08, g_rst=0.4, cp_th=0.4, k_min=4",fold_tram__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,tram,ans_ns,shared_model__per_rtt,shared,rtt50,0.14287,"proxy=device_stage_ratio, gamma=0.92, ucb=0.002, lam=0.05, theta=0.08, g_rst=0.25, cp_th=0.65, k_min=4",fold_tram__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,tram,ans_ns,shared_model__pooled_rtt,shared,pooled,0.15816,"proxy=device_stage_ratio, gamma=0.92, ucb=0.015, lam=0.05, theta=0.08, g_rst=0.15, cp_th=0.4, k_min=4",fold_tram__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,tram,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,222.987,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,tram,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,209.018,{'alpha': 0.7} probe=5,
+no_row0__tmo_on,tram,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,251.428,{'alpha': 0.6} probe=6,
+no_row0__tmo_on,tram,ema,per_model__per_rtt,resnet18,rtt20,268.125,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,tram,ema,per_model__per_rtt,resnet18,rtt5,254.581,{'alpha': 0.3} probe=4,
+no_row0__tmo_on,tram,ema,per_model__per_rtt,resnet18,rtt50,296.217,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,tram,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,227.851,{'alpha': 0.6} probe=5,
+no_row0__tmo_on,tram,ema,per_model__pooled_rtt,resnet18,pooled,273.107,{'alpha': 0.3} probe=5,
+no_row0__tmo_on,tram,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,236.649,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,220.766,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,266.768,"{'n_bins': 15, 'tail_weight': 0.0} probe=2",
+no_row0__tmo_on,tram,exp_lat,per_model__per_rtt,resnet18,rtt20,305.715,"{'n_bins': 30, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat,per_model__per_rtt,resnet18,rtt5,292.422,"{'n_bins': 30, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat,per_model__per_rtt,resnet18,rtt50,342.886,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,244.598,"{'n_bins': 10, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat,per_model__pooled_rtt,resnet18,pooled,313.674,"{'n_bins': 30, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,255.133,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,239.938,"{'n_bins': 30, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,281.199,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,335.678,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,323.057,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,360.921,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,259.477,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,339.885,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,tram,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,231.951,{'k': 5} probe=1,
+no_row0__tmo_on,tram,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,217.699,{'k': 5} probe=1,
+no_row0__tmo_on,tram,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,260.449,{'k': 5} probe=1,
+no_row0__tmo_on,tram,hm,per_model__per_rtt,resnet18,rtt20,284.15,{'k': 5} probe=1,
+no_row0__tmo_on,tram,hm,per_model__per_rtt,resnet18,rtt5,270.06,{'k': 5} probe=1,
+no_row0__tmo_on,tram,hm,per_model__per_rtt,resnet18,rtt50,315.203,{'k': 5} probe=2,
+no_row0__tmo_on,tram,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,236.7,{'k': 5} probe=1,
+no_row0__tmo_on,tram,hm,per_model__pooled_rtt,resnet18,pooled,289.909,{'k': 5} probe=1,
+no_row0__tmo_on,tram,last,per_model__per_rtt,mobilenet_v3_large,rtt20,225.211,{} probe=3,
+no_row0__tmo_on,tram,last,per_model__per_rtt,mobilenet_v3_large,rtt5,210.845,{} probe=3,
+no_row0__tmo_on,tram,last,per_model__per_rtt,mobilenet_v3_large,rtt50,253.29,{} probe=3,
+no_row0__tmo_on,tram,last,per_model__per_rtt,resnet18,rtt20,277.988,{} probe=2,
+no_row0__tmo_on,tram,last,per_model__per_rtt,resnet18,rtt5,263.227,{} probe=2,
+no_row0__tmo_on,tram,last,per_model__per_rtt,resnet18,rtt50,305.972,{} probe=2,
+no_row0__tmo_on,tram,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,229.782,{} probe=3,
+no_row0__tmo_on,tram,last,per_model__pooled_rtt,resnet18,pooled,282.396,{} probe=2,
+no_row0__tmo_on,tram,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,250.208,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,235.428,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,280.295,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__per_rtt,resnet18,rtt20,340.104,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__per_rtt,resnet18,rtt5,324.981,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__per_rtt,resnet18,rtt50,370.004,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,255.31,{'k': 5} probe=1,
+no_row0__tmo_on,tram,robust_hm,per_model__pooled_rtt,resnet18,pooled,345.03,{'k': 5} probe=1,

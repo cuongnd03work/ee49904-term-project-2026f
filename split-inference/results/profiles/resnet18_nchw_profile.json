@@ -1,0 +1,99 @@
+{
+  "model_name": "resnet18",
+  "channels_last": false,
+  "split_order": [
+    "input",
+    "stem",
+    "layer1",
+    "layer2",
+    "layer3",
+    "layer4",
+    "all_local"
+  ],
+  "entries": {
+    "input": {
+      "split_point": "input",
+      "raw_numel": 150528,
+      "raw_fp32_bytes": 602112,
+      "tx_bytes_fp32": 603813,
+      "dev_ms_1x": 0.0,
+      "remote_ms_1x": 24.20034894021228,
+      "ser_ms": 1.4697699807584286,
+      "deser_ms": 1.2719429796561599
+    },
+    "stem": {
+      "split_point": "stem",
+      "raw_numel": 200704,
+      "raw_fp32_bytes": 802816,
+      "tx_bytes_fp32": 804517,
+      "dev_ms_1x": 4.071333969477564,
+      "remote_ms_1x": 20.129014970734715,
+      "ser_ms": 1.5305050183087587,
+      "deser_ms": 1.4857060159556568
+    },
+    "layer1": {
+      "split_point": "layer1",
+      "raw_numel": 200704,
+      "raw_fp32_bytes": 802816,
+      "tx_bytes_fp32": 804517,
+      "dev_ms_1x": 8.849518955685198,
+      "remote_ms_1x": 15.350829984527081,
+      "ser_ms": 1.526820007711649,
+      "deser_ms": 1.4692170079797506
+    },
+    "layer2": {
+      "split_point": "layer2",
+      "raw_numel": 100352,
+      "raw_fp32_bytes": 401408,
+      "tx_bytes_fp32": 403109,
+      "dev_ms_1x": 13.34188092732802,
+      "remote_ms_1x": 10.85846801288426,
+      "ser_ms": 1.1061889817938209,
+      "deser_ms": 1.291378983296454
+    },
+    "layer3": {
+      "split_point": "layer3",
+      "raw_numel": 50176,
+      "raw_fp32_bytes": 200704,
+      "tx_bytes_fp32": 202405,
+      "dev_ms_1x": 17.987336905207485,
+      "remote_ms_1x": 6.213012035004795,
+      "ser_ms": 0.8116649696603417,
+      "deser_ms": 1.1949819745495915
+    },
+    "layer4": {
+      "split_point": "layer4",
+      "raw_numel": 25088,
+      "raw_fp32_bytes": 100352,
+      "tx_bytes_fp32": 102053,
+      "dev_ms_1x": 24.112389946822077,
+      "remote_ms_1x": 0.08795899339020252,
+      "ser_ms": 0.5207890062592924,
+      "deser_ms": 1.1608650092966855
+    },
+    "all_local": {
+      "split_point": "all_local",
+      "raw_numel": 0,
+      "raw_fp32_bytes": 0,
+      "tx_bytes_fp32": 0,
+      "dev_ms_1x": 24.20034894021228,
+      "remote_ms_1x": 0.0,
+      "ser_ms": 0.0,
+      "deser_ms": 0.0
+    }
+  },
+  "metadata": {
+    "source": "splitlib.profile_stages",
+    "threads": 4,
+    "repeats": 20,
+    "has_q2_overrides": true,
+    "stage_jitter_max_over_min": {
+      "stem": 1.135,
+      "layer1": 1.038,
+      "layer2": 1.034,
+      "layer3": 1.018,
+      "layer4": 1.04,
+      "head": 1.245
+    }
+  }
+}
