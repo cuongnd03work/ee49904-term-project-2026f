@@ -91,9 +91,10 @@ on the device, so every request produces a result.
 - **exp_lat_cvar.** It is the only policy that holds p99 at the all_local cost (1053 ms). It gives up
   about 17 ms of mean and has a worse p95.
 - **Train fold.** No policy avoids p99 = 3687 ms on the train fold (3 traces with long outages).
-- **Pending.** All of the above assumes switching cuts is free. That is the open check in section 4.
+- **Switch cost.** The table above assumes switching cuts is free. Section 4 adds a cost per switch:
+  p99 still favours exp_lat_cvar, but on mean adaptive_p1 overtakes exp_lat from C = 5 ms.
 
-## 4. Switch-cost sensitivity (running)
+## 4. Switch-cost sensitivity
 
 `measure_switch_cost.py` found almost no switching cost in the kit harness. Changing cuts there
 costs nothing, because both processes keep the whole model in memory and the cut is sent with
@@ -101,12 +102,42 @@ every request. resnet18's later cuts still showed +2 to +3 ms at 1x. A real depl
 partitions or swaps compiled graphs would pay more.
 
 `run_all_policies.py --switch-cost C` adds C ms to every request whose cut differs from the previous
-one, probes included. Every policy is re-tuned under the same cost. Exp 1 is being re-run with
-C = 5 / 20 / 50 ms. These values are assumptions, used to find where the ranking changes.
+one, probes included. Every policy is re-tuned under the same cost. Exp 1 (timeout + local finish,
+all 6 folds) was re-run with C = 5 / 20 / 50 ms. **These C values are assumptions**, chosen to find
+where the ranking changes. They are not measurements.
 
-- **Mean only, before the re-run.** adaptive_p1 overtakes exp_lat once C > about 0.5 ms, because it
-  switches 3.6x less often.
-- **p99** needs the re-run. Results will be added here.
+Results: `team_eval/results/all_rate_M5mono_25x40_norow0_timeout_localfinish_sw{5,20,50}_*/`
+(C = 0 is the original Exp 1 folder). Pooled over RTTs and all folds. Each cell is mean / p99 (ms).
+
+| mobilenet | C = 0 | C = 5 | C = 20 | C = 50 |
+|---|---|---|---|---|
+| exp_lat (Cuong) | 255.2 / 1406.7 | 256.6 / 1411.7 | 260.5 / 1426.7 | 268.4 / 1441.7 |
+| adaptive_p1 (Nghia) | **255.1** / 1435.0 | **255.6** / 1449.4 | **256.7** / 1465.0 | **258.2** / 1454.9 |
+| exp_lat_cvar (Cuong) | 272.4 / **1053.3** | 273.9 / **1058.3** | 278.3 / **1073.3** | 287.2 / **1103.3** |
+| best_fixed(train) | 271.4 / 3686.8 | 271.4 / 3686.8 | 271.4 / 3686.8 | 271.4 / 3686.8 |
+| switches / 100: exp_lat · adaptive_p1 · cvar | 26.5 · 7.3 · 29.8 | 26.5 · 7.0 · 29.8 | 26.5 · 6.1 · 29.8 | 26.5 · 5.7 · 29.8 |
+| deadline miss: exp_lat · adaptive_p1 · cvar | 1.19 · 1.21 · 0.99% | 3.45 · 2.12 · 4.75% | 3.46 · 2.15 · 4.76% | 3.47 · 2.14 · 4.77% |
+
+| resnet18 | C = 0 | C = 5 | C = 20 | C = 50 |
+|---|---|---|---|---|
+| exp_lat, exp_lat_cvar | 138.9 / 138.9 | 138.9 / 138.9 | 138.9 / 138.9 | 138.9 / 138.9 |
+| adaptive_p1 | 142.9 / 242.6 | 143.7 / 247.9 | 145.8 / 261.8 | 149.9 / 290.5 |
+| adaptive_p1 deadline miss | 8.81% | 15.53% | 15.95% | 16.43% |
+
+- **The p99 ranking does not change.** exp_lat_cvar has the best p99 at every C. Its p99 is
+  all_local + C (1053.3 + C), 340–390 ms below the other two.
+- **The mean ranking flips at C = 5 ms.** adaptive_p1 is 1 ms ahead of exp_lat at C = 5 and 10 ms
+  ahead at C = 50. It switches 4–5x less often, and re-tuning lowers its switch rate further
+  (7.3 → 5.7). Cuong's policies have no hysteresis parameter, so re-tuning cannot reduce their
+  switching (26.5 and 29.8 at every C).
+- **exp_lat_cvar's mean cost grows with C:** 17 ms behind the best mean at C = 0, 29 ms at C = 50.
+- **resnet18:** Cuong's two policies never switch (always input), so C does not affect them.
+  adaptive_p1 gets worse: p99 242.6 → 290.5, miss 8.8% → 16.4%.
+- **Deadline miss jumps once C > 0 and then stays flat.** A miss is latency above all_local. A
+  request that hits the timeout and finishes locally costs exactly all_local, so if it also switches
+  cuts, any C > 0 pushes it over. The flat 3.45 / 3.46 / 3.47% for exp_lat across C = 5 / 20 / 50 is
+  consistent with this: the extra misses sit just above the deadline, not far past it. Not verified
+  request by request.
 
 ## 5. Q2: live harness (`q2_live/`)
 
@@ -156,9 +187,10 @@ What happens when the Q2 measurements are put back into the model:
    about 6–8%.
 2. **Scenario factors.** Keep 25x/40x and call it an assumption, or switch to the sourced 16x/37x.
 3. **Final policy.**
-   - exp_lat (balanced) or exp_lat_cvar (p99 first).
-   - Wait for the switch-cost re-run first.
-   - adaptive_p1 is the alternative if switching turns out to be expensive.
+   - p99 first: exp_lat_cvar. It has the best p99 at every switch cost tested (0–50 ms), and it is
+     safe on resnet18.
+   - Mean first: exp_lat if switching is free; adaptive_p1 if a switch costs 5 ms or more. But
+     adaptive_p1 is weak on resnet18 (miss 8.8–16.4%).
 4. **Q3 gap.** Gap 4 (bounded, verifiable autonomy) fits Extension A best.
 5. **Live harness for the policy.** Not done. The BRIEF allows the scenario model alone. At 1x/1x
    all_local always wins, so a live run could not rank policies.
@@ -170,6 +202,7 @@ cd split-inference/team_eval
 $SPLIT_VENV/bin/python build_monotonic_profile.py                       # monotonic profile
 $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish   # Exp 1
 $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0                          # Exp 2
+for c in 5 20 50; do $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish --switch-cost $c; done   # section 4
 cd ../q2_live && $SPLIT_VENV/bin/python run_q2_live.py && $SPLIT_VENV/bin/python run_q2_extra.py
 cd ../q1_regimes && $SPLIT_VENV/bin/python run_q1_regimes.py
 ```
