@@ -39,8 +39,11 @@ Results go to `results/<fold>_<link>_M5_<ds>x<ts>[_norow0]_<timestamp>/`:
                        #   an aborted request costs device + ser + timeout (no result)
 --timeout-local-finish # timeout, and the aborted request also pays the rest of the model on the device
                        #   (all_local - device time already spent), so every request still yields a result
+--profile-set monotonic  # per-stage minima summed per cut (build_monotonic_profile.py); see ../KYUHEE_PROGRESS.md §2
+--switch-cost 20       # sensitivity: +20 ms on every request whose cut differs from the previous one (default 0)
 --link trace           # payload drains through the trace second by second
 --folds car,bus        # other held-out modes
+--folds all            # 6-fold leave-one-mode-out, plus an ALL FOLDS pooled table; tuned values go to tuned.json
 --ds 16 --ts 37        # other scenario factors
 --models resnet18
 ```
@@ -63,6 +66,9 @@ Other saved runs (mobilenet + resnet18 unless noted), all car fold:
 | `results/car_rate_M5_25x40_norow0_mobilenet/` | dropped | none (mobilenet only) |
 | `results/car_rate_M5_25x40_norow0_timeout/` | dropped | Nghia's (aborted = timeout, no result) |
 | `results/car_rate_M5_25x40_norow0_timeout_localfinish/` | dropped | timeout + finish locally |
+
+All-fold runs with the monotonic profile are described in [`ALL_FOLDS_RESULTS.md`](ALL_FOLDS_RESULTS.md):
+`results/all_rate_M5mono_25x40_norow0_timeout_localfinish_*` (Exp 1) and `results/all_rate_M5mono_25x40_norow0_*` (Exp 2).
 
 With `--drop-row0`, best_fixed(train) p99 drops to about 874, below the adaptive policies' 1065. Car's fixed-cut latency distribution has a jump right at the top 1%, so removing 8 rows moves the p99 across it.
 
