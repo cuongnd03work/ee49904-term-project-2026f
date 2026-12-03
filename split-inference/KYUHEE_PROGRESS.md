@@ -9,6 +9,7 @@ results folder in this branch. The detailed docs it links to have the full table
 | Extension A, car-fold checks: row 0, timeout | [`team_eval/ROW0_MOBILENET_CAR.md`](team_eval/ROW0_MOBILENET_CAR.md), [`team_eval/TIMEOUT_CAR.md`](team_eval/TIMEOUT_CAR.md) | `team_eval/results/car_*` |
 | How to run the unified policy script | [`team_eval/README.md`](team_eval/README.md) | |
 | Q2 live harness (items 1–3) | [`q2_live/README.md`](q2_live/README.md) | `q2_live/results/` |
+| Partition switch cost (measured) | section 4.1 below | `switch_cost/results/` |
 | Q1 regime boundaries + Q2 item 4 | [`q1_regimes/README.md`](q1_regimes/README.md) | `q1_regimes/results/` |
 | My first Extension A write-up (my 4 estimators only) | [`EXTENSION_A_KYUHEE.md`](EXTENSION_A_KYUHEE.md) | `results/policy_eval_*` |
 
@@ -91,20 +92,70 @@ on the device, so every request produces a result.
 - **exp_lat_cvar.** It is the only policy that holds p99 at the all_local cost (1053 ms). It gives up
   about 17 ms of mean and has a worse p95.
 - **Train fold.** No policy avoids p99 = 3687 ms on the train fold (3 traces with long outages).
-- **Switch cost.** The table above assumes switching cuts is free. Section 4 adds a cost per switch:
-  p99 still favours exp_lat_cvar, but on mean adaptive_p1 overtakes exp_lat from C = 5 ms.
+- **Switch cost.** The table above assumes switching cuts is free. That holds when every partition
+  is kept in memory: the measured cost is 0.7 ms or less (section 4.1). Section 4.2 adds a cost per
+  switch. p99 still favours exp_lat_cvar, but on mean adaptive_p1 overtakes exp_lat from C = 5 ms.
 
-## 4. Switch-cost sensitivity
+## 4. Switch cost: measured, then sensitivity
 
 `measure_switch_cost.py` found almost no switching cost in the kit harness. Changing cuts there
 costs nothing, because both processes keep the whole model in memory and the cut is sent with
 every request. resnet18's later cuts still showed +2 to +3 ms at 1x. A real deployment that loads
 partitions or swaps compiled graphs would pay more.
 
+### 4.1 Measured switch cost when each side holds only its own partition
+
+[`switch_cost/measure_partition_switch.py`](switch_cost/measure_partition_switch.py) times the extra
+latency of the first request after a switch, for three ways of making the new partition ready.
+
+| setting | value | why |
+|---|---|---|
+| machine | Apple M5, 1x, torch 2.8.0, fp32, 4 threads | team setting |
+| stages and cuts | kit `splitlib` | same cuts as `split_bench` / `split_serve` |
+| repeats | 15 per cut; the previous cut cycles over the other cuts | same as `measure_switch_cost.py` |
+| statistic | median | |
+
+The three methods:
+
+- **preload**: every partition is already in memory.
+- **reload**: one partition file per cut, loaded with `torch.load`.
+- **script**: the new partition is compiled with `torch.jit.trace` + `torch.jit.freeze`.
+  `torch.compile` was the first choice, but its build fails to link on this machine.
+
+Extra ms per switch, device + server, range of the per-cut medians:
+
+| method | mobilenet | resnet18 |
+|---|---|---|
+| preload | −2.3 to +0.3 (noise) | 0.1 to 0.7 |
+| reload | 5.8 to 8.6 | 11.7 to 13.9 |
+| script | 202 to 209 | 53 to 56 |
+
+Results: `switch_cost/results/20261204_012305/`. `summary.md` has the per-cut, per-side numbers;
+`samples.csv` has the raw samples.
+
+- **reload is a lower bound.** The file was just written, so it is read from the OS page cache. A
+  cold flash read was not measured; clearing the cache needs sudo.
+- **These are 1x values.** Loading and compiling are not model compute, so the 25x / 40x factors are
+  not applied. No source supports scaling them.
+- **Our assumption is preload, so C ≈ 0.**
+  - All partitions together are just the whole model: 22 MB for mobilenet, 47 MB for resnet18. Each
+    side can keep them all in memory, and the kit harness does exactly that.
+  - Per-switch recompiling (script) can be avoided: there are only 7–8 cuts, so they can all be
+    compiled once at start-up.
+  - So the C = 0 results in section 3 rest on a measurement. The runs in 4.2 test what happens if the
+    deployment differs.
+
+### 4.2 Sensitivity: policies re-run with a switch cost
+
 `run_all_policies.py --switch-cost C` adds C ms to every request whose cut differs from the previous
 one, probes included. Every policy is re-tuned under the same cost. Exp 1 (timeout + local finish,
-all 6 folds) was re-run with C = 5 / 20 / 50 ms. **These C values are assumptions**, chosen to find
-where the ranking changes. They are not measurements.
+all 6 folds) was re-run with C = 5 / 20 / 50 ms.
+
+- **These C values are assumptions**, chosen to find where the ranking changes. They were set before
+  4.1 was measured.
+- The measured reload cost (6–14 ms) falls between C = 5 and C = 20, which give the same ranking.
+- Per-switch recompiling (about 200 ms for mobilenet) is outside the tested range. It is not tested
+  because it can be avoided (4.1).
 
 Results: `team_eval/results/all_rate_M5mono_25x40_norow0_timeout_localfinish_sw{5,20,50}_*/`
 (C = 0 is the original Exp 1 folder). Pooled over RTTs and all folds. Each cell is mean / p99 (ms).
@@ -202,7 +253,8 @@ cd split-inference/team_eval
 $SPLIT_VENV/bin/python build_monotonic_profile.py                       # monotonic profile
 $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish   # Exp 1
 $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0                          # Exp 2
-for c in 5 20 50; do $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish --switch-cost $c; done   # section 4
+for c in 5 20 50; do $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish --switch-cost $c; done   # section 4.2
+cd ../switch_cost && $SPLIT_VENV/bin/python measure_partition_switch.py && cd ../team_eval                                                                       # section 4.1
 cd ../q2_live && $SPLIT_VENV/bin/python run_q2_live.py && $SPLIT_VENV/bin/python run_q2_extra.py
 cd ../q1_regimes && $SPLIT_VENV/bin/python run_q1_regimes.py
 ```
