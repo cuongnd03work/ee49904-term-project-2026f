@@ -1,0 +1,98 @@
+{
+ "model": "mobilenet_v3_large",
+ "layout": "nchw",
+ "source": "splitlib.profile_stages (min of 20, warmup 5, threads 4); tx_bytes/ser/deser from profiles/mobilenet_v3_large.json",
+ "stage_ms_min": {
+  "features0_2": 0.3319,
+  "features2_4": 1.7426,
+  "features4_7": 5.123,
+  "features7_13": 3.9525,
+  "features13_17": 30.9339,
+  "head": 0.0494
+ },
+ "stage_spread_ms_min_med_max": {
+  "features0_2": [
+   0.3319,
+   0.3571,
+   0.4917
+  ],
+  "features2_4": [
+   1.7426,
+   1.7795,
+   2.1775
+  ],
+  "features4_7": [
+   5.123,
+   5.478,
+   5.5944
+  ],
+  "features7_13": [
+   3.9525,
+   4.0828,
+   4.2507
+  ],
+  "features13_17": [
+   30.9339,
+   31.3013,
+   37.5213
+  ],
+  "head": [
+   0.0494,
+   0.0509,
+   0.0542
+  ]
+ },
+ "created": "2026-12-02T13:31:47",
+ "machine": "arm64 macOS-26.6-arm64-arm-64bit, torch 2.8.0",
+ "splits": {
+  "input": {
+   "tx_bytes": 603823,
+   "dev_ms": 0.0,
+   "remote_ms": 42.13325000000045,
+   "ser_ms": 0.25120800000033583,
+   "deser_ms": 0.3009999999998847
+  },
+  "features0_2": {
+   "tx_bytes": 804527,
+   "dev_ms": 0.33187499999987047,
+   "remote_ms": 41.80137500000058,
+   "ser_ms": 0.29120899999934835,
+   "deser_ms": 0.37466599999991246
+  },
+  "features2_4": {
+   "tx_bytes": 302767,
+   "dev_ms": 2.0744589999999175,
+   "remote_ms": 40.05879100000054,
+   "ser_ms": 0.14866699999949162,
+   "deser_ms": 0.19958399999975285
+  },
+  "features4_7": {
+   "tx_bytes": 127151,
+   "dev_ms": 7.197459000000128,
+   "remote_ms": 34.93579100000033,
+   "ser_ms": 0.12220899999881851,
+   "deser_ms": 0.2027919999996186
+  },
+  "features7_13": {
+   "tx_bytes": 89519,
+   "dev_ms": 11.149958999999932,
+   "remote_ms": 30.983291000000523,
+   "ser_ms": 0.11258400000002666,
+   "deser_ms": 0.15116700000028516
+  },
+  "features13_17": {
+   "tx_bytes": 189871,
+   "dev_ms": 42.08383400000004,
+   "remote_ms": 0.04941600000041291,
+   "ser_ms": 0.1472079999995657,
+   "deser_ms": 0.20162500000076022
+  },
+  "all_local": {
+   "tx_bytes": 0,
+   "dev_ms": 42.13325000000045,
+   "remote_ms": 0.0,
+   "ser_ms": 0.0,
+   "deser_ms": 0.0
+  }
+ }
+}

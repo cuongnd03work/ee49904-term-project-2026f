@@ -43,7 +43,11 @@ KY_FAMILIES = {"last": [{}], "ema": [{"alpha": round(a / 10, 1)} for a in range(
                "hm": [{"k": 5}, {"k": 20}], "robust_hm": [{"k": 5}]}
 CU_FAMILIES = {"exp_lat": [{"n_bins": b, "tail_weight": 0.0} for b in (10, 15, 20, 30)],
                "exp_lat_cvar": [{"n_bins": b, "tail_weight": 0.1} for b in (10, 15, 20, 30)]}
-M5_PROFILE_NGHIA = HERE / "profiles_nghia_format"   # team M5 profiles (profiles/*.json) in Nghia's JSON layout
+PROFILE_SETS = {   # (Kyuhee/Cuong layout, Nghia layout)
+    "team": (REPO / "profiles", HERE / "profiles_nghia_format"),                    # per-cut medians (live harness)
+    "monotonic": (HERE / "profiles_monotonic", HERE / "profiles_monotonic_nghia"),  # per-stage minima (kit splitlib)
+}
+PROF = {"set": "team"}
 
 
 # ------------------------------------------------------------------ Nghia adapter
@@ -55,7 +59,7 @@ class NghiaWrap:
 
     def reset(self, sc):
         self.sc, self.probes, self.i = sc, 0, 0
-        cm = CostModel.load_json(M5_PROFILE_NGHIA / f"{self.model}_nchw_profile.json",
+        cm = CostModel.load_json(PROFILE_SETS[PROF["set"]][1] / f"{self.model}_nchw_profile.json",
                                  device_slowdown=sc.ds, tail_speedup=sc.ts)
         self.pol = self.factory()
         self.pol.reset(cm, trace_meta={"trace_id": "t"})
@@ -173,9 +177,13 @@ def parts(sc, split, bws, i, link):
     return p
 
 
+SWITCH = {"ms": 0.0}   # sensitivity: latency added to a request whose cut differs from the previous request's
+
+
 def run(policy, sc, bws, link):
     policy.reset(sc)
     lat, cuts, dns = [], [], []
+    prev = None
     for i, bw in enumerate(bws):
         t0 = time.perf_counter_ns()
         c = policy.decide(bw)
@@ -183,8 +191,13 @@ def run(policy, sc, bws, link):
         if isinstance(policy, OraclePolicy):          # clairvoyant: lowest realized latency
             c = min(sc.splits, key=lambda s: parts(sc, s, bws, i, link)["total"])
         p = parts(sc, c, bws, i, link)
-        lat.append(p["total"])
+        # switch cost (an assumption, swept as a sensitivity): charged to the request at the new cut,
+        # probes included. Not fed back to the policy as bandwidth. The oracle still picks the lowest
+        # per-request latency, so with a switch cost it is no longer a lower bound.
+        sw = SWITCH["ms"] if (prev is not None and c != prev) else 0.0
+        lat.append(p["total"] + sw)
         cuts.append(c)
+        prev = c
         if hasattr(policy, "observe_parts"):
             policy.observe_parts(c, p, i)
         else:
@@ -198,6 +211,8 @@ G = {}
 def init(state):
     G.update(state)
     TIMEOUT.update(state.get("timeout", {}))
+    SWITCH.update(state.get("switch", {}))
+    PROF.update(state.get("prof", {}))
 
 
 def train_mean(make):
@@ -237,7 +252,7 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
                                                                                        tail_weight=p["tail_weight"])
                  for fam in CU_FAMILIES for p in CU_FAMILIES[fam]}
     state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states,
-             "timeout": dict(TIMEOUT)}
+             "timeout": dict(TIMEOUT), "prof": dict(PROF), "switch": dict(SWITCH)}
     tuned = {}
     with ProcessPoolExecutor(max_workers=workers, initializer=init, initargs=(state,)) as ex:
         # Kyuhee + Cuong: params x probe_every, widened while the optimum sits on the upper edge
@@ -312,11 +327,13 @@ OWNER = {"last": "Kyuhee", "ema": "Kyuhee", "hm": "Kyuhee", "robust_hm": "Kyuhee
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="mobilenet_v3_large,resnet18")
-    ap.add_argument("--folds", default="car")
+    ap.add_argument("--folds", default="car", help="comma-separated modes, or 'all' for the 6-fold LOMO")
     ap.add_argument("--rtts", default="5,20,50")
     ap.add_argument("--ds", type=float, default=25.0)
     ap.add_argument("--ts", type=float, default=40.0)
     ap.add_argument("--link", choices=["rate", "trace"], default="rate")
+    ap.add_argument("--profile-set", choices=list(PROFILE_SETS), default="team",
+                    help="team = profiles/*.json (per-cut medians); monotonic = per-stage minima (build_monotonic_profile.py)")
     ap.add_argument("--timeout", action="store_true",
                     help="hard timeout for every policy: abort at max(0.25 s, 2.5 x T_local) (Nghia's rule)")
     ap.add_argument("--timeout-local-finish", action="store_true",
@@ -324,6 +341,8 @@ def main():
                          "(all_local - device time already spent), so every request still yields a result")
     ap.add_argument("--drop-row0", action="store_true",
                     help="drop the first row of every trace (Nghia's no_row0); default keeps it")
+    ap.add_argument("--switch-cost", type=float, default=0.0,
+                    help="sensitivity: ms added to every request whose cut differs from the previous one (default 0)")
     ap.add_argument("--workers", type=int, default=max(1, min(9, (os.cpu_count() or 2) - 1)))
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
@@ -334,21 +353,82 @@ def main():
             traces[p.name] = [float(r["bw_mbps"]) for r in csv.DictReader(f)]
     if a.drop_row0:
         traces = {k: v[1:] for k, v in traces.items()}
+    PROF["set"] = a.profile_set
     TIMEOUT["on"] = a.timeout or a.timeout_local_finish
     TIMEOUT["local_finish"] = a.timeout_local_finish
-    a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5_{a.ds:g}x{a.ts:g}"
-                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + time.strftime("_%Y%m%d_%H%M%S"))
+    SWITCH["ms"] = a.switch_cost
+    a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5{'mono' if a.profile_set == 'monotonic' else ''}_{a.ds:g}x{a.ts:g}"
+                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + time.strftime("_%Y%m%d_%H%M%S"))
     a.out.mkdir(parents=True, exist_ok=True)
     rows, lines = [], []
 
     def log(s):
         print(s, flush=True); lines.append(s)
 
-    log(f"=== all team policies · M5 profiles · {a.ds:g}x/{a.ts:g}x · link={a.link} · RTT {rtts} · folds {a.folds} "
-        f"· row0={'dropped' if a.drop_row0 else 'kept'} · timeout={('on+local_finish' if a.timeout_local_finish else 'on') if TIMEOUT['on'] else 'off'} ===")
+    log(f"=== all team policies · M5 profiles ({a.profile_set}) · {a.ds:g}x/{a.ts:g}x · link={a.link} · RTT {rtts} · folds {a.folds} "
+        f"· row0={'dropped' if a.drop_row0 else 'kept'} · timeout={('on+local_finish' if a.timeout_local_finish else 'on') if TIMEOUT['on'] else 'off'} · switch_cost={a.switch_cost:g} ms ===")
+    modes = sorted({k.split("_")[1] for k in traces})
+    folds = modes if a.folds == "all" else a.folds.split(",")
+    tuned_log = {}
+
+    def emit(model, label, groups, t_local, ft_desc, tuned):
+        mean = lambda xs: sum(xs) / len(xs)
+        for r in rtts:
+            names = sorted({n for (rr, n) in groups if rr == r and not n.startswith("fix:")},
+                           key=lambda n: mean(groups[(r, n)]["lat"]))
+            log(f"\n  [{model} · {label} · RTT {r:g} ms · best_fixed(train)={ft_desc(r)}]")
+            log(f"  {'policy':<22}{'owner':<17}{'mean':>8}{'p95':>8}{'p99':>9}{'dynReg':>8}{'dyn%':>7}"
+                f"{'statReg':>8}{'vsTrain%':>9}{'miss%':>7}{'sw/100':>7}{'probes':>7}{'det%':>6}{'delay':>6}{'dec_us':>8}")
+            bft = mean(groups[(r, "best_fixed(train)")]["lat"])
+            for n in names:
+                g = groups[(r, n)]
+                st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
+                miss = 100 * sum(x > t_local + 1e-9 for x in g["lat"]) / len(g["lat"])
+                vs_train = 100 * (st["mean_ms"] - bft) / bft
+                log(f"  {n:<22}{OWNER.get(n, 'reference'):<17}{st['mean_ms']:8.1f}{st['p95_ms']:8.1f}{st['p99_ms']:9.1f}"
+                    f"{st['regret_dyn_ms']:8.1f}{st['regret_dyn_pct']:7.1f}{st['regret_static_ms']:8.1f}{vs_train:9.1f}"
+                    f"{miss:7.2f}{st['switch_per_100']:7.1f}{st['probes']:7d}{st['detected_pct']:6.1f}"
+                    f"{str(st['delay_median']):>6}{st['decide_us_p99']:8.1f}")
+                rows.append({"model": model, "fold": label, "rtt_ms": r, "policy": n, "owner": OWNER.get(n, "reference"),
+                             "vs_best_fixed_train_pct": round(vs_train, 2), "deadline_miss_pct": round(miss, 2),
+                             "tuned": json.dumps({k: v for k, v in tuned.get(n, {}).items() if k != "cfg"}),
+                             **{k: v for k, v in st.items() if k != "cuts_used"}, "cuts_used": json.dumps(st["cuts_used"])})
+        names = {n for (_, n) in groups if not n.startswith("fix:")}
+        pooled = {}
+        for n in names:
+            g = {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [], "dns": [], "probes": 0}
+            for r in rtts:
+                x = groups[(r, n)]
+                for k in ("lat", "olat", "hlat", "cuts", "pairs", "dns"):
+                    g[k] += x[k]
+                g["probes"] += x["probes"]
+            pooled[n] = g
+        o_m, bt_m, bh_m = (mean(pooled[k]["lat"]) for k in ("oracle", "best_fixed(train)", "best_fixed(hindsight)"))
+        log(f"\n  [{model} · {label} · pooled over RTT {rtts}]")
+        log(f"  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | "
+            f"Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |")
+        log("  |---|---|---|---|---|---|---|---|---|---|")
+        ref = ["oracle", "best_fixed(hindsight)", "best_fixed(train)"]
+        rest = sorted((n for n in names if n not in ref), key=lambda n: mean(pooled[n]["lat"]))
+        for n in ref + rest:
+            g = pooled[n]
+            st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
+            m = st["mean_ms"]
+            miss = 100 * sum(x > t_local + 1e-9 for x in g["lat"]) / len(g["lat"])
+            rp = 0.0 if n.startswith("best_fixed") else st["decide_us_p99"]
+            log(f"  | {n} | {OWNER.get(n, 'Ref')} | {m:.2f} | {st['p99_ms']:.1f} | {100 * (m - o_m) / o_m:+.2f}% | "
+                f"{100 * (bt_m - m) / bt_m:+.2f}% | {100 * (bh_m - m) / bh_m:+.2f}% | {miss:.2f}% | "
+                f"{st['switch_per_100']:.2f} | {rp:.1f} |")
+            rows.append({"model": model, "fold": label, "rtt_ms": "pooled", "policy": n,
+                         "owner": OWNER.get(n, "Ref"), "vs_best_fixed_train_pct": round(100 * (m - bt_m) / bt_m, 2),
+                         "deadline_miss_pct": round(miss, 2),
+                         "tuned": json.dumps({k: v for k, v in tuned.get(n, {}).items() if k != "cfg"}),
+                         **{k: v for k, v in st.items() if k != "cuts_used"}, "cuts_used": json.dumps(st["cuts_used"])})
+
     for model in a.models.split(","):
-        profile = json.loads((REPO / "profiles" / f"{model}.json").read_text())["splits"]
-        for fold in a.folds.split(","):
+        profile = json.loads((PROFILE_SETS[PROF["set"]][0] / f"{model}.json").read_text())["splits"]
+        merged, ft_all = {}, {}
+        for fold in folds:
             train = {k: v for k, v in traces.items() if k.split("_")[1] != fold}
             test = {k: v for k, v in traces.items() if k.split("_")[1] == fold}
             t0 = time.time()
@@ -356,62 +436,24 @@ def main():
             scs, cu_states, tuned, fixed_train = tune_fold(model, profile, train, rtts, a.ds, a.ts, a.link, a.workers)
             groups = evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, a.link)
             t_local = scs[rtts[0]].latency(ALL_LOCAL, 1.0)
-            for r in rtts:
-                names = sorted({n for (rr, n) in groups if rr == r and not n.startswith("fix:")},
-                               key=lambda n: sum(groups[(r, n)]["lat"]) / len(groups[(r, n)]["lat"]))
-                log(f"\n  [{model} · test={fold} · RTT {r:g} ms · best_fixed(train)={fixed_train[r]}]")
-                log(f"  {'policy':<22}{'owner':<17}{'mean':>8}{'p95':>8}{'p99':>9}{'dynReg':>8}{'dyn%':>7}"
-                    f"{'statReg':>8}{'vsTrain%':>9}{'miss%':>7}{'sw/100':>7}{'probes':>7}{'det%':>6}{'delay':>6}{'dec_us':>8}")
-                bft = sum(groups[(r, "best_fixed(train)")]["lat"]) / len(groups[(r, "best_fixed(train)")]["lat"])
-                for n in names:
-                    g = groups[(r, n)]
-                    st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
-                    miss = 100 * sum(x > t_local + 1e-9 for x in g["lat"]) / len(g["lat"])
-                    vs_train = 100 * (st["mean_ms"] - bft) / bft
-                    log(f"  {n:<22}{OWNER.get(n, 'reference'):<17}{st['mean_ms']:8.1f}{st['p95_ms']:8.1f}{st['p99_ms']:9.1f}"
-                        f"{st['regret_dyn_ms']:8.1f}{st['regret_dyn_pct']:7.1f}{st['regret_static_ms']:8.1f}{vs_train:9.1f}"
-                        f"{miss:7.2f}{st['switch_per_100']:7.1f}{st['probes']:7d}{st['detected_pct']:6.1f}"
-                        f"{str(st['delay_median']):>6}{st['decide_us_p99']:8.1f}")
-                    rows.append({"model": model, "fold": fold, "rtt_ms": r, "policy": n, "owner": OWNER.get(n, "reference"),
-                                 "vs_best_fixed_train_pct": round(vs_train, 2), "deadline_miss_pct": round(miss, 2),
-                                 "tuned": json.dumps({k: v for k, v in tuned.get(n, {}).items() if k != "cfg"}),
-                                 **{k: v for k, v in st.items() if k != "cuts_used"},
-                                 "cuts_used": json.dumps(st["cuts_used"])})
-            # pooled over all RTTs, in the team table format
-            names = {n for (_, n) in groups if not n.startswith("fix:")}
-            pooled = {}
-            for n in names:
-                g = {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [], "dns": [], "probes": 0}
-                for r in rtts:
-                    x = groups[(r, n)]
-                    for k in ("lat", "olat", "hlat", "cuts", "pairs", "dns"):
-                        g[k] += x[k]
-                    g["probes"] += x["probes"]
-                pooled[n] = g
-            mean = lambda xs: sum(xs) / len(xs)
-            o_m, bt_m, bh_m = (mean(pooled[k]["lat"]) for k in ("oracle", "best_fixed(train)", "best_fixed(hindsight)"))
-            log(f"\n  [{model} · test={fold} · pooled over RTT {rtts}]")
-            log(f"  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | "
-                f"Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |")
-            log("  |---|---|---|---|---|---|---|---|---|---|")
-            ref = ["oracle", "best_fixed(hindsight)", "best_fixed(train)"]
-            rest = sorted((n for n in names if n not in ref), key=lambda n: mean(pooled[n]["lat"]))
-            for n in ref + rest:
-                g = pooled[n]
-                st = summarize(g["lat"], g["olat"], g["hlat"], g["cuts"], g["pairs"], g["dns"], g["probes"])
-                m = st["mean_ms"]
-                miss = 100 * sum(x > t_local + 1e-9 for x in g["lat"]) / len(g["lat"])
-                rp = 0.0 if n.startswith("best_fixed") else st["decide_us_p99"]
-                log(f"  | {n} | {OWNER.get(n, 'Ref')} | {m:.2f} | {st['p99_ms']:.1f} | {100 * (m - o_m) / o_m:+.2f}% | "
-                    f"{100 * (bt_m - m) / bt_m:+.2f}% | {100 * (bh_m - m) / bh_m:+.2f}% | {miss:.2f}% | "
-                    f"{st['switch_per_100']:.2f} | {rp:.1f} |")
-                rows.append({"model": model, "fold": fold, "rtt_ms": "pooled", "policy": n,
-                             "owner": OWNER.get(n, "Ref"), "vs_best_fixed_train_pct": round(100 * (m - bt_m) / bt_m, 2),
-                             "deadline_miss_pct": round(miss, 2),
-                             "tuned": json.dumps({k: v for k, v in tuned.get(n, {}).items() if k != "cfg"}),
-                             **{k: v for k, v in st.items() if k != "cuts_used"}, "cuts_used": json.dumps(st["cuts_used"])})
-            log(f"\n  tuned: " + "; ".join(f"{k}={ {kk: vv for kk, vv in v.items() if kk != 'cfg'} }" for k, v in tuned.items()))
+            emit(model, f"test={fold}", groups, t_local, lambda r: fixed_train[r], tuned)
+            tuned_clean = {k: {kk: vv for kk, vv in v.items() if kk != "cfg"} for k, v in tuned.items()}
+            tuned_log.setdefault(model, {})[fold] = {"tuned": tuned_clean,
+                                                     "best_fixed_train": {str(r): c for r, c in fixed_train.items()}}
+            log(f"\n  tuned: " + "; ".join(f"{k}={v}" for k, v in tuned_clean.items()))
             log(f"  fold time {time.time() - t0:.0f} s")
+            for key, g in groups.items():
+                m = merged.setdefault(key, {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [], "dns": [], "probes": 0})
+                for k in ("lat", "olat", "hlat", "cuts", "pairs", "dns"):
+                    m[k] += g[k]
+                m["probes"] += g["probes"]
+            for r, c in fixed_train.items():
+                ft_all.setdefault(r, []).append(f"{fold}:{c}")
+        if len(folds) > 1:
+            n_tr = sum(1 for k in traces if k.split("_")[1] in folds)
+            log(f"\n######## {model} · ALL FOLDS ({len(folds)} folds, {n_tr} test traces, each tested once)")
+            emit(model, f"all {len(folds)} folds", merged, t_local, lambda r: ", ".join(ft_all[r]), {})
+    (a.out / "tuned.json").write_text(json.dumps(tuned_log, indent=1, default=str))
     with (a.out / "summary.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)

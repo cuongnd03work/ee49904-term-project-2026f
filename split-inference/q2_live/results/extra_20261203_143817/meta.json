@@ -1,0 +1,5 @@
+{
+ "created": "2026-12-03T14:38:17",
+ "machine": "arm64 macOS-26.6-arm64-arm-64bit, 10 cores, torch 2.8.0",
+ "command": "python run_q2_extra.py "
+}

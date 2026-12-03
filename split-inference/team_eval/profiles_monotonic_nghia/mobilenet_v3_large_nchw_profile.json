@@ -1,0 +1,89 @@
+{
+ "model_name": "mobilenet_v3_large",
+ "channels_last": false,
+ "split_order": [
+  "input",
+  "features0_2",
+  "features2_4",
+  "features4_7",
+  "features7_13",
+  "features13_17",
+  "all_local"
+ ],
+ "metadata": {
+  "source": "splitlib.profile_stages (min of 20, warmup 5, threads 4); tx_bytes/ser/deser from profiles/mobilenet_v3_large.json",
+  "created": "2026-12-02T13:31:47"
+ },
+ "entries": {
+  "input": {
+   "split_point": "input",
+   "raw_numel": 150528,
+   "raw_fp32_bytes": 602112,
+   "tx_bytes_fp32": 603823,
+   "dev_ms_1x": 0.0,
+   "remote_ms_1x": 42.13325000000045,
+   "ser_ms": 0.25120800000033583,
+   "deser_ms": 0.3009999999998847
+  },
+  "features0_2": {
+   "split_point": "features0_2",
+   "raw_numel": 200704,
+   "raw_fp32_bytes": 802816,
+   "tx_bytes_fp32": 804527,
+   "dev_ms_1x": 0.33187499999987047,
+   "remote_ms_1x": 41.80137500000058,
+   "ser_ms": 0.29120899999934835,
+   "deser_ms": 0.37466599999991246
+  },
+  "features2_4": {
+   "split_point": "features2_4",
+   "raw_numel": 75264,
+   "raw_fp32_bytes": 301056,
+   "tx_bytes_fp32": 302767,
+   "dev_ms_1x": 2.0744589999999175,
+   "remote_ms_1x": 40.05879100000054,
+   "ser_ms": 0.14866699999949162,
+   "deser_ms": 0.19958399999975285
+  },
+  "features4_7": {
+   "split_point": "features4_7",
+   "raw_numel": 31360,
+   "raw_fp32_bytes": 125440,
+   "tx_bytes_fp32": 127151,
+   "dev_ms_1x": 7.197459000000128,
+   "remote_ms_1x": 34.93579100000033,
+   "ser_ms": 0.12220899999881851,
+   "deser_ms": 0.2027919999996186
+  },
+  "features7_13": {
+   "split_point": "features7_13",
+   "raw_numel": 21952,
+   "raw_fp32_bytes": 87808,
+   "tx_bytes_fp32": 89519,
+   "dev_ms_1x": 11.149958999999932,
+   "remote_ms_1x": 30.983291000000523,
+   "ser_ms": 0.11258400000002666,
+   "deser_ms": 0.15116700000028516
+  },
+  "features13_17": {
+   "split_point": "features13_17",
+   "raw_numel": 47040,
+   "raw_fp32_bytes": 188160,
+   "tx_bytes_fp32": 189871,
+   "dev_ms_1x": 42.08383400000004,
+   "remote_ms_1x": 0.04941600000041291,
+   "ser_ms": 0.1472079999995657,
+   "deser_ms": 0.20162500000076022
+  },
+  "all_local": {
+   "split_point": "all_local",
+   "raw_numel": 0,
+   "raw_fp32_bytes": 0,
+   "tx_bytes_fp32": 0,
+   "dev_ms_1x": 42.13325000000045,
+   "remote_ms_1x": 0.0,
+   "ser_ms": 0.0,
+   "deser_ms": 0.0
+  }
+ }
+}

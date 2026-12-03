@@ -1,0 +1,107 @@
+{
+ "hdr_bytes": 1577.0,
+ "tr_fixed_ms": 1.0481400000000107,
+ "tr_fixed_iqr": [
+  0.6578720000000002,
+  1.0481400000000107,
+  2.5398500000000013
+ ],
+ "rtt_over_ms": 4.57715,
+ "n_runs": 66,
+ "serdes": {
+  "mobilenet_v3_large": {
+   "input": [
+    0.3386,
+    1.1181999999999999,
+    "live median, n=14"
+   ],
+   "features0_2": [
+    0.29120899999934835,
+    0.37466599999991246,
+    "team profile (live harness)"
+   ],
+   "features2_4": [
+    0.2066,
+    0.2562,
+    "live median, n=5"
+   ],
+   "features4_7": [
+    0.1527,
+    0.2193,
+    "live median, n=5"
+   ],
+   "features7_13": [
+    0.11258400000002666,
+    0.15116700000028516,
+    "team profile (live harness)"
+   ],
+   "features13_17": [
+    0.1472079999995657,
+    0.20162500000076022,
+    "team profile (live harness)"
+   ],
+   "all_local": [
+    0.0,
+    0.0,
+    "team profile (live harness)"
+   ]
+  },
+  "resnet18": {
+   "input": [
+    0.6688,
+    0.961,
+    "live median, n=5"
+   ],
+   "stem": [
+    0.5414580000007163,
+    0.929542000000172,
+    "team profile (live harness)"
+   ],
+   "layer1": [
+    0.5598750000004316,
+    0.9868330000006864,
+    "team profile (live harness)"
+   ],
+   "layer2": [
+    0.42285,
+    1.0059,
+    "live median, n=14"
+   ],
+   "layer3": [
+    0.2774,
+    0.6143,
+    "live median, n=5"
+   ],
+   "layer4": [
+    0.1621249999992358,
+    0.20670800000033296,
+    "team profile (live harness)"
+   ],
+   "all_local": [
+    0.0,
+    0.0,
+    "team profile (live harness)"
+   ]
+  }
+ },
+ "ratio": {
+  "mobilenet_v3_large": {
+   "dev": 1.2998082426704478,
+   "rem": 1.2255138058152826
+  },
+  "resnet18": {
+   "dev": 3.823055139097118,
+   "rem": 4.341957124745802
+  }
+ },
+ "delta": {
+  "mobilenet_v3_large": {
+   "dev": 1.0532000000000001,
+   "rem": 9.090850000000003
+  },
+  "resnet18": {
+   "dev": 9.988199999999999,
+   "rem": 9.64995
+  }
+ }
+}
