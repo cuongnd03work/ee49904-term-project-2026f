@@ -1,0 +1,40 @@
+=== Trace Evaluation (20261201_191523) ===
+Traces: report_car_0004.csv (50 steps)
+Model: mobilenet_v3_large | Layout: NCHW
+RTTs: [20.0] ms | Mode: both | Testbed: both [live 1.0x/1.0x + scenario 25.0x/40.0x]
+
+[1] Profiling all split points on live harness...
+  split               tx_bytes    dev_ms    ser_ms  deser_ms  remote_ms
+  input                603,823      0.02      0.27      0.24      13.91
+  features0_2          804,527      0.82      0.30      0.69      21.53
+  features2_4          302,767      3.37      0.20      0.21      10.32
+  features4_7          127,151      6.56      0.15      0.19       6.99
+  features7_13          89,519      8.14      0.11      0.16       5.18
+  features13_17        189,871     13.27      0.16      0.19       0.21
+  all_local                  0     13.40      0.00      0.00       0.00
+
+============================================================
+DATASET: report_car_0004.csv | mode=car (50 steps)
+============================================================
+
+[2] Testbed=LIVE (1.0x/1.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               368.06    314.90    699.62   1206.82     18.40     19.6  {'input': 50}
+  fix:features0_2         472.70    401.45    927.91   1575.29     23.64     19.6  {'features0_2': 50}
+  fix:features2_4         208.04    183.28    383.47    629.49     10.40     19.3  {'features2_4': 50}
+  fix:features4_7         115.93    108.72    183.84    288.66      5.80     18.5  {'features4_7': 50}
+  fix:features7_13         89.48     77.77    147.80    215.02      4.47     19.3  {'features7_13': 50}
+  fix:features13_17       144.87    131.68    253.18    405.09      7.24     19.0  {'features13_17': 50}
+  fix:all_local            13.82     13.78     14.33     15.86      0.69      0.0  {'all_local': 50}
+  oracle                   13.47     13.46     14.22     14.28      0.67      0.0  {'all_local': 50}
+
+[2] Testbed=SCENARIO (25.0x/40.0x) · RTT=20.0 ms
+  policy                 mean_ms    p50_ms    p95_ms    p99_ms     sum_s    eff_bw  splits_used
+  fix:input               341.09    287.54    680.98   1172.78     17.05     19.7  {'input': 50}
+  fix:features0_2         468.27    396.92    921.14   1576.41     23.41     19.7  {'features0_2': 50}
+  fix:features2_4         265.25    238.40    435.68    682.27     13.26     19.7  {'features2_4': 50}
+  fix:features4_7         251.82    240.55    323.40    426.96     12.59     19.7  {'features4_7': 50}
+  fix:features7_13        271.39    263.45    321.78    394.69     13.57     19.7  {'features7_13': 50}
+  fix:features13_17       452.56    435.72    559.43    714.08     22.63     19.7  {'features13_17': 50}
+  fix:all_local           335.04    335.04    335.04    335.04     16.75      0.0  {'all_local': 50}
+  oracle                  233.76    238.40    321.78    335.04     11.69     20.4  {'features2_4': 18, 'input': 8, 'features4_7': 21, 'all_local': 2, 'features7_13': 1}
