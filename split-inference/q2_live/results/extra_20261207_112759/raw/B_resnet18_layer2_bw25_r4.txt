@@ -1,0 +1,16 @@
+  [selftest] Pinning server and client to 4 threads each (cores 10). If the two processes fight over the same cores, a cost the prediction model lacks shows up as error.
+
+  model resnet18 · split point layer2 · NCHW · link 25.0 Mb/s · RTT 20.0 ms
+  bytes sent                 402,985
+  device compute                 9.3 ms
+  serialization                  0.4 ms
+  transfer+remote+resp         165.4 ms
+    · RTT (measured)            24.1 ms
+    · remote deserial.           0.7 ms
+    · remote compute            10.8 ms
+    · actual transfer          129.7 ms  → effective bandwidth 24.8 Mb/s (target 25)
+  ────────────────────────────────────
+  measured end-to-end          175.2 ms
+  predicted (bench)            154.0 ms
+  error                       +13.7 %
+Q2JSON {"model": "resnet18", "split": "layer2", "layout": "NCHW", "bw_target": 25.0, "rtt_target_ms": 20.0, "threads": 4, "iters": 20, "bytes_measured": 402985, "bytes_predicted": 401408, "measured_ms": 175.1621, "predicted_ms": 154.0392, "error_pct": 13.713, "m_dev_ms": 9.3288, "m_ser_ms": 0.4427, "m_transfer_ms": 129.7367, "m_rtt_ms": 24.0736, "m_deser_ms": 0.7451, "m_remote_ms": 10.8352, "m_wire_ms": 165.3906, "eff_bw_mbps": 24.849, "p_dev_ms": 3.0242, "p_transfer_ms": 128.4506, "p_rtt_ms": 20.0, "p_remote_ms": 2.5644, "stage_ms": {"stem": 1.1053, "layer1": 0.9766, "layer2": 0.9422, "layer3": 1.0509, "layer4": 1.498, "head": 0.0156}, "stage_spread_ms": {"stem": [1.1053, 1.1385, 1.378], "layer1": [0.9766, 0.9856, 1.253], "layer2": [0.9422, 0.962, 1.1647], "layer3": [1.0509, 1.0664, 1.4358], "layer4": [1.498, 1.5114, 1.6324], "head": [0.0156, 0.0162, 0.0182]}, "numels": {"stem": 200704, "layer1": 200704, "layer2": 100352, "layer3": 50176, "layer4": 25088, "head": 1000}, "in_numel": 150528}

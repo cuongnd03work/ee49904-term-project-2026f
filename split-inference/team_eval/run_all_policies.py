@@ -38,11 +38,49 @@ from src.policy.bandit_policy import ANSConfig, NonStationaryANSPolicy, make_van
 from src.policy.base import AdaptiveConfig, StepFeedback  # noqa: E402
 from src.policy.cost_model import CostModel  # noqa: E402
 
+
+class HystExpLat(CP.ExpectedLatencyPolicy):
+    """Cuong's ExpectedLatencyPolicy + Nghia's relative hysteresis (src/policy/decision_engine.py):
+    keep the current cut unless (T_curr - T_best) / T_curr >= theta, both predicted at the policy's
+    effective bandwidth. Probes do not change the current cut. Added for the hysteresis ablation (--hyst)."""
+
+    def __init__(self, theta, **kw):
+        super().__init__(**kw)
+        self.theta = theta
+        self.name = self.name.replace("exp_lat", "exp_lat_hyst", 1) + f",th={theta:g}"
+
+    def reset(self, sc):
+        super().reset(sc)
+        self.cur = None
+
+    def decide(self, true_bw):
+        eff = self.prior_eff_bw if self.last_bw is None else self.bin_eff_bw[CP.bisect.bisect_right(self.edges, self.last_bw)]
+        best = self.sc.best(eff)
+        if self.cur is not None and best != self.cur:
+            t_cur, t_best = self.sc.latency(self.cur, eff), self.sc.latency(best, eff)
+            if (t_cur - t_best) / max(t_cur, 1e-9) < self.theta:
+                best = self.cur
+        self.cur = best
+        if best == ALL_LOCAL and self.probe_every and self.unobserved >= self.probe_every:
+            self.probes += 1
+            return self.sc.probe_cut
+        return best
+
+
+def cu_make(fam, probe_every, **kw):
+    if fam.endswith("_hyst"):
+        return HystExpLat(kw["theta"], n_bins=kw["n_bins"], probe_every=probe_every,
+                          tail_weight=kw["tail_weight"], model_state=kw.get("model_state"))
+    return CP.make_policy(fam, probe_every, **kw)
+
 PROBE_MAX = 30
 KY_FAMILIES = {"last": [{}], "ema": [{"alpha": round(a / 10, 1)} for a in range(1, 10)],
                "hm": [{"k": 5}, {"k": 20}], "robust_hm": [{"k": 5}]}
 CU_FAMILIES = {"exp_lat": [{"n_bins": b, "tail_weight": 0.0} for b in (10, 15, 20, 30)],
                "exp_lat_cvar": [{"n_bins": b, "tail_weight": 0.1} for b in (10, 15, 20, 30)]}
+HYST_THETAS = (0.05, 0.08, 0.12)   # = Nghia's adaptive_p1 stage-1 grid for hysteresis_theta (p1_stage1)
+HYST_FAMILIES = {f"{f}_hyst": [{"n_bins": b, "tail_weight": w, "theta": th} for b in (10, 15, 20, 30) for th in HYST_THETAS]
+                 for f, w in (("exp_lat", 0.0), ("exp_lat_cvar", 0.1))}
 PROFILE_SETS = {   # (Kyuhee/Cuong layout, Nghia layout)
     "team": (REPO / "profiles", HERE / "profiles_nghia_format"),                    # per-cut medians (live harness)
     "monotonic": (HERE / "profiles_monotonic", HERE / "profiles_monotonic_nghia"),  # per-stage minima (kit splitlib)
@@ -213,16 +251,36 @@ def init(state):
     TIMEOUT.update(state.get("timeout", {}))
     SWITCH.update(state.get("switch", {}))
     PROF.update(state.get("prof", {}))
+    OBJ.update(state.get("obj", {}))
+
+
+OBJ = {"kind": "mean"}   # mean = pooled mean ms (default); composite = Nghia's tuning score (--objective composite)
+
+
+def episode_composite(lat, cuts, olat, t_local):
+    """Nghia's per-episode terms (src/run_unified_lomo_benchmark.py::_run_our_tuning_episode_fast):
+    relative regret vs the oracle's summed latency, miss = latency > deadline (= 1.0 x all_local, his
+    deadline_ratio) or timed out (a timed-out request here always exceeds all_local), switch rate per request pair."""
+    reg = (sum(lat) - sum(olat)) / sum(olat)
+    miss = sum(x > t_local + 1e-9 for x in lat) / len(lat)
+    sw = sum(a != b for a, b in zip(cuts, cuts[1:])) / max(1, len(cuts) - 1)
+    return reg + 0.5 * miss + 0.1 * sw     # weights as in his code (line 539); no cited source for 0.5 / 0.1
 
 
 def train_mean(make):
+    """Tuning objective. mean: pooled mean ms over all train requests and RTTs.
+    composite: average over (train trace x RTT) episodes of Nghia's score (each episode weighted equally)."""
     tot = cnt = 0
     for r in G["rtts"]:
         sc = G["scs"][r]
-        for bws in G["train"].values():
-            lat = run(make(), sc, bws, G["link"])["lat"]
-            tot += sum(lat)
-            cnt += len(lat)
+        for name, bws in G["train"].items():
+            x = run(make(), sc, bws, G["link"])
+            if OBJ["kind"] == "composite":
+                tot += episode_composite(x["lat"], x["cuts"], G["olat"][(r, name)], G["t_local"])
+                cnt += 1
+            else:
+                tot += sum(x["lat"])
+                cnt += len(x["lat"])
     return tot / cnt
 
 
@@ -234,7 +292,7 @@ def task(t):
     if kind == "cu":
         fam, params, p = payload
         st = G["cu_states"][(params["n_bins"], params["tail_weight"])]
-        return key, train_mean(lambda: CP.make_policy(fam, p, **params, model_state=st))
+        return key, train_mean(lambda: cu_make(fam, p, **params, model_state=st))
     if kind in ("p1", "p2"):
         cfg = payload
         fac = p1_factory(cfg) if kind == "p1" else p2_factory(cfg)
@@ -252,7 +310,10 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
                                                                                        tail_weight=p["tail_weight"])
                  for fam in CU_FAMILIES for p in CU_FAMILIES[fam]}
     state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states,
-             "timeout": dict(TIMEOUT), "prof": dict(PROF), "switch": dict(SWITCH)}
+             "timeout": dict(TIMEOUT), "prof": dict(PROF), "switch": dict(SWITCH), "obj": dict(OBJ),
+             "t_local": scs[rtts[0]].latency(ALL_LOCAL, 1.0)}
+    if OBJ["kind"] == "composite":
+        state["olat"] = {(r, n): run(OraclePolicy(), scs[r], b, link)["lat"] for r in rtts for n, b in train.items()}
     tuned = {}
     with ProcessPoolExecutor(max_workers=workers, initializer=init, initargs=(state,)) as ex:
         # Kyuhee + Cuong: params x probe_every, widened while the optimum sits on the upper edge
@@ -284,7 +345,17 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
             print(f"    [{model}] {name:13s} {lab(cfg)}  train mean {r2[b2]:.2f}", flush=True)
     fixed_train = {}
     for r in rtts:
-        means = {c: sum(sum(run(FixedPolicy(c), scs[r], b, link)["lat"]) for b in train.values()) for c in profile}
+        if OBJ["kind"] == "composite":
+            t_loc = scs[r].latency(ALL_LOCAL, 1.0)
+            means = {}
+            for c in profile:
+                sc_ = []
+                for n, b in train.items():
+                    x = run(FixedPolicy(c), scs[r], b, link)
+                    sc_.append(episode_composite(x["lat"], x["cuts"], state["olat"][(r, n)], t_loc))
+                means[c] = sum(sc_) / len(sc_)
+        else:
+            means = {c: sum(sum(run(FixedPolicy(c), scs[r], b, link)["lat"]) for b in train.values()) for c in profile}
         fixed_train[r] = min(means, key=means.get)
     return scs, cu_states, tuned, fixed_train
 
@@ -305,7 +376,7 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
             for fam in CU_FAMILIES:
                 t = tuned[fam]
                 st = cu_states[(t["params"]["n_bins"], t["params"]["tail_weight"])]
-                res[fam] = run(CP.make_policy(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
+                res[fam] = run(cu_make(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
             res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
             res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
             van = make_vanilla_ans_policy(p2_base(), name="vanilla_ans")
@@ -320,7 +391,7 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
 
 
 OWNER = {"last": "Kyuhee", "ema": "Kyuhee", "hm": "Kyuhee", "robust_hm": "Kyuhee", "last+probe0": "Kyuhee(ablation)",
-         "exp_lat": "Cuong", "exp_lat_cvar": "Cuong", "adaptive_p1": "Nghia", "ans_ns": "Nghia",
+         "exp_lat": "Cuong", "exp_lat_cvar": "Cuong", "exp_lat_hyst": "Cuong+hyst", "exp_lat_cvar_hyst": "Cuong+hyst", "adaptive_p1": "Nghia", "ans_ns": "Nghia",
          "vanilla_ans": "Nghia(baseline)"}
 
 
@@ -343,6 +414,16 @@ def main():
                     help="drop the first row of every trace (Nghia's no_row0); default keeps it")
     ap.add_argument("--switch-cost", type=float, default=0.0,
                     help="sensitivity: ms added to every request whose cut differs from the previous one (default 0)")
+    ap.add_argument("--hyst", action="store_true",
+                    help="ablation: also tune/evaluate exp_lat_hyst and exp_lat_cvar_hyst (Cuong + Nghia's relative hysteresis)")
+    ap.add_argument("--test-trace", type=Path, default=None,
+                    help="stress test: tune on ALL Belgian traces, test on this trace file (e.g. ../traces/random_0_100_10k.csv)")
+    ap.add_argument("--split-7030", default=None, metavar="SEEDS",
+                    help="instead of leave-one-mode-out: per seed (e.g. 0,1,2,3,4), a trace-level random split stratified "
+                         "by mobility mode, round(0.3 n) test traces per mode (at least 1), the rest train")
+    ap.add_argument("--objective", choices=["mean", "composite"], default="mean",
+                    help="tuning objective for EVERY policy: mean = pooled mean ms; composite = Nghia's "
+                         "rel_regret + 0.5 x miss_rate + 0.1 x switch_rate, averaged over (trace, RTT) episodes")
     ap.add_argument("--workers", type=int, default=max(1, min(9, (os.cpu_count() or 2) - 1)))
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
@@ -354,11 +435,30 @@ def main():
     if a.drop_row0:
         traces = {k: v[1:] for k, v in traces.items()}
     PROF["set"] = a.profile_set
+    OBJ["kind"] = a.objective
+    if a.hyst:
+        CU_FAMILIES.update(HYST_FAMILIES)
+    stress = None
+    if a.test_trace:
+        with a.test_trace.open() as f:
+            stress = {a.test_trace.name: [float(r["bw_mbps"]) for r in csv.DictReader(f)]}
+        a.folds = "stress"
+    split_test = {}
+    if a.split_7030:
+        import random
+        for seed in a.split_7030.split(","):
+            rng, test_names = random.Random(int(seed)), []
+            for mode in sorted({k.split("_")[1] for k in traces}):
+                names = sorted(k for k in traces if k.split("_")[1] == mode)
+                rng.shuffle(names)
+                test_names += names[:max(1, round(0.3 * len(names)))]
+            split_test[f"seed{seed}"] = sorted(test_names)
+        a.folds = "7030_" + a.split_7030.replace(",", "")
     TIMEOUT["on"] = a.timeout or a.timeout_local_finish
     TIMEOUT["local_finish"] = a.timeout_local_finish
     SWITCH["ms"] = a.switch_cost
     a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5{'mono' if a.profile_set == 'monotonic' else ''}_{a.ds:g}x{a.ts:g}"
-                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + time.strftime("_%Y%m%d_%H%M%S"))
+                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + ("_hyst" if a.hyst else "") + ("_objcomp" if a.objective == "composite" else "") + time.strftime("_%Y%m%d_%H%M%S"))
     a.out.mkdir(parents=True, exist_ok=True)
     rows, lines = [], []
 
@@ -366,9 +466,10 @@ def main():
         print(s, flush=True); lines.append(s)
 
     log(f"=== all team policies · M5 profiles ({a.profile_set}) · {a.ds:g}x/{a.ts:g}x · link={a.link} · RTT {rtts} · folds {a.folds} "
-        f"· row0={'dropped' if a.drop_row0 else 'kept'} · timeout={('on+local_finish' if a.timeout_local_finish else 'on') if TIMEOUT['on'] else 'off'} · switch_cost={a.switch_cost:g} ms ===")
+        f"· row0={'dropped' if a.drop_row0 else 'kept'} · timeout={('on+local_finish' if a.timeout_local_finish else 'on') if TIMEOUT['on'] else 'off'} · switch_cost={a.switch_cost:g} ms · hyst={'on' if a.hyst else 'off'} · objective={a.objective}"
+        + (f" · stress test={a.test_trace.name}, train = all {len(traces)} Belgian traces" if stress else "") + " ===")
     modes = sorted({k.split("_")[1] for k in traces})
-    folds = modes if a.folds == "all" else a.folds.split(",")
+    folds = modes if a.folds == "all" else (list(split_test) if split_test else a.folds.split(","))
     tuned_log = {}
 
     def emit(model, label, groups, t_local, ft_desc, tuned):
@@ -429,8 +530,14 @@ def main():
         profile = json.loads((PROFILE_SETS[PROF["set"]][0] / f"{model}.json").read_text())["splits"]
         merged, ft_all = {}, {}
         for fold in folds:
-            train = {k: v for k, v in traces.items() if k.split("_")[1] != fold}
-            test = {k: v for k, v in traces.items() if k.split("_")[1] == fold}
+            if stress:
+                train, test = traces, stress
+            elif split_test:
+                test = {k: traces[k] for k in split_test[fold]}
+                train = {k: v for k, v in traces.items() if k not in test}
+            else:
+                train = {k: v for k, v in traces.items() if k.split("_")[1] != fold}
+                test = {k: v for k, v in traces.items() if k.split("_")[1] == fold}
             t0 = time.time()
             log(f"\n######## {model} · test={fold} ({len(test)} traces) · train {len(train)} traces")
             scs, cu_states, tuned, fixed_train = tune_fold(model, profile, train, rtts, a.ds, a.ts, a.link, a.workers)
@@ -438,7 +545,7 @@ def main():
             t_local = scs[rtts[0]].latency(ALL_LOCAL, 1.0)
             emit(model, f"test={fold}", groups, t_local, lambda r: fixed_train[r], tuned)
             tuned_clean = {k: {kk: vv for kk, vv in v.items() if kk != "cfg"} for k, v in tuned.items()}
-            tuned_log.setdefault(model, {})[fold] = {"tuned": tuned_clean,
+            tuned_log.setdefault(model, {})[fold] = {"tuned": tuned_clean, "test_traces": sorted(test),
                                                      "best_fixed_train": {str(r): c for r, c in fixed_train.items()}}
             log(f"\n  tuned: " + "; ".join(f"{k}={v}" for k, v in tuned_clean.items()))
             log(f"  fold time {time.time() - t0:.0f} s")
@@ -450,8 +557,13 @@ def main():
             for r, c in fixed_train.items():
                 ft_all.setdefault(r, []).append(f"{fold}:{c}")
         if len(folds) > 1:
-            n_tr = sum(1 for k in traces if k.split("_")[1] in folds)
-            log(f"\n######## {model} · ALL FOLDS ({len(folds)} folds, {n_tr} test traces, each tested once)")
+            if split_test:
+                n_tr = sum(len(v) for v in split_test.values())
+                log(f"\n######## {model} · ALL FOLDS ({len(folds)} seeds of a 70/30 split, {n_tr} test traces in total; "
+                    f"a trace can be tested under several seeds)")
+            else:
+                n_tr = sum(1 for k in traces if k.split("_")[1] in folds)
+                log(f"\n######## {model} · ALL FOLDS ({len(folds)} folds, {n_tr} test traces, each tested once)")
             emit(model, f"all {len(folds)} folds", merged, t_local, lambda r: ", ".join(ft_all[r]), {})
     (a.out / "tuned.json").write_text(json.dumps(tuned_log, indent=1, default=str))
     with (a.out / "summary.csv").open("w", newline="") as f:

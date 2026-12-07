@@ -14,7 +14,7 @@ $SPLIT_VENV/bin/python run_q2_live.py --analyze-only results/<folder>   # rebuil
 |---|---|
 | `_live_once.py` | runs `split_serve.main()` once and prints one `Q2JSON` line. It wraps `splitlib.profile_stages` and `split_serve.report` to keep the stage times behind the prediction, so the predicted side can be split into device / transfer / RTT / remote. The kit code, its server and its prediction are unchanged. |
 | `run_q2_live.py` | calibration, then the sweep, then `tables.md` |
-| `run_q2_extra.py` | follow-up: 50 / 250 Mb/s for every cut, and 3 repeated runs of two configurations |
+| `run_q2_extra.py` | follow-up: 50 / 250 Mb/s for every cut, and repeated runs of two configurations (3 runs; then the plan's 1–100 Mb/s × 5 runs) |
 
 ## Run `results/live_20261203_105201/`
 
@@ -97,6 +97,34 @@ Same harness and settings, NCHW. Tables: [`tables.md`](results/extra_20261203_14
 
    So the compute gap is a systematic effect, not one noisy run.
 
+## Plan sweep `results/extra_20261207_112759/` (`run_q2_extra.py --high-bws "" --rep-bws 1,5,10,25,50,100 --repeats 5`)
+
+Our Oct 15 plan asked for steady links at 1, 5, 10, 25, 50 and 100 Mb/s with 5 runs each. This run
+does that for the two configurations of experiment B: mobilenet input and resnet18 layer2. That makes
+60 independent runs, each with its own server, client and stage profile. Same harness and settings, NCHW.
+Tables: [`tables.md`](results/extra_20261207_112759/tables.md).
+
+Mean over 5 runs [min – max]:
+
+| Mb/s | mobilenet input: error | Δremote (ms) | resnet18 layer2: error | Δdevice (ms) |
+|---|---|---|---|---|
+| 1 | +1.0% [1.0 – 1.0] | +24.3 | +1.4% [1.3 – 1.5] | +10.9 |
+| 5 | +3.3% [3.1 – 3.5] | +22.2 | +4.5% [4.4 – 4.7] | +8.9 |
+| 10 | +6.0% [5.7 – 6.3] | +24.0 | +8.6% [8.3 – 9.0] | +10.9 |
+| 25 | +11.3% [11.0 – 11.6] | +22.3 | +15.8% [13.2 – 17.9] | +8.2 |
+| 50 | +10.4% [9.8 – 10.7] | +10.9 | +25.4% [17.3 – 31.1] | +8.7 |
+| 100 | +11.8% [10.4 – 13.2] | +7.1 | +26.1% [21.4 – 28.9] | +4.9 |
+
+- **Effective bandwidth** is 99.8–100% of target up to 50 Mb/s and 97.5–98.5% at 100 Mb/s in every run.
+- **Spread between runs is small.** The measured total varies by at most ±4.7 ms (std). The largest
+  spread is resnet18 at 50 Mb/s (105.4–118.1 ms).
+- **The relative error grows with bandwidth, but the absolute gap does not.** At 1 Mb/s, transfer is
+  4.9 s, so a ~25 ms compute gap is only 1%. At 100 Mb/s the same kind of gap is 12–26% of a much
+  smaller total.
+- **Same compute-gap pattern as before.** It is about +22–24 ms of remote compute for mobilenet up to
+  25 Mb/s, then falls at 50 and 100 Mb/s. resnet18's device gap is +8 to +11 ms and falls at 100 Mb/s.
+- **RTT overshoot** is +3.2 to +4.9 ms in all 60 runs.
+
 ### Not verified
 
 - The harness runs both halves on one machine at 1x/1x. It tests the structure of the cost model, not
@@ -104,4 +132,5 @@ Same harness and settings, NCHW. Tables: [`tables.md`](results/extra_20261203_14
 - Nothing above 250 Mb/s was run. At 250 Mb/s the pacer reached only 82–94% of target.
 - The live-loop compute gap repeats and shrinks with shorter idle waits, but its cause (CPU frequency,
   cache, thread wake-up) was not isolated.
-- Run-to-run spread was measured for 2 configurations only. The other configurations had one run each.
+- Run-to-run spread was measured for 2 configurations only (3 runs at 5/25/100 Mb/s, then 5 runs at
+  1–100 Mb/s). The other configurations had one run each.

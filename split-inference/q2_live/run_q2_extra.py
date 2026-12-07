@@ -5,8 +5,10 @@ fp32, 20 iterations, 4 threads, RTT 20 ms, NCHW):
 
   A. high bandwidth: every cut of run_q2_live.CUTS at 50 and 250 Mb/s (the Q1 input boundary
      sits near 36-44 Mb/s under 25x/40x, so the regime above it needs a measurement)
-  B. run-to-run spread: mobilenet_v3_large/input and resnet18/layer2 at 5, 25, 100 Mb/s,
-     3 independent runs each (the two configurations behind the largest compute gaps)
+  B. run-to-run spread: mobilenet_v3_large/input and resnet18/layer2 at --rep-bws (default 5, 25, 100 Mb/s),
+     --repeats independent runs each (the two configurations behind the largest compute gaps).
+     The execution plan (Oct 15) asked for 1, 5, 10, 25, 50, 100 Mb/s x 5 runs:
+     --high-bws "" --rep-bws 1,5,10,25,50,100 --repeats 5
 
     cd split-inference/q2_live
     $SPLIT_VENV/bin/python run_q2_extra.py
@@ -56,7 +58,8 @@ def analyze(out):
          "20 iterations (first dropped); stage profile min of 10; 4 threads per process; RTT 20 ms; NCHW\n"]
 
     A = [r for r in rs if r["exp"] == "A"]
-    L += ["## A. High bandwidth (50, 250 Mb/s)\n",
+    B = [r for r in rs if r["exp"] == "B"]
+    L += [] if not A else ["## A. High bandwidth (50, 250 Mb/s)\n",
           "### Predicted vs measured\n",
           "| model | cut | target Mb/s | effective Mb/s | eff/target | measured | predicted | error |",
           "|---|---|---|---|---|---|---|---|"]
@@ -64,7 +67,7 @@ def analyze(out):
         L.append(f"| {r['model']} | {r['split']} | {r['bw_target']:g} | {r['eff_bw_mbps']} | "
                  f"{r['eff_bw_mbps'] / r['bw_target'] * 100:.0f}% | {r['measured_ms']:.1f} | {r['predicted_ms']:.1f} | "
                  f"{r['error_pct']:+.1f}% |")
-    L += ["", "### Error decomposition (measured − predicted, ms; `ser`/`deser` unmodeled)\n",
+    L += [] if not A else ["", "### Error decomposition (measured − predicted, ms; `ser`/`deser` unmodeled)\n",
           "| model | cut | Mb/s | Δdevice | ser | Δtransfer | ΔRTT | deser | Δremote | total Δ |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for r in A:
@@ -74,7 +77,7 @@ def analyze(out):
                  f"{r['measured_ms'] - r['predicted_ms']:+.1f} |")
 
     B = [r for r in rs if r["exp"] == "B"]
-    L += ["", "## B. Run-to-run spread (3 independent runs per configuration)\n",
+    L += ["", f"## B. Run-to-run spread ({max(r['rep'] for r in B) if B else 0} independent runs per configuration)\n",
           "Each run is a fresh server + client pair, its own stage profile, and 19 timed requests. "
           "Cells are mean ± sample std over the runs [min – max]; times in ms.\n",
           "| model | cut | Mb/s | runs | measured | predicted | error % | Δdevice | Δremote | ΔRTT | effective Mb/s |",
@@ -109,7 +112,7 @@ def main():
     a = ap.parse_args()
     if a.analyze_only:
         analyze(Path(a.analyze_only).resolve()); return
-    a.high_bws = [float(x) for x in a.high_bws.split(",")]
+    a.high_bws = [float(x) for x in a.high_bws.split(",") if x]
     a.rep_bws = [float(x) for x in a.rep_bws.split(",")]
     out = HERE / "results" / datetime.datetime.now().strftime("extra_%Y%m%d_%H%M%S")
     out.mkdir(parents=True)

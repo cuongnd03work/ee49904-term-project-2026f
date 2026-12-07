@@ -1,4 +1,4 @@
-# Kyuhee: progress summary (as of 2026-12-03)
+# Kyuhee: progress summary (as of 2026-12-07)
 
 This is the entry point to what I ran on `kyuhee/adaptive-policy`. Every number below comes from a
 results folder in this branch. The detailed docs it links to have the full tables and exact commands.
@@ -10,6 +10,10 @@ results folder in this branch. The detailed docs it links to have the full table
 | How to run the unified policy script | [`team_eval/README.md`](team_eval/README.md) | |
 | Q2 live harness (items 1–3) | [`q2_live/README.md`](q2_live/README.md) | `q2_live/results/` |
 | Partition switch cost (measured) | section 4.1 below | `switch_cost/results/` |
+| Hysteresis variants of Cuong's policies | section 4.3 below | `team_eval/results/all_*_hyst_*` |
+| Policies on the live harness (plan item, workshop demo) | [`live_policy/README.md`](live_policy/README.md) | `live_policy/results/` |
+| Acceptance clauses 1–5, stress trace, 70/30 split | [`team_eval/ACCEPTANCE_CLAUSES.md`](team_eval/ACCEPTANCE_CLAUSES.md) | `team_eval/results/{stress,7030}_*` |
+| Reproducibility check of Cuong's and Nghia's runs | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | |
 | Q1 regime boundaries + Q2 item 4 | [`q1_regimes/README.md`](q1_regimes/README.md) | `q1_regimes/results/` |
 | My first Extension A write-up (my 4 estimators only) | [`EXTENSION_A_KYUHEE.md`](EXTENSION_A_KYUHEE.md) | `results/policy_eval_*` |
 
@@ -180,7 +184,7 @@ Results: `team_eval/results/all_rate_M5mono_25x40_norow0_timeout_localfinish_sw{
 - **The mean ranking flips at C = 5 ms.** adaptive_p1 is 1 ms ahead of exp_lat at C = 5 and 10 ms
   ahead at C = 50. It switches 4–5x less often, and re-tuning lowers its switch rate further
   (7.3 → 5.7). Cuong's policies have no hysteresis parameter, so re-tuning cannot reduce their
-  switching (26.5 and 29.8 at every C).
+  switching (26.5 and 29.8 at every C). Section 4.3 adds one.
 - **exp_lat_cvar's mean cost grows with C:** 17 ms behind the best mean at C = 0, 29 ms at C = 50.
 - **resnet18:** Cuong's two policies never switch (always input), so C does not affect them.
   adaptive_p1 gets worse: p99 242.6 → 290.5, miss 8.8% → 16.4%.
@@ -189,6 +193,38 @@ Results: `team_eval/results/all_rate_M5mono_25x40_norow0_timeout_localfinish_sw{
   cuts, any C > 0 pushes it over. The flat 3.45 / 3.46 / 3.47% for exp_lat across C = 5 / 20 / 50 is
   consistent with this: the extra misses sit just above the deadline, not far past it. Not verified
   request by request.
+
+### 4.3 Hysteresis for Cuong's policies
+
+Our plan has a hysteresis policy (Dec 1, Kyuhee + Cuong). `run_all_policies.py --hyst` adds
+`exp_lat_hyst` and `exp_lat_cvar_hyst`:
+
+- Same decision as Cuong's policy, but it keeps the current cut unless the new best cut is predicted
+  to be faster by more than θ (relative).
+- θ grid is 0.05 / 0.08 / 0.12, the θ grid of Nghia's adaptive_p1 stage 1. θ is tuned with n_bins and
+  probe_every.
+
+Exp 1 setting, all 6 folds. Mean / p99 (ms), pooled over RTTs.
+
+| mobilenet | C = 0 | switches / 100 | C = 10 | switches / 100 |
+|---|---|---|---|---|
+| exp_lat | 255.2 / 1406.7 | 26.5 | 257.9 / 1416.7 | 26.5 |
+| exp_lat_hyst | 254.5 / 1481.1 | 17.7 | 257.0 / 1500.1 | 16.7 |
+| exp_lat_cvar | 272.4 / 1053.3 | 29.8 | 275.4 / 1063.3 | 29.8 |
+| exp_lat_cvar_hyst | 268.5 / **1053.3** | 20.9 | 270.6 / **1063.3** | 20.9 |
+| adaptive_p1 | **255.1** / 1435.0 | 7.3 | **256.0** / 1449.4 | 6.3 |
+
+Results: `team_eval/results/all_rate_M5mono_25x40_norow0_timeout_localfinish_hyst_20261207_125524/`
+and `..._sw10_hyst_20261207_132955/`.
+
+- Hysteresis cuts switches by 30–37%.
+- exp_lat_cvar_hyst keeps the best p99 and gains about 4–5 ms of mean.
+- exp_lat_hyst gains less than 1 ms of mean, and its p99 gets worse by 74–83 ms.
+- At C = 10, adaptive_p1 still has the best mean.
+- The tuned θ is spread over the whole grid (C = 0, 12 fold × policy cases: θ = 0.05 in 6, 0.08 in 3, 0.12 in 3). Both ends were chosen, so the
+  grid may be too narrow.
+- resnet18: all four of Cuong's variants stay on all_local and tie best_fixed.
+- C = 10 is an assumption inside the measured reload range (6–14 ms, 4.1).
 
 ## 5. Q2: live harness (`q2_live/`)
 
@@ -213,6 +249,10 @@ prediction term by term.
   - remote compute up to +25 ms; resnet18 device compute 10.8–13.4 ms against 3.0 ms predicted.
   - It repeats across runs and shrinks as bandwidth rises (shorter idle waits).
   - The cause is not verified.
+- **Plan sweep** (1 / 5 / 10 / 25 / 50 / 100 Mb/s × 5 runs, `q2_live/results/extra_20261207_112759/`):
+  - measured minus predicted grows with bandwidth: mobilenet input +1.0% → +11.8%, resnet18
+    layer2 +1.4% → +26.1%.
+  - Run-to-run spread is ±4.7 ms std or less.
 - **Channels-last** makes mobilenet's device time 2.2x slower on this PyTorch build and changes the
   optimal cut at 1, 2, 10 and 25 Mb/s.
 
@@ -237,14 +277,19 @@ What happens when the Q2 measurements are put back into the model:
 1. **Timeout.** Use it, and if so, with local finish? It moves the adaptive gain from about 27% to
    about 6–8%.
 2. **Scenario factors.** Keep 25x/40x and call it an assumption, or switch to the sourced 16x/37x.
-3. **Final policy.**
+3. **Final policy.** Hysteresis (4.3) helps exp_lat_cvar slightly; it does not change the ranking.
    - p99 first: exp_lat_cvar. It has the best p99 at every switch cost tested (0–50 ms), and it is
      safe on resnet18.
    - Mean first: exp_lat if switching is free; adaptive_p1 if a switch costs 5 ms or more. But
      adaptive_p1 is weak on resnet18 (miss 8.8–16.4%).
 4. **Q3 gap.** Gap 4 (bounded, verifiable autonomy) fits Extension A best.
-5. **Live harness for the policy.** Not done. The BRIEF allows the scenario model alone. At 1x/1x
-   all_local always wins, so a live run could not rank policies.
+5. **Live harness for the policy.** Done at device 25x (sleep-padded) / server 1x
+   ([`live_policy/README.md`](live_policy/README.md)).
+   - The mean ranking matches the model.
+   - The tail advantage of exp_lat_cvar does not transfer: best_fixed has the lowest live p99.
+6. **Generalization** ([`team_eval/ACCEPTANCE_CLAUSES.md`](team_eval/ACCEPTANCE_CLAUSES.md)).
+   - The 70/30 split gives the same ranking as leave-one-mode-out.
+   - On the white-noise stress trace, every adaptive policy loses to best_fixed on the mean.
 
 ## Reproduce
 
@@ -256,5 +301,14 @@ $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic -
 for c in 5 20 50; do $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish --switch-cost $c; done   # section 4.2
 cd ../switch_cost && $SPLIT_VENV/bin/python measure_partition_switch.py && cd ../team_eval                                                                       # section 4.1
 cd ../q2_live && $SPLIT_VENV/bin/python run_q2_live.py && $SPLIT_VENV/bin/python run_q2_extra.py
-cd ../q1_regimes && $SPLIT_VENV/bin/python run_q1_regimes.py
+cd ../q1_regimes && $SPLIT_VENV/bin/python run_q1_regimes.py && cd ../team_eval
+C="--profile-set monotonic --drop-row0"
+$SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --folds all --hyst                    # 4.3, C = 0
+$SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --folds all --hyst --switch-cost 10   # 4.3, C = 10
+$SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --test-trace ../traces/random_0_100_10k.csv   # stress, Exp 1
+$SPLIT_VENV/bin/python run_all_policies.py $C --test-trace ../traces/random_0_100_10k.csv                          # stress, Exp 2
+$SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --split-7030 0,1,2,3,4                       # 70/30
+$SPLIT_VENV/bin/python run_all_policies.py --folds car $C --ts 1 --rtts 20 --models mobilenet_v3_large   # live tuning (25x/1x)
+cd ../live_policy && $SPLIT_VENV/bin/python run_live_policy.py --tuned ../team_eval/results/<that run>/tuned.json
+cd ../q2_live && $SPLIT_VENV/bin/python run_q2_extra.py --high-bws "" --rep-bws 1,5,10,25,50,100 --repeats 5   # Q2 plan sweep
 ```
