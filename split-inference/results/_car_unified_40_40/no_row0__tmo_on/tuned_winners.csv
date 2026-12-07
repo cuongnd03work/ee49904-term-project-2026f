@@ -1,0 +1,73 @@
+variant,fold_mode,policy,tuning_mode,model_scope,tune_rtt,objective,params,config_file
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt20,0.1382,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt20__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt5,0.14728,"a_lo=0.35, a_hi=0.85, lam=50.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt5__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,mobilenet_v3_large,rtt50,0.12477,"a_lo=0.35, a_hi=0.85, lam=50.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt50__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,resnet18,rtt20,0.17097,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt20__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,resnet18,rtt5,0.1804,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt5__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__per_rtt,resnet18,rtt50,0.15786,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt50__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.13673,"a_lo=0.35, a_hi=0.85, lam=50.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__pooled_rtt__mobilenet_v3_large__pooled__p1.json
+no_row0__tmo_on,car,adaptive_p1,per_model__pooled_rtt,resnet18,pooled,0.16974,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__per_model__pooled_rtt__resnet18__pooled__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__per_rtt,shared,rtt20,0.15459,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__shared_model__per_rtt__shared__rtt20__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__per_rtt,shared,rtt5,0.16388,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__shared_model__per_rtt__shared__rtt5__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__per_rtt,shared,rtt50,0.14142,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__shared_model__per_rtt__shared__rtt50__p1.json
+no_row0__tmo_on,car,adaptive_p1,shared_model__pooled_rtt,shared,pooled,0.1533,"a_lo=0.35, a_hi=0.85, lam=80.0, cp_th=0.5, lag=1, theta=0.05, k_min=4",fold_car__shared_model__pooled_rtt__shared__pooled__p1.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt20,0.17485,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.15, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt20__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt5,0.18781,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.15, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt5__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,mobilenet_v3_large,rtt50,0.15729,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.15, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__mobilenet_v3_large__rtt50__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,resnet18,rtt20,0.16609,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt20__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,resnet18,rtt5,0.17399,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt5__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__per_rtt,resnet18,rtt50,0.15023,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__per_model__per_rtt__resnet18__rtt50__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__pooled_rtt,mobilenet_v3_large,pooled,0.17332,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.15, cp_th=0.5, k_min=4",fold_car__per_model__pooled_rtt__mobilenet_v3_large__pooled__p2.json
+no_row0__tmo_on,car,ans_ns,per_model__pooled_rtt,resnet18,pooled,0.16205,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__per_model__pooled_rtt__resnet18__pooled__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__per_rtt,shared,rtt20,0.17132,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__shared_model__per_rtt__shared__rtt20__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__per_rtt,shared,rtt5,0.1827,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__shared_model__per_rtt__shared__rtt5__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__per_rtt,shared,rtt50,0.15286,"proxy=device_stage_ratio, gamma=0.85, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__shared_model__per_rtt__shared__rtt50__p2.json
+no_row0__tmo_on,car,ans_ns,shared_model__pooled_rtt,shared,pooled,0.16962,"proxy=device_stage_ratio, gamma=0.92, ucb=0.005, lam=0.15, theta=0.05, g_rst=0.4, cp_th=0.5, k_min=4",fold_car__shared_model__pooled_rtt__shared__pooled__p2.json
+no_row0__tmo_on,car,ema,per_model__per_rtt,mobilenet_v3_large,rtt20,258.893,{'alpha': 0.8} probe=4,
+no_row0__tmo_on,car,ema,per_model__per_rtt,mobilenet_v3_large,rtt5,245.051,{'alpha': 0.8} probe=4,
+no_row0__tmo_on,car,ema,per_model__per_rtt,mobilenet_v3_large,rtt50,286.863,{'alpha': 0.7} probe=4,
+no_row0__tmo_on,car,ema,per_model__per_rtt,resnet18,rtt20,323.015,{'alpha': 0.3} probe=4,
+no_row0__tmo_on,car,ema,per_model__per_rtt,resnet18,rtt5,308.918,{'alpha': 0.3} probe=4,
+no_row0__tmo_on,car,ema,per_model__per_rtt,resnet18,rtt50,350.814,{'alpha': 0.2} probe=8,
+no_row0__tmo_on,car,ema,per_model__pooled_rtt,mobilenet_v3_large,pooled,263.803,{'alpha': 0.7} probe=4,
+no_row0__tmo_on,car,ema,per_model__pooled_rtt,resnet18,pooled,328.039,{'alpha': 0.3} probe=4,
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt20,272.178,"{'n_bins': 15, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt5,258.54,"{'n_bins': 15, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,mobilenet_v3_large,rtt50,299.449,"{'n_bins': 15, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,resnet18,rtt20,388.991,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,resnet18,rtt5,375.535,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__per_rtt,resnet18,rtt50,415.903,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__pooled_rtt,mobilenet_v3_large,pooled,276.722,"{'n_bins': 15, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat,per_model__pooled_rtt,resnet18,pooled,393.477,"{'n_bins': 20, 'tail_weight': 0.0} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt20,295.496,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt5,282.457,"{'n_bins': 15, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,mobilenet_v3_large,rtt50,322.218,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,resnet18,rtt20,467.22,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,resnet18,rtt5,408.916,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__per_rtt,resnet18,rtt50,492.357,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__pooled_rtt,mobilenet_v3_large,pooled,300.47,"{'n_bins': 10, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,exp_lat_cvar,per_model__pooled_rtt,resnet18,pooled,471.409,"{'n_bins': 20, 'tail_weight': 0.1} probe=1",
+no_row0__tmo_on,car,hm,per_model__per_rtt,mobilenet_v3_large,rtt20,269.024,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,mobilenet_v3_large,rtt5,254.698,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,mobilenet_v3_large,rtt50,296.64,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,resnet18,rtt20,347.682,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,resnet18,rtt5,333.114,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__per_rtt,resnet18,rtt50,376.464,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,273.454,{'k': 5} probe=1,
+no_row0__tmo_on,car,hm,per_model__pooled_rtt,resnet18,pooled,352.42,{'k': 5} probe=1,
+no_row0__tmo_on,car,last,per_model__per_rtt,mobilenet_v3_large,rtt20,261.077,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,mobilenet_v3_large,rtt5,246.322,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,mobilenet_v3_large,rtt50,289.093,{} probe=2,
+no_row0__tmo_on,car,last,per_model__per_rtt,resnet18,rtt20,336.851,{} probe=1,
+no_row0__tmo_on,car,last,per_model__per_rtt,resnet18,rtt5,322.33,{} probe=1,
+no_row0__tmo_on,car,last,per_model__per_rtt,resnet18,rtt50,366.033,{} probe=1,
+no_row0__tmo_on,car,last,per_model__pooled_rtt,mobilenet_v3_large,pooled,265.497,{} probe=2,
+no_row0__tmo_on,car,last,per_model__pooled_rtt,resnet18,pooled,341.738,{} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt20,290.279,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt5,275.312,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,mobilenet_v3_large,rtt50,318.854,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,resnet18,rtt20,428.956,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,resnet18,rtt5,414.581,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__per_rtt,resnet18,rtt50,459.72,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__pooled_rtt,mobilenet_v3_large,pooled,294.815,{'k': 5} probe=1,
+no_row0__tmo_on,car,robust_hm,per_model__pooled_rtt,resnet18,pooled,434.419,{'k': 5} probe=1,
