@@ -1,5 +1,0 @@
-{
- "created": "2026-12-07T11:28:00",
- "machine": "arm64 macOS-26.6-arm64-arm-64bit, 10 cores, torch 2.8.0",
- "command": "python run_q2_extra.py --high-bws  --rep-bws 1,5,10,25,50,100 --repeats 5"
-}

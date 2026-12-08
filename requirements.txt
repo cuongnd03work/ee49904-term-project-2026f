@@ -1,0 +1,4 @@
+# Core simulator evaluation, ablations, Q1 solver, and unit tests require Python 3.10+ stdlib only.
+# Install the optional packages below only for hardware re-profiling (src/profiling/) or starter live harness:
+torch>=2.4.0
+torchvision>=0.19.0

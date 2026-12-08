@@ -1,105 +1,135 @@
-# EE49904 AI-Native Networking — Term Project (Fall 2026)
+# EE49904 Brief 2 — Adaptive Split Inference (Extension A)
 
-Five guided labs on open-source stacks. Your team picks **one**. Each lab gives you a working
-starter kit; the work is deciding what to measure, reading the result honestly, and writing it up.
+**Team Station `S1-2` (Fall 2026):** Duc Cuong Nguyen, Dai Nghia Tran, Kyuhee Bak
 
-> Weights and report deadlines are in the syllabus and on KLMS. This page covers what is common to
-> all five briefs. Each `BRIEF.md` defines what that project must produce.
+Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analytical regime boundaries and layout sensitivity), **Q2** (model vs live harness parity and switch cost), **Extension A** (timeout-aware probabilistic adaptive split policies evaluated under `LOMO + 70/30` on 40 Belgian 4G/LTE traces), and **Q3** (AI-native system co-design proposal).
 
-## The menu
+---
 
-| # | Brief | Folder | Track | Where it runs |
-|---|---|---|---|---|
-| 1 | Collective Communication and Fabric Design | `astra-sim-collectives/` | Network for AI | any laptop |
-| 2 | Split Inference: Placing Computation Across a Network | `split-inference/` | Network for AI | any laptop |
-| 3 | Twin-Trained Control: Rehearsing a Policy Before It Touches the Network | `twin-trained-control/` | AI for Network | any laptop |
-| 4 | RIC Closed-Loop Control: Delegating a Decision to an xApp | `ric-closed-loop/` | AI for Network | **Ubuntu 24.04 with root** — WSL2, a Linux VM on macOS, or your own server |
-| 5 | LLM NetOps with a Verifier in the Loop | `llm-netops-verifier/` | AI for Network | **shared course server only** — an SSH client is all you need |
+## 1. Repository Structure
 
-No brief needs a GPU of your own. macOS, Linux, and Windows with WSL2 are supported unless the
-table says otherwise. On WSL2, install `Ubuntu-24.04` — it is the combination the kits are verified on.
-
-Two briefs constrain the machine. Brief 4 needs root and one host per team, so it does **not** run
-on the shared course server, and Ubuntu 22.04 will not build it; if no machine you have fits, say so
-in the sign-up form and you will be assigned one. Brief 5 is the opposite: it runs **only** on the
-shared course server, and accounts are issued to the teams assigned to it.
-
-Briefs 1 and 2 belong to the Network-for-AI track, which is lectured in the second half of the
-semester. You can choose them now; the brief is self-contained, but expect to read ahead.
-
-## What every brief asks
-
-Three required questions, each tied to a tool from the lectures:
-
-| | Question | Course tool |
-|---|---|---|
-| Q1 | What is contended, on what timescale, with what information — and which of the four it is, or none? | the four persistent control problems |
-| Q2 | What did your experiment verify, and **what did it not**? | the acceptance test |
-| Q3 | Which one gap does your finding narrow, and what is still missing? | the four gaps from cloud-native to AI-native |
-
-**Q2 ends with a verdict.** Whatever your brief's Q2 asks you to run, close the section with the
-acceptance test's five clauses (Lens Guide, Tool 2), one line each: **passes / not tested / fails** —
-or **not applicable**, with the reason — and point to the part of your Q2 that is the evidence. An
-honest *not tested* is credited; a *passes* without evidence is not. In brief 1 there is no learned
-component: apply the clauses to what the simulator lets you measure and mark a clause *cannot be
-measured here* with the reason — that is a full answer. In brief 5 the verifier is the acceptance test
-*of a change*; the five clauses still judge the loop as a whole — model, prompt, feedback and verifier
-together.
-
-**Extensions.** In briefs 1–3 one extension is **required** (pick exactly one). In briefs 4–5 the
-extension is optional (pick at most one). The difference is deliberate: kits 1–3 run in seconds, so
-depth is shown in the extension; kits 4–5 already carry that load in their required questions.
-
-## How projects are graded
-
-- **There is no grading curve across briefs.** A team is assessed on the depth of its own Q1–Q3
-  answers within its brief, not against teams that chose a different one. Choose the brief that
-  interests you, not the one that looks cheapest.
-- Grading looks at **what you measured and whether you know its limits**, not at whether you hit a
-  particular number. An honest statement of what you did not verify earns credit.
-- Reproducibility is graded: another team must be able to re-run your commands and arrive at your
-  finding. Where the numbers depend on the machine, what has to reproduce is the *structure* of the
-  result — the regimes, the boundaries, and what dominates each — not the absolute values. Your
-  brief says which of the two it expects.
-
-## Teams and brief selection
-
-- Teams of **2–3**. Mixed undergraduate/graduate teams are encouraged.
-- **At most 3 teams per brief.**
-- By **Tue Oct 6, 23:59**, each team submits its members and its **1st–3rd choice** of brief: https://forms.gle/Q5o5jErRu8CiugHV8
-- If a brief is over-subscribed, places are drawn by a **random draw with a published seed** — the
-  same procedure used for the paper-presentation slots. First choices are honored before second.
-- Assignments are announced **Thu Oct 8**. Selection + execution plan presentations follow on **Thu Oct 15**.
-- If you have no team by Oct 6, submit the form alone; the teaching staff will match you.
-- A free topic is possible only by prior approval of the instructor.
-
-## Getting started
-
-```bash
-cd <brief-folder>/starter
-bash setup.sh          # first install takes 5–10 min (longer on a first-time Homebrew/WSL setup)
-bash smoke_test.sh     # every check must pass before you measure anything
+```text
+.
+├── README.md                              # Reproduction & server execution guide
+├── AI_USE_DISCLOSURE.md                   # Required generative-AI disclosure
+├── NOTICE.md
+├── requirements.txt
+├── run_reproduce.py                       # One-command reproduction entrypoint
+├── starter/                               # Unmodified course starter kit
+├── data/traces/                           # 40 Belgian 4G/LTE traces (report_*.csv)
+├── profiles/
+│   ├── nchw/                              # Frozen monotonic Apple M5 NCHW profiles (2026-12-07)
+│   └── nhwc/                              # Ready for frozen NHWC profiles (--layout nhwc)
+├── src/
+│   ├── profiling/build_monotonic_profile.py   # Optional re-profiling on a new machine
+│   ├── policies/
+│   │   ├── cost_model.py                  # Unified latency, timeout+local-finish, per-step RTT
+│   │   └── cuong_policies.py              # exp_lat, exp_lat_cvar, exp_tmo (+ state serialization)
+│   └── evaluation/
+│       ├── metrics.py                     # All metrics matching docs/METRICS_GUIDE.md
+│       ├── run_eval.py                    # Main LOMO+70/30 & LOMO evaluator
+│       ├── run_ablations.py               # Ablation suite A1–A5
+│       └── run_q1_regimes.py              # Exact Q1 regime boundary solver
+├── results/
+│   └── q1_q2/                             # Preserved Q1/Q2 live parity & switch-cost evidence
+├── docs/
+│   ├── METRICS_GUIDE.md                   # Exact formulas & definitions of every metric
+│   ├── EXPERIMENT_PROTOCOL.md             # Frozen protocol, 70/30 counts, clauses, ablations
+│   └── Q1_Q2_Q3_NOTES.md                  # Q1/Q2/Q3 synthesis & 7-slide workshop outline
+└── tests/
+    └── test_sanity.py                     # Unit tests (leakage, monotonicity, timeout, state reload)
 ```
 
-Run the smoke test for your 1st and 2nd choice **before** you submit the form. A brief whose kit
-does not go green on your machine is not a brief you should rank first.
-Brief 5 is the exception — it cannot be tried before you have a server account, and the form has an
-answer for that.
+---
 
-## AI Use Disclosure (required in the final report)
+## 2. Quickstart on Any New Machine (Frozen Profiles by Default)
 
-Generative AI tools are permitted for the project, including for code. Disclosure is required and is
-not penalized; **undisclosed use is an integrity matter**. Include this table as the last section of
-your report:
+> **Important:** By default, **every evaluation command uses the frozen profiles stored in `profiles/<layout>/`** so results are identical across laptops and Linux servers regardless of host CPU speed. Simulator evaluation and unit tests require **Python 3.10+ stdlib only** (no GPU or PyTorch required unless you explicitly re-profile hardware).
 
-| Tool / model | Used for | Extent |
-|---|---|---|
-| e.g. Claude Fable 5.1 | debugging `decide()`; first draft of §2 | code reviewed and rewritten by us; text edited |
-| | | |
+### Step 1 — Clone & verify environment
+```bash
+git clone https://github.com/cuongnd03work/ee49904-term-project-2026f.git
+cd ee49904-term-project-2026f
+python3 --version   # Python 3.10+
+```
 
-All team members must take part in implementation, experiments, analysis, and writing.
+### Step 2 — Run sanity tests (~1 second)
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-## Questions
+### Step 3 — Fast smoke test (~10 seconds, 1 fold `car`, seed 0)
+```bash
+python3 run_reproduce.py --stage smoke
+```
+Outputs are written to `results/smoke_check/` (`report.md`, `summary_overall.csv`, `summary_by_fold.csv`, `per_trace_results.csv`, `tuned.json`, `model_states.json`, `run_config.json`, `run.log`).
 
-Post on the KLMS Q&A board, or contact the TAs: Bom Kim (spring@kaist.ac.kr) · Soonhyun Kwon
-(soonhyun@kaist.ac.kr).
+---
+
+## 3. Running Official Experiments on a Server (Linux / `ROSE`)
+
+All defaults match the frozen team protocol:
+- **Profiles:** `profiles/nchw/` (frozen 2026-12-07 Apple M5 monotonic profiles; pass `--layout nhwc` once NHWC profiles are placed in `profiles/nhwc/`)
+- **Scenario:** `--ds 25.0 --ts 40.0`
+- **Traces:** 40 Belgian 4G/LTE traces with **row 0 dropped by default** (`no_row0`)
+- **RTT:** reads per-step `rtt_ms` directly from trace CSV if present; otherwise sweeps `5, 20, 50 ms`
+- **Timeout:** ON with local finish by default (`max(250 ms, 2.5 * T_all_local)`)
+- **Split:** `LOMO + 70/30` across 5 seeds (`0..4`) × 5 non-bicycle modes (`bus, car, foot, train, tram`) = **25 folds** (`bicycle` stays 1 train / 1 test in the 70/30 seen-mode pool)
+- **Policies:** `exp_lat`, `exp_lat_cvar`, `exp_tmo` + `oracle`, `best_fixed(train)`, `best_fixed(hindsight)`
+
+### Recommended server execution commands
+```bash
+# 1. Exact Q1 regime boundaries (< 1 s) -> results/q1_q2/q1_boundaries_frozen.md
+python3 run_reproduce.py --stage q1
+
+# 2. Official Main Evaluation (25 folds, both models, NCHW) -> results/main_lomo7030_nchw/
+python3 run_reproduce.py --stage main --layout nchw --workers 8
+
+# 3. Official Ablation Suite (A1 no-probe, A2 no-timeout, A3 no-local-finish,
+#    A4 switch-cost C=0/5/10/20/50, A5 w-sweep) -> results/ablations/nchw/
+python3 run_reproduce.py --stage ablations --layout nchw --workers 8
+
+# Or run the entire suite in one command:
+python3 run_reproduce.py --stage all --layout nchw --workers 8
+```
+
+### Useful targeted commands
+```bash
+# Run a single best-performing mode (e.g., car or train) across all 5 seeds:
+python3 src/evaluation/run_eval.py --layout nchw --modes car --seeds 0,1,2,3,4 --workers 8
+
+# Run specific ablations only (e.g., A4 switch-cost and A5 w-sweep):
+python3 src/evaluation/run_ablations.py --layout nchw --which A4,A5 --workers 8
+
+# Run NHWC once profiles/nhwc/{mobilenet_v3_large,resnet18}.json are added:
+python3 run_reproduce.py --stage all --layout nhwc --workers 8
+```
+
+---
+
+## 4. Understanding Output Files
+
+Every run writes a self-contained directory containing:
+
+| File | Description |
+|---|---|
+| `report.md` | Human-readable Markdown summary: overall pooled table, unseen vs seen-30% breakdown, per-mode comparison + best non-bicycle mode spotlight, complete cut-point selection counts/percentages, and `best_fixed` cut distribution. |
+| `summary_overall.csv` | Aggregated metrics across `all_folds`, `unseen_mode`, `seen_mode_30`, `mode:<m>`, and `seed:<s>` (both pooled and per-RTT), including JSON cut counts and shares. |
+| `summary_by_fold.csv` | Per-fold pooled metrics and selected hyperparameters. |
+| `per_trace_results.csv` | Per-trace metrics for every `(model, layout, fold, trace, rtt, policy)` including `best_fixed_train_cut`, `best_fixed_hindsight_cut`, `cuts_count_json`, and `cuts_pct_json`. |
+| `tuned.json` | Selected hyperparameters (`n_bins`, `tail_weight`, `probe_every`), `best_fixed_train`, and exact train/test trace lists per fold. |
+| `model_states.json` | Fitted quantile bin edges and conditional distributions per fold/policy for instant zero-refit reloading. |
+| `run_config.json` & `run.log` | Exact CLI flags, profile SHA-256 checksums, git commit hash, and full console log. |
+
+See [`docs/METRICS_GUIDE.md`](docs/METRICS_GUIDE.md) for exact mathematical definitions of every metric and [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) for full protocol details.
+
+---
+
+## 5. Optional: Re-Profiling on a New Device
+
+Only needed if you want to measure new stage latencies on different hardware (requires PyTorch & torchvision; see `requirements.txt`):
+
+```bash
+python3 src/profiling/build_monotonic_profile.py --layout nchw --threads 4 --repeats 20
+python3 src/profiling/build_monotonic_profile.py --layout nhwc --threads 4 --repeats 20
+```

@@ -1,0 +1,134 @@
+{
+  "ds": 25.0,
+  "ts": 40.0,
+  "rtts": [
+    5.0,
+    20.0,
+    50.0
+  ],
+  "regimes": {
+    "nchw": {
+      "mobilenet_v3_large": {
+        "5.0": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.973
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.973,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "20.0": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.993
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.993,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "50.0": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.037
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.037,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ]
+      },
+      "resnet18": {
+        "5.0": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 36.645
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 36.645,
+            "bw_hi_mbps": null
+          }
+        ],
+        "20.0": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 41.35
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 41.35,
+            "bw_hi_mbps": null
+          }
+        ],
+        "50.0": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 55.638
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 55.638,
+            "bw_hi_mbps": null
+          }
+        ]
+      }
+    }
+  }
+}

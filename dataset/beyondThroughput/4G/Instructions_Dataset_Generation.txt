@@ -1,3 +1,0 @@
-Instruction for generating own dataset can be found at: 
-https://www.ucc.ie/en/misl/research/datasets/ivid_4g_lte_dataset/ or 
-http://www.cs.ucc.ie/~dr11/4G_Dataset/index.html

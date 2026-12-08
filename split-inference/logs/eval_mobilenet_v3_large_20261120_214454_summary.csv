@@ -1,9 +1,0 @@
-trace,mobility_mode,testbed,rtt_ms,policy,steps,mean_ms,p50_ms,p95_ms,p99_ms,total_sum_s,mean_eff_bw_mbps,splits_used
-report_car_0004.csv,car,live,20.0,fix:input,50,412.678,363.515,754.601,1250.39,20.6339,19.67,{'input': 50}
-report_car_0004.csv,car,live,20.0,fix:features0_2,50,521.483,447.189,974.12,1630.998,26.0741,19.67,{'features0_2': 50}
-report_car_0004.csv,car,live,20.0,fix:features2_4,50,249.643,224.35,429.441,674.247,12.4822,19.33,{'features2_4': 50}
-report_car_0004.csv,car,live,20.0,fix:features4_7,50,148.41,136.764,232.329,339.704,7.4205,18.33,{'features4_7': 50}
-report_car_0004.csv,car,live,20.0,fix:features7_13,50,121.969,111.801,184.452,266.387,6.0984,19.23,{'features7_13': 50}
-report_car_0004.csv,car,live,20.0,fix:features13_17,50,185.024,165.274,293.353,450.06,9.2512,18.77,{'features13_17': 50}
-report_car_0004.csv,car,live,20.0,fix:all_local,50,42.984,43.049,43.483,51.84,2.1492,0.0,{'all_local': 50}
-report_car_0004.csv,car,live,20.0,oracle,50,42.865,43.0,43.388,44.092,2.1432,0.0,{'all_local': 50}
