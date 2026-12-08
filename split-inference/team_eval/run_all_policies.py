@@ -314,19 +314,20 @@ def pmap(ex, tasks):
     return dict(ex.map(task, tasks, chunksize=1))
 
 
-def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
+def tune_fold(model, profile, train, rtts, ds, ts, link, workers, owners=("kyuhee", "cuong", "nghia")):
     scs = {r: Scenario(profile, r, ds, ts) for r in rtts}
     cu_states = {}
-    for fam, plist in CU_FAMILIES.items():
-        st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
-        for p in plist:
-            k = (st_kind, p["n_bins"], p["tail_weight"])
-            if k not in cu_states:
-                if st_kind == "exp_tmo":
-                    cu_states[k] = CP.TimeoutAwareExpectedLatencyPolicy.fit_state(train, n_bins=p["n_bins"])
-                else:
-                    cu_states[k] = CP.ExpectedLatencyPolicy.fit_state(
-                        train, n_bins=p["n_bins"], tail_weight=p["tail_weight"])
+    if "cuong" in owners:
+        for fam, plist in CU_FAMILIES.items():
+            st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
+            for p in plist:
+                k = (st_kind, p["n_bins"], p["tail_weight"])
+                if k not in cu_states:
+                    if st_kind == "exp_tmo":
+                        cu_states[k] = CP.TimeoutAwareExpectedLatencyPolicy.fit_state(train, n_bins=p["n_bins"])
+                    else:
+                        cu_states[k] = CP.ExpectedLatencyPolicy.fit_state(
+                            train, n_bins=p["n_bins"], tail_weight=p["tail_weight"])
     state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states,
              "timeout": dict(TIMEOUT), "prof": dict(PROF), "switch": dict(SWITCH), "obj": dict(OBJ),
              "t_local": scs[rtts[0]].latency(ALL_LOCAL, 1.0)}
@@ -335,7 +336,9 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
     tuned = {}
     with ProcessPoolExecutor(max_workers=workers, initializer=init, initargs=(state,)) as ex:
         # Kyuhee + Cuong: params x probe_every, widened while the optimum sits on the upper edge
-        for kind, fams in (("ky", KY_FAMILIES), ("cu", CU_FAMILIES)):
+        for owner_key, kind, fams in (("kyuhee", "ky", KY_FAMILIES), ("cuong", "cu", CU_FAMILIES)):
+            if owner_key not in owners:
+                continue
             for fam, plist in fams.items():
                 lo, hi, best = (0 if kind == "cu" else 1), PROBE_MAX, None
                 while True:
@@ -350,17 +353,18 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
                 tuned[fam] = {"params": best[1], "probe_every": best[2], "train_mean_ms": round(best[0], 3)}
                 print(f"    [{model}] {fam:13s} {best[1]} probe{best[2]}  train mean {best[0]:.2f}", flush=True)
         # Nghia: two-stage grids, same objective (mean)
-        for kind, s1, s2, lab in (("p1", p1_stage1, p1_stage2, p1_label), ("p2", p2_stage1, p2_stage2, p2_label)):
-            c1 = s1()
-            r1 = pmap(ex, [(kind, i, c) for i, c in enumerate(c1)])
-            b1 = min(r1, key=r1.get)
-            c2 = s2(c1[b1])
-            r2 = pmap(ex, [(kind, i, c) for i, c in enumerate(c2)])
-            b2 = min(r2, key=r2.get)
-            cfg = c2[b2]
-            name = "adaptive_p1" if kind == "p1" else "ans_ns"
-            tuned[name] = {"cfg": cfg, "params": lab(cfg), "train_mean_ms": round(r2[b2], 3)}
-            print(f"    [{model}] {name:13s} {lab(cfg)}  train mean {r2[b2]:.2f}", flush=True)
+        if "nghia" in owners:
+            for kind, s1, s2, lab in (("p1", p1_stage1, p1_stage2, p1_label), ("p2", p2_stage1, p2_stage2, p2_label)):
+                c1 = s1()
+                r1 = pmap(ex, [(kind, i, c) for i, c in enumerate(c1)])
+                b1 = min(r1, key=r1.get)
+                c2 = s2(c1[b1])
+                r2 = pmap(ex, [(kind, i, c) for i, c in enumerate(c2)])
+                b2 = min(r2, key=r2.get)
+                cfg = c2[b2]
+                name = "adaptive_p1" if kind == "p1" else "ans_ns"
+                tuned[name] = {"cfg": cfg, "params": lab(cfg), "train_mean_ms": round(r2[b2], 3)}
+                print(f"    [{model}] {name:13s} {lab(cfg)}  train mean {r2[b2]:.2f}", flush=True)
     fixed_train = {}
     for r in rtts:
         if OBJ["kind"] == "composite":
@@ -378,7 +382,7 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
     return scs, cu_states, tuned, fixed_train
 
 
-def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
+def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link, owners=("kyuhee", "cuong", "nghia")):
     groups = {}
     for r, sc in scs.items():
         for tr, bws in test.items():
@@ -387,19 +391,22 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
             hb = min(fixed, key=lambda c: sum(fixed[c]["lat"]))
             res = {"oracle": orc, "best_fixed(train)": fixed[fixed_train[r]], "best_fixed(hindsight)": fixed[hb],
                    **{f"fix:{c}": v for c, v in fixed.items()}}
-            for fam in KY_FAMILIES:
-                t = tuned[fam]
-                res[fam] = run(make_policy(fam, t["probe_every"], **t["params"]), sc, bws, link)
-            res["last+probe0"] = run(make_policy("last", 0), sc, bws, link)
-            for fam in CU_FAMILIES:
-                t = tuned[fam]
-                st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
-                st = cu_states[(st_kind, t["params"]["n_bins"], t["params"]["tail_weight"])]
-                res[fam] = run(cu_make(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
-            res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
-            res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
-            van = make_vanilla_ans_policy(p2_base(), name="vanilla_ans")
-            res["vanilla_ans"] = run(NghiaWrap(lambda: copy.deepcopy(van), "van", model), sc, bws, link)
+            if "kyuhee" in owners:
+                for fam in KY_FAMILIES:
+                    t = tuned[fam]
+                    res[fam] = run(make_policy(fam, t["probe_every"], **t["params"]), sc, bws, link)
+                res["last+probe0"] = run(make_policy("last", 0), sc, bws, link)
+            if "cuong" in owners:
+                for fam in CU_FAMILIES:
+                    t = tuned[fam]
+                    st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
+                    st = cu_states[(st_kind, t["params"]["n_bins"], t["params"]["tail_weight"])]
+                    res[fam] = run(cu_make(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
+            if "nghia" in owners:
+                res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
+                res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
+                van = make_vanilla_ans_policy(p2_base(), name="vanilla_ans")
+                res["vanilla_ans"] = run(NghiaWrap(lambda: copy.deepcopy(van), "van", model), sc, bws, link)
             for name, x in res.items():
                 g = groups.setdefault((r, name), {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [],
                                                    "dns": [], "probes": 0})
@@ -447,9 +454,12 @@ def main():
     ap.add_argument("--objective", choices=["mean", "composite"], default="mean",
                     help="tuning objective for EVERY policy: mean = pooled mean ms; composite = Nghia's "
                          "rel_regret + 0.5 x miss_rate + 0.1 x switch_rate, averaged over (trace, RTT) episodes")
+    ap.add_argument("--owners", default="kyuhee,cuong,nghia",
+                    help="comma-separated subset of policy owners to run: kyuhee, cuong, nghia (default: all three)")
     ap.add_argument("--workers", type=int, default=max(1, min(9, (os.cpu_count() or 2) - 1)))
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
+    owners = tuple(x.strip().lower() for x in a.owners.split(",") if x.strip())
     rtts = [float(x) for x in a.rtts.split(",")]
     traces = {}
     for p in sorted((REPO / "traces").glob("report_*.csv")):
@@ -499,8 +509,9 @@ def main():
     TIMEOUT["on"] = a.timeout or a.timeout_local_finish
     TIMEOUT["local_finish"] = a.timeout_local_finish
     SWITCH["ms"] = a.switch_cost
+    owners_tag = "" if set(owners) == {"kyuhee", "cuong", "nghia"} else "_" + "-".join(owners)
     a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5{'mono' if a.profile_set == 'monotonic' else ''}_{a.ds:g}x{a.ts:g}"
-                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + ("_hyst" if a.hyst else "") + ("_objcomp" if a.objective == "composite" else "") + time.strftime("_%Y%m%d_%H%M%S"))
+                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + ("_hyst" if a.hyst else "") + ("_objcomp" if a.objective == "composite" else "") + owners_tag + time.strftime("_%Y%m%d_%H%M%S"))
     a.out.mkdir(parents=True, exist_ok=True)
     rows, lines = [], []
 
@@ -598,18 +609,18 @@ def main():
                 test = {k: v for k, v in traces.items() if k.split("_")[1] == fold}
             t0 = time.time()
             log(f"\n######## {model} · test={fold} ({len(test)} traces) · train {len(train)} traces")
-            scs, cu_states, tuned, fixed_train = tune_fold(model, profile, train, rtts, a.ds, a.ts, a.link, a.workers)
+            scs, cu_states, tuned, fixed_train = tune_fold(model, profile, train, rtts, a.ds, a.ts, a.link, a.workers, owners=owners)
             t_local = scs[rtts[0]].latency(ALL_LOCAL, 1.0)
             if lomo_part:
                 groups = {}
                 for part in ("unseen_mode", "seen_mode_30"):
                     pt = {k: test[k] for k in lomo_part[fold][part]}
-                    pg = evaluate(model, profile, pt, scs, cu_states, tuned, fixed_train, a.link)
+                    pg = evaluate(model, profile, pt, scs, cu_states, tuned, fixed_train, a.link, owners=owners)
                     add_into(groups, pg)
                     add_into(part_merged[part], pg)
                 add_into(seed_merged.setdefault(fold.split("_")[0], {}), groups)
             else:
-                groups = evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, a.link)
+                groups = evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, a.link, owners=owners)
             emit(model, f"test={fold}", groups, t_local, lambda r: fixed_train[r], tuned)
             tuned_clean = {k: {kk: vv for kk, vv in v.items() if kk != "cfg"} for k, v in tuned.items()}
             tuned_log.setdefault(model, {})[fold] = {"tuned": tuned_clean, "test_traces": sorted(test),
