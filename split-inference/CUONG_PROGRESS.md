@@ -8,7 +8,7 @@ verified runs on the same monotonic Apple M5 profile and exact same fold splits.
 
 | topic | file / source |
 |---|---|
-| Original probabilistic policies (`exp_lat`, `exp_lat_cvar`) | [`team_eval/cuong_policies.py`](team_eval/cuong_policies.py) (`starter/adaptive_policies.py` on `Cuong`) |
+| Probabilistic policies (`exp_lat`, `exp_lat_cvar`, `exp_tmo`) | [`team_eval/cuong_policies.py`](team_eval/cuong_policies.py) (wired into [`team_eval/run_all_policies.py`](team_eval/run_all_policies.py)) |
 | Monotonic M5 profile (re-measured 2026-12-07) | [`team_eval/profiles_monotonic/`](team_eval/profiles_monotonic/) |
 | Team unified evaluation & acceptance clauses | [`KYUHEE_PROGRESS.md`](KYUHEE_PROGRESS.md), [`team_eval/ACCEPTANCE_CLAUSES.md`](team_eval/ACCEPTANCE_CLAUSES.md) |
 | Interactive 4 Hz 5-row cut visualizer | [`split_inference_4hz_visualizer.html`](split_inference_4hz_visualizer.html) |
@@ -168,11 +168,15 @@ Exact same split as `--lomo-7030 0,1,2,3,4` in `ACCEPTANCE_CLAUSES.md`. Each cel
   cd split-inference/team_eval
   $SPLIT_VENV/bin/python build_monotonic_profile.py
   ```
-- Run team unified baseline (`Exp 1` & `LOMO+70/30`):
+- Run team unified evaluation (`exp_tmo` is integrated in `team_eval/cuong_policies.py` and runs automatically alongside `exp_lat`, `exp_lat_cvar`, Kyuhee's, and Nghia's policies):
   ```bash
   cd split-inference/team_eval
-  $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --drop-row0 --timeout-local-finish
-  $SPLIT_VENV/bin/python run_all_policies.py --lomo-7030 0,1,2,3,4 --profile-set monotonic --drop-row0 --timeout-local-finish
+  # Quick single-fold check (car, both mobilenet_v3_large & resnet18)
+  $SPLIT_VENV/bin/python run_all_policies.py --folds car --profile-set monotonic --timeout-local-finish --drop-row0
+  # Full 6-fold LOMO (Exp 1)
+  $SPLIT_VENV/bin/python run_all_policies.py --folds all --profile-set monotonic --timeout-local-finish --drop-row0
+  # Full 30-fold LOMO + 70/30 (5 seeds x 6 modes, Exp 1)
+  $SPLIT_VENV/bin/python run_all_policies.py --lomo-7030 0,1,2,3,4 --profile-set monotonic --timeout-local-finish --drop-row0
   ```
 - Open the 4 Hz 5-row live cut visualizer:
   `split-inference/split_inference_4hz_visualizer.html`

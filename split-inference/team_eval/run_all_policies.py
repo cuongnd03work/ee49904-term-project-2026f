@@ -5,7 +5,7 @@ Scenario.realized_parts, --link rate|trace), ONE tuning rule (mean latency on th
 traces, all RTTs pooled), and ONE set of metrics (run_policy_eval.summarize + deadline miss%).
 
   Kyuhee : last, ema, hm, robust_hm (+ last+probe0 ablation)      — starter/adaptive_policies.py
-  Cuong  : exp_lat, exp_lat_cvar                                  — cuong_policies.py (= origin/Cuong ae77dfd starter/adaptive_policies.py)
+  Cuong  : exp_lat, exp_lat_cvar, exp_tmo                         — cuong_policies.py
   Nghia  : adaptive_p1, ans_ns (+ vanilla_ans baseline)           — origin/Nghia src/policy/*
 
 Run from split-inference/team_eval (see README.md):
@@ -71,13 +71,22 @@ def cu_make(fam, probe_every, **kw):
     if fam.endswith("_hyst"):
         return HystExpLat(kw["theta"], n_bins=kw["n_bins"], probe_every=probe_every,
                           tail_weight=kw["tail_weight"], model_state=kw.get("model_state"))
+    if fam == "exp_tmo":
+        return CP.make_policy(
+            fam, probe_every, **kw,
+            timeout_on=TIMEOUT["on"],
+            timeout_local_finish=TIMEOUT["local_finish"],
+            timeout_ratio=TIMEOUT["ratio"],
+            timeout_floor_ms=TIMEOUT["floor_ms"],
+        )
     return CP.make_policy(fam, probe_every, **kw)
 
 PROBE_MAX = 30
 KY_FAMILIES = {"last": [{}], "ema": [{"alpha": round(a / 10, 1)} for a in range(1, 10)],
                "hm": [{"k": 5}, {"k": 20}], "robust_hm": [{"k": 5}]}
 CU_FAMILIES = {"exp_lat": [{"n_bins": b, "tail_weight": 0.0} for b in (10, 15, 20, 30)],
-               "exp_lat_cvar": [{"n_bins": b, "tail_weight": 0.1} for b in (10, 15, 20, 30)]}
+               "exp_lat_cvar": [{"n_bins": b, "tail_weight": 0.1} for b in (10, 15, 20, 30)],
+               "exp_tmo": [{"n_bins": b, "tail_weight": 0.05} for b in (10, 15, 20, 30)]}
 HYST_THETAS = (0.05, 0.08, 0.12)   # = Nghia's adaptive_p1 stage-1 grid for hysteresis_theta (p1_stage1)
 HYST_FAMILIES = {f"{f}_hyst": [{"n_bins": b, "tail_weight": w, "theta": th} for b in (10, 15, 20, 30) for th in HYST_THETAS]
                  for f, w in (("exp_lat", 0.0), ("exp_lat_cvar", 0.1))}
@@ -291,7 +300,8 @@ def task(t):
         return key, train_mean(lambda: make_policy(fam, p, **params))
     if kind == "cu":
         fam, params, p = payload
-        st = G["cu_states"][(params["n_bins"], params["tail_weight"])]
+        st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
+        st = G["cu_states"][(st_kind, params["n_bins"], params["tail_weight"])]
         return key, train_mean(lambda: cu_make(fam, p, **params, model_state=st))
     if kind in ("p1", "p2"):
         cfg = payload
@@ -306,9 +316,17 @@ def pmap(ex, tasks):
 
 def tune_fold(model, profile, train, rtts, ds, ts, link, workers):
     scs = {r: Scenario(profile, r, ds, ts) for r in rtts}
-    cu_states = {(p["n_bins"], p["tail_weight"]): CP.ExpectedLatencyPolicy.fit_state(train, n_bins=p["n_bins"],
-                                                                                       tail_weight=p["tail_weight"])
-                 for fam in CU_FAMILIES for p in CU_FAMILIES[fam]}
+    cu_states = {}
+    for fam, plist in CU_FAMILIES.items():
+        st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
+        for p in plist:
+            k = (st_kind, p["n_bins"], p["tail_weight"])
+            if k not in cu_states:
+                if st_kind == "exp_tmo":
+                    cu_states[k] = CP.TimeoutAwareExpectedLatencyPolicy.fit_state(train, n_bins=p["n_bins"])
+                else:
+                    cu_states[k] = CP.ExpectedLatencyPolicy.fit_state(
+                        train, n_bins=p["n_bins"], tail_weight=p["tail_weight"])
     state = {"model": model, "scs": scs, "train": train, "rtts": rtts, "link": link, "cu_states": cu_states,
              "timeout": dict(TIMEOUT), "prof": dict(PROF), "switch": dict(SWITCH), "obj": dict(OBJ),
              "t_local": scs[rtts[0]].latency(ALL_LOCAL, 1.0)}
@@ -375,7 +393,8 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
             res["last+probe0"] = run(make_policy("last", 0), sc, bws, link)
             for fam in CU_FAMILIES:
                 t = tuned[fam]
-                st = cu_states[(t["params"]["n_bins"], t["params"]["tail_weight"])]
+                st_kind = "exp_tmo" if fam == "exp_tmo" else "exp_lat"
+                st = cu_states[(st_kind, t["params"]["n_bins"], t["params"]["tail_weight"])]
                 res[fam] = run(cu_make(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
             res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
             res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
@@ -391,7 +410,7 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link):
 
 
 OWNER = {"last": "Kyuhee", "ema": "Kyuhee", "hm": "Kyuhee", "robust_hm": "Kyuhee", "last+probe0": "Kyuhee(ablation)",
-         "exp_lat": "Cuong", "exp_lat_cvar": "Cuong", "exp_lat_hyst": "Cuong+hyst", "exp_lat_cvar_hyst": "Cuong+hyst", "adaptive_p1": "Nghia", "ans_ns": "Nghia",
+         "exp_lat": "Cuong", "exp_lat_cvar": "Cuong", "exp_tmo": "Cuong", "exp_lat_hyst": "Cuong+hyst", "exp_lat_cvar_hyst": "Cuong+hyst", "adaptive_p1": "Nghia", "ans_ns": "Nghia",
          "vanilla_ans": "Nghia(baseline)"}
 
 

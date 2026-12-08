@@ -30,6 +30,10 @@ Estimators and their sources:
                training traces of each LOMO fold (zero test leakage).
   exp_lat_cvar — Risk-averse extension minimizing (1 - w)*E[L] + w*CVaR_95[L] (w = 0.1) using the
                same conditional inverse-bandwidth distribution to tighten p99 tail latency.
+  exp_tmo    — Timeout-aware probabilistic expected-latency + CVaR_95 policy (w = 0.05). Evaluates
+               the exact piecewise timeout-capped cost L_tmo(c, B_t) over compressed conditional
+               quantiles of P(B_t | B_{t-1}), precomputing a 1-D bin->cut table on reset() for
+               O(log B) (~0.2 us) per-request decision time.
 No hysteresis: the measured cost of switching cuts is ~0 (results/switch_cost_*.csv), so with a
 free switch hysteresis can only delay a better choice. It is to be added only with evidence of a
 non-zero switching cost.
@@ -299,7 +303,141 @@ class ExpectedLatencyPolicy(Policy):
             self.unobserved = 0
 
 
+class TimeoutAwareExpectedLatencyPolicy(Policy):
+    """
+    Timeout-Aware Probabilistic Expected-Latency + CVaR_95 Policy (exp_tmo).
+
+    Under a hard timeout rule, realized latency L_tmo(c, B_t) is piecewise and non-affine in 1/B_t:
+    once wire time exceeds max(floor_ms, ratio * T_local), the request aborts at the timeout
+    (optionally paying remaining local finish time). Evaluating L_tmo(c, B_t) directly over
+    compressed empirical conditional quantiles of P(B_t | B_{t-1}) avoids the Jensen / unbounded-1/B
+    distortion of ExpectedLatencyPolicy while precomputing an O(1) bin->cut lookup table on reset().
+    """
+
+    def __init__(self, n_bins: int = 20, probe_every: int = 1, tail_weight: float = 0.05,
+                 model_state: dict | None = None, timeout_on: bool = False,
+                 timeout_local_finish: bool = False, timeout_ratio: float = 2.5,
+                 timeout_floor_ms: float = 250.0):
+        self.n_bins = n_bins
+        self.probe_every = probe_every
+        self.tail_weight = tail_weight
+        self.timeout_on = timeout_on
+        self.timeout_local_finish = timeout_local_finish
+        self.timeout_ratio = timeout_ratio
+        self.timeout_floor_ms = timeout_floor_ms
+        tw_str = f",w={tail_weight:g}" if tail_weight > 0 else ""
+        self.name = f"exp_tmo(b={n_bins}{tw_str})+probe{probe_every}"
+        if model_state is not None:
+            self.edges = model_state["edges"]
+            self.buckets = model_state["buckets"]
+            self.all_b = model_state["all_b"]
+            self._cache = model_state.setdefault("_cache", {})
+        else:
+            self.edges = []
+            self.buckets = [[1.0]]
+            self.all_b = [1.0]
+            self._cache = {}
+
+    @staticmethod
+    def fit_state(train_traces: dict[str, list[float]], n_bins: int = 20, max_q: int = 60) -> dict:
+        def _compress(vals: list[float]) -> list[float]:
+            s = sorted(vals)
+            if len(s) <= max_q:
+                return s
+            return [s[int(round(i * (len(s) - 1) / (max_q - 1)))] for i in range(max_q)]
+
+        pairs, all_b = [], []
+        for bws in train_traces.values():
+            all_b.extend(bws)
+            for i in range(1, len(bws)):
+                pairs.append((bws[i - 1], bws[i]))
+        xs = sorted(p[0] for p in pairs)
+        n = len(xs)
+        edges = [xs[int(n * k / n_bins)] for k in range(1, n_bins)]
+        raw_buckets: list[list[float]] = [[] for _ in range(n_bins)]
+        for x, y in pairs:
+            raw_buckets[bisect.bisect_right(edges, x)].append(y)
+        all_q = _compress(all_b)
+        buckets = [_compress(bk) if bk else all_q for bk in raw_buckets]
+        return {"edges": edges, "buckets": buckets, "all_b": all_q}
+
+    def _cost(self, sc: Scenario, cut: str, bw: float) -> float:
+        e = sc.profile[cut]
+        dev = e["dev_ms"] * sc.ds
+        if cut == ALL_LOCAL:
+            return dev
+        transfer = (e["tx_bytes"] * 8.0) / (max(bw, 1e-6) * 1e6) * 1000.0
+        wire = transfer + sc.rtt_ms + e["deser_ms"] + e["remote_ms"] / max(sc.ts, 1e-6)
+        total = dev + e["ser_ms"] + wire
+        if not self.timeout_on:
+            return total
+        all_local = sc.profile[ALL_LOCAL]["dev_ms"] * sc.ds
+        tmo = max(self.timeout_floor_ms, self.timeout_ratio * all_local)
+        if wire > tmo:
+            finish = max(0.0, all_local - dev) if self.timeout_local_finish else 0.0
+            return dev + e["ser_ms"] + tmo + finish
+        return total
+
+    def _best_for_samples(self, sc: Scenario, vals: list[float]) -> str:
+        best_c, best_obj = sc.splits[0], float("inf")
+        w = self.tail_weight
+        for c in sc.splits:
+            costs = sorted(self._cost(sc, c, y) for y in vals)
+            mean_c = sum(costs) / len(costs)
+            if w <= 0.0:
+                obj = mean_c
+            else:
+                k0 = int(0.95 * len(costs))
+                tail = costs[k0:] or [costs[-1]]
+                cvar_c = sum(tail) / len(tail)
+                obj = (1.0 - w) * mean_c + w * cvar_c
+            if obj < best_obj:
+                best_obj, best_c = obj, c
+        return best_c
+
+    def reset(self, sc: Scenario):
+        super().reset(sc)
+        self.last_bw = None
+        self.unobserved = 0
+        key = (id(sc), self.tail_weight, self.timeout_on, self.timeout_local_finish,
+               self.timeout_ratio, self.timeout_floor_ms)
+        if key not in self._cache:
+            self._cache[key] = (
+                self._best_for_samples(sc, self.all_b),
+                [self._best_for_samples(sc, bk) for bk in self.buckets],
+            )
+        self.prior_cut, self.bin_cuts = self._cache[key]
+
+    def decide(self, true_bw: float) -> str:
+        if self.last_bw is None:
+            cut = self.prior_cut
+        else:
+            cut = self.bin_cuts[bisect.bisect_right(self.edges, self.last_bw)]
+        if cut == ALL_LOCAL and self.probe_every and self.unobserved >= self.probe_every:
+            self.probes += 1
+            return self.sc.probe_cut
+        return cut
+
+    def observe(self, split: str, bw_obs: float | None):
+        if bw_obs is None:
+            self.unobserved += 1
+        else:
+            self.last_bw = bw_obs
+            self.unobserved = 0
+
+
 def make_policy(family: str, probe_every: int, **kw) -> Policy:
+    if family == "exp_tmo":
+        return TimeoutAwareExpectedLatencyPolicy(
+            n_bins=kw.get("n_bins", 20),
+            probe_every=probe_every,
+            tail_weight=kw.get("tail_weight", 0.05),
+            model_state=kw.get("model_state"),
+            timeout_on=kw.get("timeout_on", False),
+            timeout_local_finish=kw.get("timeout_local_finish", False),
+            timeout_ratio=kw.get("timeout_ratio", 2.5),
+            timeout_floor_ms=kw.get("timeout_floor_ms", 250.0),
+        )
     if family in ("exp_lat", "exp_lat_cvar"):
         return ExpectedLatencyPolicy(
             n_bins=kw.get("n_bins", 20),
