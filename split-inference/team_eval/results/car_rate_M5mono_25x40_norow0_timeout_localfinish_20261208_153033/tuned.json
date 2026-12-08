@@ -1,0 +1,115 @@
+{
+ "mobilenet_v3_large": {
+  "car": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 257.017
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 3,
+     "train_mean_ms": 254.78
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 264.27
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 292.578
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 261.863
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 278.221
+    },
+    "exp_tmo": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.05
+     },
+     "probe_every": 1,
+     "train_mean_ms": 254.675
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 263.222
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 288.041
+    }
+   },
+   "test_traces": [
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  }
+ }
+}
