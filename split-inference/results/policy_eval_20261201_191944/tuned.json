@@ -1,0 +1,486 @@
+{
+  "args": {
+    "models": "resnet18,mobilenet_v3_large",
+    "rtts": "5,20,50",
+    "device_slowdown": "25.0",
+    "tail_speedup": "40.0",
+    "profiles": "/Users/kyuhee/TermProjectAINL/ee49904-term-project-2026f/split-inference/profiles",
+    "traces": "/Users/kyuhee/TermProjectAINL/ee49904-term-project-2026f/split-inference/traces",
+    "workers": "9",
+    "out": "None",
+    "link": "trace"
+  },
+  "families": {
+    "last": [
+      {}
+    ],
+    "ema": [
+      {
+        "alpha": 0.1
+      },
+      {
+        "alpha": 0.2
+      },
+      {
+        "alpha": 0.3
+      },
+      {
+        "alpha": 0.4
+      },
+      {
+        "alpha": 0.5
+      },
+      {
+        "alpha": 0.6
+      },
+      {
+        "alpha": 0.7
+      },
+      {
+        "alpha": 0.8
+      },
+      {
+        "alpha": 0.9
+      }
+    ],
+    "hm": [
+      {
+        "k": 5
+      },
+      {
+        "k": 20
+      }
+    ],
+    "robust_hm": [
+      {
+        "k": 5
+      }
+    ]
+  },
+  "tuned": {
+    "resnet18": {
+      "bicycle": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 59,
+            "train_mean_ms": 159.747
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.4
+            },
+            "probe_every": 53,
+            "train_mean_ms": 158.997
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 26,
+            "train_mean_ms": 161.825
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 162.576
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "all_local",
+          "20.0": "all_local",
+          "50.0": "all_local"
+        }
+      },
+      "bus": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 107,
+            "train_mean_ms": 158.757
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.3
+            },
+            "probe_every": 53,
+            "train_mean_ms": 159.261
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 162.246
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 162.861
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "all_local",
+          "20.0": "all_local",
+          "50.0": "all_local"
+        }
+      },
+      "car": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 53,
+            "train_mean_ms": 159.914
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.4
+            },
+            "probe_every": 53,
+            "train_mean_ms": 159.298
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 26,
+            "train_mean_ms": 162.215
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 162.81
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "all_local",
+          "20.0": "all_local",
+          "50.0": "all_local"
+        }
+      },
+      "foot": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 53,
+            "train_mean_ms": 159.701
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.4
+            },
+            "probe_every": 53,
+            "train_mean_ms": 158.971
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 59,
+            "train_mean_ms": 160.113
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 162.526
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "all_local",
+          "20.0": "all_local",
+          "50.0": "all_local"
+        }
+      },
+      "train": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 29,
+            "train_mean_ms": 161.257
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.3
+            },
+            "probe_every": 26,
+            "train_mean_ms": 160.348
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 161.424
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 29,
+            "train_mean_ms": 162.127
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "all_local",
+          "20.0": "all_local",
+          "50.0": "all_local"
+        }
+      },
+      "tram": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 59,
+            "train_mean_ms": 159.619
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.4
+            },
+            "probe_every": 53,
+            "train_mean_ms": 158.943
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 59,
+            "train_mean_ms": 160.17
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 26,
+            "train_mean_ms": 162.532
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "all_local",
+          "20.0": "all_local",
+          "50.0": "all_local"
+        }
+      }
+    },
+    "mobilenet_v3_large": {
+      "bicycle": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 2,
+            "train_mean_ms": 233.466
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.9
+            },
+            "probe_every": 2,
+            "train_mean_ms": 232.255
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 239.063
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 271.954
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "features2_4",
+          "20.0": "features2_4",
+          "50.0": "features2_4"
+        }
+      },
+      "bus": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 2,
+            "train_mean_ms": 245.699
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.9
+            },
+            "probe_every": 3,
+            "train_mean_ms": 244.455
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 253.048
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 286.005
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "features2_4",
+          "20.0": "features2_4",
+          "50.0": "features2_4"
+        }
+      },
+      "car": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 2,
+            "train_mean_ms": 243.068
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.9
+            },
+            "probe_every": 3,
+            "train_mean_ms": 241.69
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 249.992
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 284.642
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "features2_4",
+          "20.0": "features2_4",
+          "50.0": "features2_4"
+        }
+      },
+      "foot": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 2,
+            "train_mean_ms": 234.164
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.9
+            },
+            "probe_every": 3,
+            "train_mean_ms": 233.045
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 241.17
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 273.79
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "features2_4",
+          "20.0": "features2_4",
+          "50.0": "features2_4"
+        }
+      },
+      "train": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 1,
+            "train_mean_ms": 222.529
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.9
+            },
+            "probe_every": 2,
+            "train_mean_ms": 221.721
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 227.104
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 258.434
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "features2_4",
+          "20.0": "features2_4",
+          "50.0": "features2_4"
+        }
+      },
+      "tram": {
+        "tuned": {
+          "last": {
+            "params": {},
+            "probe_every": 2,
+            "train_mean_ms": 228.418
+          },
+          "ema": {
+            "params": {
+              "alpha": 0.9
+            },
+            "probe_every": 3,
+            "train_mean_ms": 227.147
+          },
+          "hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 234.427
+          },
+          "robust_hm": {
+            "params": {
+              "k": 5
+            },
+            "probe_every": 1,
+            "train_mean_ms": 265.409
+          }
+        },
+        "best_fixed_train": {
+          "5.0": "features2_4",
+          "20.0": "features2_4",
+          "50.0": "features2_4"
+        }
+      }
+    }
+  }
+}

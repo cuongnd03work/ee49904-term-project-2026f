@@ -1,0 +1,124 @@
+{
+ "mobilenet_v3_large": {
+  "car": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 260.555
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 2,
+     "train_mean_ms": 259.438
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 269.823
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 299.484
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 265.582
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 281.645
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=50.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 268.493
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 293.958
+    }
+   },
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  }
+ },
+ "resnet18": {
+  "car": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 59,
+     "train_mean_ms": 139.639
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.4
+     },
+     "probe_every": 26,
+     "train_mean_ms": 140.702
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 59,
+     "train_mean_ms": 139.82
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 29,
+     "train_mean_ms": 141.11
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.15,a_hi=0.95,lam=30.0,cp=0.65,lag=2,theta=0.05,k_min=8",
+     "train_mean_ms": 142.711
+    },
+    "ans_ns": {
+     "params": "proxy=device_stage_ratio,gamma=0.92,ucb=0.005,lam=0.05,theta=0.05,g_rst=0.25,cp=0.4,k_min=8",
+     "train_mean_ms": 144.483
+    }
+   },
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  }
+ }
+}

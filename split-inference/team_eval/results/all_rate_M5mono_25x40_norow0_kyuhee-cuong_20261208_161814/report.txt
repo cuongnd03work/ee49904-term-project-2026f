@@ -1,0 +1,863 @@
+=== all team policies · M5 profiles (monotonic) · 25x/40x · link=rate · RTT [5.0, 20.0, 50.0] · folds all · row0=dropped · timeout=off · switch_cost=0 ms · hyst=off · objective=mean ===
+
+######## mobilenet_v3_large · test=bicycle (2 traces) · train 38 traces
+
+  [mobilenet_v3_large · test=bicycle · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           188.0   387.4   1018.8     0.0    0.0  -151.3    -49.2   0.00   24.0      0 100.0     0     3.1
+  last                  Kyuhee              240.7   495.3   1018.8    52.7   28.1   -98.6    -35.0   0.84   24.5      9  64.6     1     3.0
+  ema                   Kyuhee              247.2   447.9   1018.8    59.2   31.5   -92.2    -33.2   0.84   21.9      6  64.2     1     3.0
+  exp_lat               Cuong               263.4   527.7   1018.8    75.4   40.1   -76.0    -28.9   1.01   32.2     38  56.1     0     3.1
+  hm                    Kyuhee              264.0   495.3   1422.1    76.1   40.5   -75.3    -28.7   1.26    9.1     23  49.1     0     3.5
+  robust_hm             Kyuhee              277.8   760.2   1018.8    89.8   47.8   -61.6    -25.0   1.01   14.7     47  46.7     0     3.2
+  exp_lat_cvar          Cuong               281.8  1018.8   1018.8    93.8   49.9   -57.5    -23.9   1.01   31.8     48  41.1     0     2.6
+  exp_tmo               Cuong               312.8   851.1   1018.8   124.8   66.4   -26.5    -15.5   0.84   40.8     48  37.5     0     0.3
+  best_fixed(hindsight) reference           339.3   395.6  10354.3   151.3   80.5     0.0     -8.3   1.60    0.1      0  34.7     0     0.1
+  best_fixed(train)     reference           370.2   387.4  10354.3   182.2   96.9    30.8      0.0   1.52    0.0      0  21.8     0     0.1
+  last+probe0           Kyuhee(ablation)    617.0  1018.8   1018.8   429.0  228.2   277.6     66.7   0.08   10.3      2  28.4     1     3.1
+
+  [mobilenet_v3_large · test=bicycle · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           202.8   402.4   1018.8     0.0    0.0  -151.6    -47.4   0.00   24.0      0 100.0     0     3.0
+  last                  Kyuhee              255.4   510.3   1018.8    52.6   25.9   -99.0    -33.7   0.84   24.5      9  64.6     1     3.1
+  ema                   Kyuhee              262.0   462.9   1018.8    59.2   29.2   -92.4    -32.0   0.84   21.9      6  64.2     1     3.1
+  exp_lat               Cuong               277.9   542.7   1018.8    75.1   37.0   -76.5    -27.9   1.01   32.2     38  56.1     0     3.2
+  hm                    Kyuhee              278.8   510.3   1437.1    76.0   37.5   -75.5    -27.6   1.26    9.1     23  49.1     0     3.4
+  robust_hm             Kyuhee              292.2   775.2   1018.8    89.4   44.1   -62.1    -24.1   1.01   14.7     47  46.7     0     3.1
+  exp_lat_cvar          Cuong               296.2  1018.8   1018.8    93.4   46.1   -58.1    -23.1   1.01   31.8     48  41.1     0     3.1
+  exp_tmo               Cuong               327.2   866.1   1018.8   124.4   61.4   -27.1    -15.1   0.84   40.8     48  37.5     0     0.3
+  best_fixed(hindsight) reference           354.3   410.6  10369.3   151.6   74.7     0.0     -8.0   1.60    0.1      0  34.7     0     0.1
+  best_fixed(train)     reference           385.2   402.4  10369.3   182.4   90.0    30.8      0.0   1.52    0.0      0  21.8     0     0.1
+  last+probe0           Kyuhee(ablation)    624.1  1018.8   1018.8   421.4  207.8   269.8     62.0   0.08   10.3      2  28.4     1     2.5
+
+  [mobilenet_v3_large · test=bicycle · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           232.3   432.4   1018.8     0.0    0.0  -152.0    -44.0   0.00   24.0      0 100.0     0     3.0
+  last                  Kyuhee              284.7   540.3   1018.8    52.3   22.5   -99.7    -31.4   0.84   24.5      9  64.6     1     3.1
+  ema                   Kyuhee              291.6   492.9   1018.8    59.2   25.5   -92.8    -29.8   0.84   21.9      6  64.2     1     3.1
+  exp_lat               Cuong               306.9   572.7   1018.8    74.6   32.1   -77.4    -26.1   1.01   32.2     38  56.1     0     3.1
+  hm                    Kyuhee              308.2   540.3   1467.1    75.9   32.7   -76.1    -25.8   1.26    9.1     23  49.1     0     3.4
+  robust_hm             Kyuhee              321.1   805.2   1018.8    88.7   38.2   -63.3    -22.7   1.01   14.7     47  46.7     0     3.7
+  exp_lat_cvar          Cuong               325.0  1018.8   1018.8    92.6   39.9   -59.4    -21.7   1.01   31.8     48  41.1     0     2.7
+  exp_tmo               Cuong               356.0   896.1   1018.8   123.6   53.2   -28.3    -14.3   0.84   40.8     48  37.5     0     0.3
+  best_fixed(hindsight) reference           384.3   440.6  10399.3   152.0   65.4     0.0     -7.4   1.68    0.1      0  34.7     0     0.1
+  best_fixed(train)     reference           415.2   432.4  10399.3   182.8   78.7    30.8      0.0   1.60    0.0      0  21.8     0     0.1
+  last+probe0           Kyuhee(ablation)    638.5  1018.8   1018.8   406.2  174.8   254.2     53.8   0.08   10.3      2  28.4     1     2.5
+
+  [mobilenet_v3_large · test=bicycle · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 207.70 | 1018.8 | +0.00% | +46.77% | +42.20% | 0.00% | 24.07 | 3.0 |
+  | best_fixed(hindsight) | Ref | 359.33 | 10354.3 | +73.00% | +7.91% | -0.00% | 1.63% | 0.14 | 0.0 |
+  | best_fixed(train) | Ref | 390.17 | 10354.3 | +87.86% | -0.00% | -8.58% | 1.54% | 0.00 | 0.0 |
+  | last | Kyuhee | 260.25 | 1018.8 | +25.30% | +33.30% | +27.57% | 0.84% | 24.57 | 3.0 |
+  | ema | Kyuhee | 266.91 | 1018.8 | +28.51% | +31.59% | +25.72% | 0.84% | 21.96 | 3.1 |
+  | exp_lat | Cuong | 282.71 | 1018.8 | +36.12% | +27.54% | +21.32% | 1.01% | 32.24 | 3.1 |
+  | hm | Kyuhee | 283.69 | 1437.1 | +36.59% | +27.29% | +21.05% | 1.26% | 9.15 | 3.5 |
+  | robust_hm | Kyuhee | 297.01 | 1018.8 | +43.00% | +23.88% | +17.34% | 1.01% | 14.80 | 3.6 |
+  | exp_lat_cvar | Cuong | 300.99 | 1018.8 | +44.92% | +22.86% | +16.24% | 1.01% | 31.90 | 2.7 |
+  | exp_tmo | Cuong | 331.99 | 1018.8 | +59.84% | +14.91% | +7.61% | 0.84% | 40.83 | 0.3 |
+  | last+probe0 | Kyuhee(ablation) | 626.54 | 1018.8 | +201.66% | -60.58% | -74.37% | 0.08% | 10.33 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 306.273}; ema={'params': {'alpha': 0.9}, 'probe_every': 4, 'train_mean_ms': 310.622}; hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 344.81}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 327.67}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 289.586}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 294.024}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 321.145}
+  fold time 26 s
+
+######## mobilenet_v3_large · test=bus (11 traces) · train 29 traces
+
+  [mobilenet_v3_large · test=bus · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           165.2   299.8    771.2     0.0    0.0  -111.2    -46.1   0.00   21.4      0 100.0     0     3.1
+  exp_lat_cvar          Cuong               232.2   371.9   1018.8    67.1   40.6   -44.2    -24.3   0.47   29.0    101  46.3     0     3.0
+  exp_lat               Cuong               238.1   399.5   1018.8    72.9   44.1   -38.3    -22.4   0.65   25.4     50  60.6     0     3.1
+  ema                   Kyuhee              251.2   364.3   1018.8    86.1   52.1   -25.2    -18.1   0.87   19.6     36  59.4     1     2.5
+  exp_tmo               Cuong               252.3   379.7   1018.8    87.2   52.8   -24.1    -17.7   0.47   30.5    101  40.1     0     0.3
+  last                  Kyuhee              253.4   415.6   1018.8    88.3   53.4   -23.0    -17.4   0.81   21.3     47  60.1     1     3.3
+  robust_hm             Kyuhee              264.1   620.9   1018.8    98.9   59.9   -12.3    -13.9   0.77   15.1    205  42.5     0     3.8
+  best_fixed(hindsight) reference           276.4   350.0    856.0   111.2   67.3     0.0     -9.9   0.94    0.2      0  29.1     0     0.1
+  hm                    Kyuhee              284.5  1018.8   1018.8   119.3   72.3     8.1     -7.2   0.73    9.5    142  45.3     0     3.9
+  best_fixed(train)     reference           306.7   299.8    875.8   141.5   85.7    30.3      0.0   0.94    0.0      0  18.3     0     0.1
+  last+probe0           Kyuhee(ablation)    558.3  1018.8   1018.8   393.2  238.1   281.9     82.1   0.18   10.6     11  33.2     1     3.1
+
+  [mobilenet_v3_large · test=bus · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           180.0   314.8    786.2     0.0    0.0  -111.4    -44.0   0.00   21.4      0 100.0     0     3.0
+  exp_lat_cvar          Cuong               246.9   386.9   1018.8    66.9   37.2   -44.5    -23.2   0.47   29.0    101  46.3     0     3.2
+  exp_lat               Cuong               252.6   414.5   1018.8    72.6   40.3   -38.8    -21.5   0.65   25.4     50  60.6     0     3.0
+  ema                   Kyuhee              265.9   379.3   1018.8    85.9   47.7   -25.5    -17.3   0.87   19.6     36  59.4     1     2.6
+  exp_tmo               Cuong               267.0   394.7   1018.8    87.0   48.3   -24.4    -17.0   0.47   30.5    101  40.1     0     0.3
+  last                  Kyuhee              268.0   430.6   1018.8    88.0   48.9   -23.4    -16.7   0.81   21.3     47  60.1     1     3.2
+  robust_hm             Kyuhee              278.6   636.4   1018.8    98.6   54.8   -12.8    -13.4   0.77   15.2    206  42.4     0     3.5
+  best_fixed(hindsight) reference           291.4   365.0    871.0   111.4   61.9     0.0     -9.4   0.94    0.2      0  29.1     0     0.1
+  hm                    Kyuhee              298.7  1018.8   1018.8   118.7   65.9     7.3     -7.1   0.73    9.5    142  45.3     0     3.5
+  best_fixed(train)     reference           321.7   314.8    890.8   141.6   78.7    30.3      0.0   0.94    0.0      0  18.3     0     0.1
+  last+probe0           Kyuhee(ablation)    566.4  1018.8   1018.8   386.4  214.6   275.0     76.1   0.18   10.6     11  33.2     1     3.1
+
+  [mobilenet_v3_large · test=bus · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           209.7   344.8    816.2     0.0    0.0  -111.6    -40.4   0.00   21.4      0 100.0     0     3.0
+  exp_lat_cvar          Cuong               276.3   416.9   1018.8    66.6   31.8   -45.0    -21.4   0.47   29.0    101  46.3     0     3.1
+  exp_lat               Cuong               281.7   444.5   1018.8    72.0   34.3   -39.7    -19.9   0.65   25.4     50  60.6     0     3.3
+  ema                   Kyuhee              295.9   413.4   1018.8    86.2   41.1   -25.5    -15.9   0.87   19.7     37  59.4     1     2.9
+  exp_tmo               Cuong               296.4   424.7   1018.8    86.7   41.3   -24.9    -15.7   0.47   30.5    101  40.1     0     0.3
+  last                  Kyuhee              297.1   460.6   1018.8    87.4   41.7   -24.2    -15.5   0.81   21.3     47  60.1     1     3.0
+  robust_hm             Kyuhee              307.1   705.2   1018.8    97.4   46.4   -14.3    -12.7   0.77   15.4    213  42.3     0     3.6
+  best_fixed(hindsight) reference           321.4   395.0    901.0   111.6   53.2     0.0     -8.6   0.94    0.2      0  29.1     0     0.2
+  hm                    Kyuhee              327.2  1018.8   1018.8   117.4   56.0     5.8     -7.0   0.75    9.5    142  45.3     0     3.5
+  best_fixed(train)     reference           351.7   344.8    920.8   141.9   67.7    30.3      0.0   0.98    0.0      0  18.3     0     0.1
+  last+probe0           Kyuhee(ablation)    582.6  1018.8   1018.8   372.9  177.8   261.3     65.7   0.18   10.6     11  33.2     1     3.0
+
+  [mobilenet_v3_large · test=bus · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 184.97 | 789.8 | -0.00% | +43.37% | +37.59% | 0.00% | 21.40 | 3.1 |
+  | best_fixed(hindsight) | Ref | 296.39 | 890.8 | +60.23% | +9.27% | +0.00% | 0.94% | 0.17 | 0.0 |
+  | best_fixed(train) | Ref | 326.66 | 896.0 | +76.60% | -0.00% | -10.21% | 0.96% | 0.00 | 0.0 |
+  | exp_lat_cvar | Cuong | 251.84 | 1018.8 | +36.15% | +22.91% | +15.03% | 0.47% | 28.98 | 3.1 |
+  | exp_lat | Cuong | 257.47 | 1018.8 | +39.19% | +21.18% | +13.13% | 0.65% | 25.44 | 3.2 |
+  | ema | Kyuhee | 271.02 | 1018.8 | +46.52% | +17.03% | +8.56% | 0.87% | 19.66 | 2.6 |
+  | exp_tmo | Cuong | 271.94 | 1018.8 | +47.02% | +16.75% | +8.25% | 0.47% | 30.46 | 0.3 |
+  | last | Kyuhee | 272.86 | 1018.8 | +47.51% | +16.47% | +7.94% | 0.81% | 21.32 | 3.1 |
+  | robust_hm | Kyuhee | 283.28 | 1018.8 | +53.14% | +13.28% | +4.42% | 0.77% | 15.24 | 3.6 |
+  | hm | Kyuhee | 303.48 | 1018.8 | +64.06% | +7.10% | -2.39% | 0.73% | 9.48 | 3.5 |
+  | last+probe0 | Kyuhee(ablation) | 569.13 | 1018.8 | +207.68% | -74.23% | -92.02% | 0.18% | 10.56 | 3.1 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 315.192}; ema={'params': {'alpha': 0.9}, 'probe_every': 4, 'train_mean_ms': 322.188}; hm={'params': {'k': 5}, 'probe_every': 2, 'train_mean_ms': 356.305}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 342.321}; exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 3, 'train_mean_ms': 300.264}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 317.273}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 335.209}
+  fold time 22 s
+
+######## mobilenet_v3_large · test=car (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=car · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           156.3   283.8    743.0     0.0    0.0  -112.4    -48.0   0.00   22.3      0 100.0     0     3.1
+  last                  Kyuhee              208.6   326.0   1018.8    52.4   33.5   -60.0    -30.5   0.57   22.4     24  71.8     1     2.8
+  exp_lat               Cuong               210.8   319.9   1018.8    54.6   34.9   -57.8    -29.8   0.66   21.8     50  61.4     0     3.0
+  exp_lat_cvar          Cuong               215.0   356.4   1018.8    58.7   37.6   -53.7    -28.4   0.60   21.3     60  48.3     0     2.6
+  ema                   Kyuhee              217.9   310.2   1018.8    61.6   39.5   -50.8    -27.4   0.66   21.1     19  70.9     1     2.9
+  hm                    Kyuhee              225.9   338.3   1018.8    69.6   44.6   -42.8    -24.8   0.72    8.4     60  48.6     0     3.3
+  robust_hm             Kyuhee              228.0   381.9   1018.8    71.8   45.9   -40.6    -24.1   0.66   11.0    106  47.2     0     3.6
+  exp_tmo               Cuong               236.5   361.2   1018.8    80.3   51.4   -32.1    -21.2   0.63   32.5     60  49.7     0     0.3
+  best_fixed(hindsight) reference           268.6   287.3   1266.4   112.4   71.9     0.0    -10.5   1.14    0.1      0  38.6     0     0.1
+  best_fixed(train)     reference           300.3   283.8    835.8   144.1   92.2    31.7      0.0   0.96    0.0      0  11.2     0     0.1
+  last+probe0           Kyuhee(ablation)    577.0  1018.8   1018.8   420.7  269.3   308.4     92.1   0.21   12.7      8  43.7     1     2.9
+
+  [mobilenet_v3_large · test=car · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           171.1   298.8    758.0     0.0    0.0  -112.5    -45.7   0.00   22.3      0 100.0     0     3.0
+  last                  Kyuhee              223.3   341.0   1018.8    52.2   30.5   -60.3    -29.2   0.57   22.4     24  71.8     1     3.0
+  exp_lat               Cuong               225.6   334.9   1018.8    54.5   31.9   -58.0    -28.4   0.66   21.8     50  61.4     0     2.6
+  exp_lat_cvar          Cuong               229.7   371.4   1018.8    58.6   34.2   -53.9    -27.2   0.60   21.3     60  48.3     0     2.7
+  ema                   Kyuhee              232.7   325.2   1018.8    61.6   36.0   -51.0    -26.2   0.66   21.1     19  70.9     1     2.9
+  hm                    Kyuhee              240.6   353.3   1018.8    69.5   40.6   -43.0    -23.7   0.72    8.4     60  48.6     0     3.4
+  robust_hm             Kyuhee              242.8   398.4   1018.8    71.7   41.9   -40.9    -23.0   0.66   11.1    106  47.2     0     3.7
+  exp_tmo               Cuong               251.3   376.2   1018.8    80.2   46.9   -32.4    -20.3   0.63   32.5     60  49.7     0     0.3
+  best_fixed(hindsight) reference           283.6   302.3   1281.4   112.5   65.8     0.0    -10.0   1.14    0.1      0  38.6     0     0.2
+  best_fixed(train)     reference           315.3   298.8    850.8   144.2   84.3    31.7      0.0   0.96    0.0      0  11.2     0     0.2
+  last+probe0           Kyuhee(ablation)    584.8  1018.8   1018.8   413.7  241.8   301.1     85.5   0.21   12.7      8  43.7     1     3.0
+
+  [mobilenet_v3_large · test=car · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           200.8   328.8    788.0     0.0    0.0  -112.8    -41.8   0.00   22.3      0 100.0     0     3.0
+  last                  Kyuhee              252.7   371.0   1018.8    51.9   25.9   -60.9    -26.8   0.57   22.4     24  71.8     1     3.0
+  exp_lat               Cuong               255.2   364.9   1018.8    54.4   27.1   -58.5    -26.1   0.66   21.8     50  61.4     0     3.0
+  exp_lat_cvar          Cuong               259.2   401.4   1018.8    58.3   29.1   -54.5    -24.9   0.60   21.3     60  48.3     0     3.0
+  ema                   Kyuhee              262.2   355.2   1018.8    61.3   30.6   -51.5    -24.1   0.63   21.1     19  70.9     1     2.8
+  hm                    Kyuhee              270.2   383.3   1018.8    69.4   34.5   -43.5    -21.8   0.72    8.4     60  48.6     0     3.4
+  robust_hm             Kyuhee              272.1   433.2   1018.8    71.3   35.5   -41.5    -21.2   0.66   11.2    107  47.2     0     3.9
+  exp_tmo               Cuong               280.7   406.2   1018.8    79.9   39.8   -32.9    -18.7   0.63   32.5     60  49.7     0     0.3
+  best_fixed(hindsight) reference           313.6   332.3   1311.4   112.8   56.2     0.0     -9.2   1.14    0.1      0  38.6     0     0.1
+  best_fixed(train)     reference           345.3   328.8    880.8   144.5   72.0    31.7      0.0   0.96    0.0      0  11.2     0     0.1
+  last+probe0           Kyuhee(ablation)    600.3  1018.8   1018.8   399.5  198.9   286.6     73.8   0.21   12.7      8  43.7     1     3.0
+
+  [mobilenet_v3_large · test=car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 176.06 | 769.7 | +0.00% | +45.03% | +39.00% | 0.00% | 22.33 | 3.0 |
+  | best_fixed(hindsight) | Ref | 288.64 | 1287.0 | +63.95% | +9.89% | -0.00% | 1.14% | 0.12 | 0.0 |
+  | best_fixed(train) | Ref | 320.31 | 854.8 | +81.93% | -0.00% | -10.97% | 0.96% | 0.00 | 0.0 |
+  | last | Kyuhee | 228.23 | 1018.8 | +29.63% | +28.75% | +20.93% | 0.57% | 22.41 | 3.0 |
+  | exp_lat | Cuong | 230.55 | 1018.8 | +30.95% | +28.02% | +20.13% | 0.66% | 21.84 | 2.8 |
+  | exp_lat_cvar | Cuong | 234.61 | 1018.8 | +33.26% | +26.75% | +18.72% | 0.60% | 21.30 | 2.7 |
+  | ema | Kyuhee | 237.58 | 1018.8 | +34.94% | +25.83% | +17.69% | 0.65% | 21.15 | 2.9 |
+  | hm | Kyuhee | 245.57 | 1018.8 | +39.48% | +23.33% | +14.92% | 0.72% | 8.47 | 3.3 |
+  | robust_hm | Kyuhee | 247.65 | 1018.8 | +40.66% | +22.68% | +14.20% | 0.66% | 11.11 | 3.7 |
+  | exp_tmo | Cuong | 256.18 | 1018.8 | +45.50% | +20.02% | +11.25% | 0.63% | 32.53 | 0.3 |
+  | last+probe0 | Kyuhee(ablation) | 587.35 | 1018.8 | +233.61% | -83.37% | -103.49% | 0.21% | 12.67 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 320.313}; ema={'params': {'alpha': 0.9}, 'probe_every': 4, 'train_mean_ms': 323.709}; hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 362.452}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 343.403}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 300.387}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 307.801}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 329.913}
+  fold time 24 s
+
+######## mobilenet_v3_large · test=foot (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=foot · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           187.0   415.7   1018.8     0.0    0.0  -149.4    -50.2   0.00   24.5      0 100.0     0     3.0
+  exp_lat               Cuong               273.8   845.7   1018.8    86.9   46.5   -62.5    -27.0   0.91   22.1     68  51.3     0     3.0
+  exp_lat_cvar          Cuong               287.4  1018.8   1018.8   100.4   53.7   -49.0    -23.4   0.70   24.7    128  47.9     0     3.0
+  last                  Kyuhee              288.7   839.2   1271.4   101.7   54.4   -47.6    -23.1   1.29   24.6     39  59.6     1     3.0
+  ema                   Kyuhee              295.2   517.9   2117.1   108.2   57.9   -41.2    -21.3   1.41   22.4     31  59.8     1     3.0
+  robust_hm             Kyuhee              296.2  1018.8   2011.0   109.2   58.4   -40.2    -21.1   1.17   15.7    167  45.1     0     3.7
+  exp_tmo               Cuong               315.6  1018.8   1018.8   128.6   68.8   -20.7    -15.9   0.67   35.8    128  43.0     0     0.3
+  hm                    Kyuhee              332.8  1018.8   1131.2   145.8   78.0    -3.5    -11.3   1.17   10.5    116  45.7     0     3.4
+  best_fixed(hindsight) reference           336.3   430.7   7444.4   149.4   79.9     0.0    -10.4   1.76    0.1      0  33.5     0     0.1
+  best_fixed(train)     reference           375.2   415.7  10354.3   188.2  100.7    38.8      0.0   1.70    0.0      0  15.2     0     0.1
+  last+probe0           Kyuhee(ablation)    607.1  1018.8   1018.8   420.1  224.7   270.7     61.8   0.23   13.0      8  39.0     1     3.0
+
+  [mobilenet_v3_large · test=foot · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           201.7   430.7   1018.8     0.0    0.0  -149.6    -48.3   0.00   24.5      0 100.0     0     3.1
+  exp_lat               Cuong               288.2   860.7   1018.8    86.5   42.9   -63.1    -26.1   0.91   22.1     68  51.3     0     3.2
+  exp_lat_cvar          Cuong               301.3  1018.8   1018.8    99.5   49.3   -50.1    -22.8   0.70   24.7    128  47.9     0     3.1
+  last                  Kyuhee              303.1   854.2   1286.4   101.4   50.3   -48.2    -22.3   1.29   24.6     39  59.6     1     3.0
+  ema                   Kyuhee              309.8   532.9   2132.1   108.0   53.5   -41.6    -20.6   1.41   22.4     31  59.8     1     3.0
+  robust_hm             Kyuhee              310.5  1018.8   2026.0   108.7   53.9   -40.9    -20.4   1.17   15.7    167  45.1     0     3.5
+  exp_tmo               Cuong               329.5  1018.8   1018.8   127.8   63.3   -21.9    -15.6   0.67   35.8    128  43.0     0     0.3
+  hm                    Kyuhee              346.9  1018.8   1146.2   145.1   71.9    -4.5    -11.1   1.17   10.5    116  45.7     0     3.4
+  best_fixed(hindsight) reference           351.3   445.7   7459.4   149.6   74.2     0.0    -10.0   1.76    0.1      0  33.5     0     0.1
+  best_fixed(train)     reference           390.2   430.7  10369.3   188.4   93.4    38.8      0.0   1.70    0.0      0  15.2     0     0.1
+  last+probe0           Kyuhee(ablation)    614.4  1018.8   1018.8   412.7  204.6   263.1     57.5   0.23   13.0      8  39.0     1     3.0
+
+  [mobilenet_v3_large · test=foot · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           231.3   460.7   1018.8     0.0    0.0  -150.1    -45.0   0.00   24.5      0 100.0     0     3.0
+  exp_lat               Cuong               317.0   890.7   1018.8    85.8   37.1   -64.3    -24.5   0.94   22.1     68  51.3     0     3.1
+  exp_lat_cvar          Cuong               329.0  1018.8   1018.8    97.7   42.3   -52.3    -21.7   0.73   24.7    128  47.9     0     3.1
+  last                  Kyuhee              332.1   884.2   1316.4   100.8   43.6   -49.3    -21.0   1.29   24.6     39  59.6     1     3.0
+  ema                   Kyuhee              339.0   562.9   2162.1   107.7   46.6   -42.4    -19.3   1.41   22.4     31  59.8     1     3.1
+  robust_hm             Kyuhee              339.2  1018.8   2056.0   108.0   46.7   -42.1    -19.3   1.14   15.8    169  45.1     0     3.6
+  exp_tmo               Cuong               357.2  1018.8   1018.8   126.0   54.5   -24.1    -15.0   0.67   35.8    128  43.0     0     0.3
+  hm                    Kyuhee              374.9  1018.8   1176.2   143.7   62.1    -6.4    -10.8   1.17   10.5    116  45.7     0     3.2
+  best_fixed(hindsight) reference           381.3   475.7   7489.4   150.1   64.9     0.0     -9.2   1.79    0.1      0  33.5     0     0.1
+  best_fixed(train)     reference           420.2   460.7  10399.3   188.9   81.7    38.8      0.0   1.79    0.0      0  15.2     0     0.1
+  last+probe0           Kyuhee(ablation)    629.1  1018.8   1018.8   397.8  172.0   247.7     49.7   0.23   13.0      8  39.0     1     2.5
+
+  [mobilenet_v3_large · test=foot · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 206.66 | 1018.8 | -0.00% | +47.70% | +42.01% | 0.00% | 24.56 | 3.1 |
+  | best_fixed(hindsight) | Ref | 356.34 | 7459.4 | +72.43% | +9.83% | -0.00% | 1.77% | 0.12 | 0.0 |
+  | best_fixed(train) | Ref | 395.18 | 10354.3 | +91.22% | -0.00% | -10.90% | 1.73% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 293.03 | 1018.8 | +41.79% | +25.85% | +17.77% | 0.92% | 22.07 | 3.1 |
+  | exp_lat_cvar | Cuong | 305.88 | 1018.8 | +48.01% | +22.60% | +14.16% | 0.71% | 24.70 | 3.1 |
+  | last | Kyuhee | 307.97 | 1316.4 | +49.02% | +22.07% | +13.58% | 1.29% | 24.65 | 3.0 |
+  | ema | Kyuhee | 314.63 | 2162.1 | +52.24% | +20.38% | +11.71% | 1.41% | 22.39 | 3.1 |
+  | robust_hm | Kyuhee | 315.30 | 2056.0 | +52.57% | +20.21% | +11.52% | 1.16% | 15.73 | 3.6 |
+  | exp_tmo | Cuong | 334.11 | 1018.8 | +61.67% | +15.45% | +6.24% | 0.67% | 35.84 | 0.3 |
+  | hm | Kyuhee | 351.53 | 1146.2 | +70.10% | +11.05% | +1.35% | 1.17% | 10.49 | 3.4 |
+  | last+probe0 | Kyuhee(ablation) | 616.85 | 1018.8 | +198.48% | -56.09% | -73.11% | 0.23% | 13.01 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 302.131}; ema={'params': {'alpha': 0.9}, 'probe_every': 4, 'train_mean_ms': 306.127}; hm={'params': {'k': 5}, 'probe_every': 2, 'train_mean_ms': 339.013}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 328.068}; exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 2, 'train_mean_ms': 287.668}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 2, 'train_mean_ms': 291.664}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 2, 'train_mean_ms': 317.255}
+  fold time 24 s
+
+######## mobilenet_v3_large · test=train (3 traces) · train 37 traces
+
+  [mobilenet_v3_large · test=train · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           249.5  1018.8   1018.8     0.0    0.0  -425.8    -66.3   0.00   25.4      0 100.0     0     3.6
+  last                  Kyuhee              439.5  1018.8   7444.4   190.0   76.2  -235.8    -40.6   2.29   26.2     31  56.3     1     2.7
+  ema                   Kyuhee              456.5  1018.8   7444.4   207.1   83.0  -218.7    -38.3   2.55   23.6     29  52.7     1     3.2
+  exp_lat               Cuong               459.5  1018.8   7444.4   210.1   84.2  -215.7    -37.9   3.27   46.8    112  59.9     0     3.2
+  exp_lat_cvar          Cuong               464.8  1018.8   7444.4   215.3   86.3  -210.4    -37.1   3.20   49.0    112  55.6     0     3.0
+  exp_tmo               Cuong               505.4  1018.8   7444.4   255.9  102.6  -169.9    -31.7   3.00   50.1    145  42.4     1     0.3
+  robust_hm             Kyuhee              541.0  1018.8   7444.4   291.5  116.9  -134.3    -26.8   3.66   32.3    162  45.7     0     3.6
+  hm                    Kyuhee              598.6  1018.8  10354.3   349.1  140.0   -76.7    -19.1   3.98   22.7    131  44.7     0     3.6
+  best_fixed(hindsight) reference           675.3  2498.7   7444.4   425.8  170.7     0.0     -8.7   6.27    0.0      0   7.2     0     0.1
+  best_fixed(train)     reference           739.5  3329.5  10354.3   490.0  196.4    64.2     -0.0   6.47    0.0      0  30.2     0     0.1
+  last+probe0           Kyuhee(ablation)    870.3  1018.8   1018.8   620.9  248.9   195.1     17.7   0.26    5.8      3  18.6     1     2.5
+
+  [mobilenet_v3_large · test=train · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           263.5  1018.8   1018.8     0.0    0.0  -426.7    -65.1   0.00   25.3      0 100.0     0     3.1
+  last                  Kyuhee              453.4  1018.8   7459.4   189.9   72.1  -236.9    -39.9   2.29   26.2     31  56.5     1     3.1
+  ema                   Kyuhee              470.3  1018.8   7459.4   206.7   78.5  -220.0    -37.7   2.55   23.6     29  52.8     1     2.6
+  exp_lat               Cuong               473.4  1018.8   7459.4   209.9   79.7  -216.8    -37.3   3.33   46.8    112  59.8     0     2.7
+  exp_lat_cvar          Cuong               478.7  1018.8   7459.4   215.2   81.7  -211.5    -36.6   3.27   49.0    112  55.4     0     3.1
+  exp_tmo               Cuong               518.9  1018.8   7459.4   255.4   96.9  -171.3    -31.2   3.07   50.1    145  42.2     1     0.3
+  robust_hm             Kyuhee              554.4  1018.8   7459.4   290.9  110.4  -135.8    -26.5   3.66   32.3    162  45.9     0     3.8
+  hm                    Kyuhee              612.3  1018.8  10369.3   348.8  132.4   -77.9    -18.8   3.98   22.7    131  44.8     0     3.6
+  best_fixed(hindsight) reference           690.3  2513.7   7459.4   426.7  161.9     0.0     -8.5   6.34    0.0      0   7.0     0     0.1
+  best_fixed(train)     reference           754.5  3344.5  10369.3   491.0  186.3    64.2     -0.0   6.47    0.0      0  30.3     0     0.1
+  last+probe0           Kyuhee(ablation)    873.5  1018.8   1018.8   610.0  231.5   183.2     15.8   0.26    5.8      3  18.7     1     4.1
+
+  [mobilenet_v3_large · test=train · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           291.6  1018.8   1018.8     0.0    0.0  -428.6    -62.8   0.00   25.3      0 100.0     0     3.2
+  last                  Kyuhee              481.2  1018.8   7489.4   189.6   65.0  -239.1    -38.7   2.29   26.2     31  56.5     1     5.2
+  ema                   Kyuhee              497.7  1018.8   7489.4   206.1   70.7  -222.5    -36.6   2.55   23.6     29  52.8     1     3.1
+  exp_lat               Cuong               501.2  1018.8   7489.4   209.6   71.9  -219.0    -36.1   3.33   46.8    112  59.8     0     3.4
+  exp_lat_cvar          Cuong               506.5  1018.8   7489.4   214.9   73.7  -213.7    -35.4   3.27   49.0    112  55.4     0     2.7
+  exp_tmo               Cuong               546.1  1018.8   7489.4   254.4   87.2  -174.2    -30.4   3.07   50.1    145  42.2     1     0.4
+  robust_hm             Kyuhee              570.8  1018.8   7489.4   279.1   95.7  -149.5    -27.2   3.53   32.1    159  46.6     0     3.7
+  hm                    Kyuhee              639.8  1018.8  10399.3   348.2  119.4   -80.4    -18.4   3.98   22.7    131  44.8     0     2.9
+  best_fixed(hindsight) reference           720.3  2543.7   7489.4   428.6  147.0     0.0     -8.2   6.34    0.0      0   7.0     0     0.1
+  best_fixed(train)     reference           784.5  3374.5  10399.3   492.9  169.0    64.2     -0.0   6.47    0.0      0  30.3     0     0.1
+  last+probe0           Kyuhee(ablation)    879.8  1018.8   1018.8   588.2  201.7   159.6     12.2   0.26    5.8      3  18.7     1     3.1
+
+  [mobilenet_v3_large · test=train · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 268.20 | 1018.8 | +0.00% | +64.69% | +61.42% | 0.00% | 25.41 | 3.2 |
+  | best_fixed(hindsight) | Ref | 695.26 | 7489.4 | +159.23% | +8.46% | -0.00% | 6.31% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 759.50 | 10399.3 | +183.19% | +0.00% | -9.24% | 6.47% | 0.00 | 0.0 |
+  | last | Kyuhee | 458.03 | 7459.4 | +70.78% | +39.69% | +34.12% | 2.29% | 26.19 | 3.1 |
+  | ema | Kyuhee | 474.83 | 7459.4 | +77.05% | +37.48% | +31.70% | 2.55% | 23.64 | 3.1 |
+  | exp_lat | Cuong | 478.07 | 7459.4 | +78.25% | +37.06% | +31.24% | 3.31% | 46.88 | 3.2 |
+  | exp_lat_cvar | Cuong | 483.34 | 7459.4 | +80.22% | +36.36% | +30.48% | 3.24% | 49.05 | 3.0 |
+  | exp_tmo | Cuong | 523.45 | 7459.4 | +95.17% | +31.08% | +24.71% | 3.05% | 50.14 | 0.4 |
+  | robust_hm | Kyuhee | 555.40 | 7489.4 | +107.09% | +26.87% | +20.12% | 3.61% | 32.24 | 3.7 |
+  | hm | Kyuhee | 616.92 | 10354.3 | +130.02% | +18.77% | +11.27% | 3.98% | 22.71 | 3.5 |
+  | last+probe0 | Kyuhee(ablation) | 874.55 | 1018.8 | +226.08% | -15.15% | -25.79% | 0.26% | 5.86 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 288.843}; ema={'params': {'alpha': 0.9}, 'probe_every': 5, 'train_mean_ms': 292.448}; hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 315.101}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 304.284}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 269.557}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 273.807}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 305.759}
+  fold time 26 s
+
+######## mobilenet_v3_large · test=tram (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=tram · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           202.6   454.8   1018.8     0.0    0.0  -210.3    -54.9   0.00   25.9      0 100.0     0     3.1
+  exp_lat_cvar          Cuong               319.0  1018.8   2079.6   116.4   57.5   -93.8    -29.1   1.42   31.5    190  49.0     0     3.1
+  exp_lat               Cuong               325.7  1018.8   7444.4   123.1   60.8   -87.2    -27.6   1.80   21.9    118  51.4     0     3.2
+  last                  Kyuhee              342.9  1018.8   2792.8   140.3   69.3   -70.0    -23.7   1.62   25.6     58  61.0     1     3.0
+  exp_tmo               Cuong               348.0  1018.8   1981.6   145.4   71.8   -64.9    -22.6   1.42   39.1    268  42.6     0     0.4
+  ema                   Kyuhee              353.2  1018.8   7444.4   150.6   74.4   -59.6    -21.4   1.91   23.2     45  61.3     1     3.1
+  robust_hm             Kyuhee              364.1  1018.8   7444.4   161.5   79.7   -48.8    -19.0   1.89   21.4    255  42.9     0     3.4
+  hm                    Kyuhee              382.2  1018.8   7444.4   179.7   88.7   -30.6    -15.0   2.32   15.5    193  44.6     0     3.8
+  best_fixed(hindsight) reference           412.8   470.9   7444.4   210.3  103.8     0.0     -8.2   2.87    0.1      0  23.3     0     0.1
+  best_fixed(train)     reference           449.6   454.8  10354.3   247.1  122.0    36.8     -0.0   2.93    0.0      0  17.2     0     0.1
+  last+probe0           Kyuhee(ablation)    892.5  1018.8   1018.8   689.9  340.6   479.6     98.5   0.26    3.7      8  12.8     1     3.0
+
+  [mobilenet_v3_large · test=tram · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           217.1   469.8   1018.8     0.0    0.0  -210.7    -53.3   0.00   25.9      0 100.0     0     3.1
+  exp_lat_cvar          Cuong               333.2  1018.8   2094.6   116.0   53.4   -94.7    -28.3   1.42   31.5    190  49.0     0     3.0
+  exp_lat               Cuong               340.1  1018.8   7459.4   123.0   56.7   -87.7    -26.8   1.80   21.9    118  51.4     0     3.0
+  last                  Kyuhee              357.0  1018.8   2807.8   139.9   64.4   -70.9    -23.2   1.62   25.6     58  61.0     1     3.0
+  exp_tmo               Cuong               361.8  1018.8   1996.6   144.7   66.6   -66.0    -22.1   1.42   39.1    268  42.6     0     0.3
+  ema                   Kyuhee              362.2  1018.8   3450.2   145.1   66.8   -65.6    -22.0   1.80   23.1     45  61.6     1     3.0
+  robust_hm             Kyuhee              378.0  1018.8   7459.4   160.9   74.1   -49.9    -18.6   1.89   21.4    255  42.9     0     3.4
+  hm                    Kyuhee              396.4  1018.8   7459.4   179.3   82.6   -31.4    -14.7   2.32   15.5    193  44.6     0     3.5
+  best_fixed(hindsight) reference           427.8   485.9   7459.4   210.7   97.0     0.0     -7.9   2.87    0.1      0  23.3     0     0.1
+  best_fixed(train)     reference           464.6   469.8  10369.3   247.5  114.0    36.8     -0.0   2.93    0.0      0  17.2     0     0.1
+  last+probe0           Kyuhee(ablation)    895.1  1018.8   1018.8   677.9  312.2   467.2     92.6   0.26    3.7      8  12.8     1     3.0
+
+  [mobilenet_v3_large · test=tram · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           246.3   499.8   1018.8     0.0    0.0  -211.6    -50.2   0.00   25.9      0 100.0     0     2.6
+  exp_lat_cvar          Cuong               361.5  1018.8   2124.6   115.2   46.8   -96.3    -26.9   1.45   31.5    190  48.9     0     3.1
+  exp_lat               Cuong               369.1  1018.8   7489.4   122.8   49.9   -88.7    -25.4   1.80   21.9    118  51.4     0     3.2
+  last                  Kyuhee              386.1  1018.8   2837.8   139.8   56.8   -71.7    -21.9   1.62   25.6     59  61.0     1     3.0
+  exp_tmo               Cuong               389.5  1018.8   2026.6   143.2   58.1   -68.4    -21.3   1.45   39.1    268  42.5     0     0.3
+  ema                   Kyuhee              391.7  1018.8   3480.2   145.4   59.0   -66.1    -20.8   1.80   23.1     46  61.5     1     3.0
+  robust_hm             Kyuhee              402.9  1018.8   7489.4   156.6   63.6   -54.9    -18.5   1.86   21.2    251  43.1     0     3.6
+  hm                    Kyuhee              424.8  1018.8   7489.4   178.5   72.5   -33.0    -14.1   2.32   15.5    193  44.6     0     3.4
+  best_fixed(hindsight) reference           457.8   515.9   7489.4   211.6   85.9     0.0     -7.4   2.90    0.1      0  23.2     0     0.1
+  best_fixed(train)     reference           494.6   499.8  10399.3   248.3  100.8    36.8     -0.0   2.93    0.0      0  17.2     0     0.1
+  last+probe0           Kyuhee(ablation)    900.2  1018.8   1018.8   653.9  265.5   442.3     82.0   0.26    3.7      8  13.0     1     3.0
+
+  [mobilenet_v3_large · test=tram · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 221.99 | 1018.8 | -0.00% | +52.73% | +48.71% | 0.00% | 25.92 | 3.1 |
+  | best_fixed(hindsight) | Ref | 432.85 | 7459.4 | +94.99% | +7.83% | +0.00% | 2.88% | 0.16 | 0.0 |
+  | best_fixed(train) | Ref | 469.61 | 10369.3 | +111.55% | +0.00% | -8.49% | 2.93% | 0.00 | 0.0 |
+  | exp_lat_cvar | Cuong | 337.89 | 2094.6 | +52.21% | +28.05% | +21.94% | 1.43% | 31.53 | 3.1 |
+  | exp_lat | Cuong | 344.98 | 7444.4 | +55.40% | +26.54% | +20.30% | 1.80% | 21.95 | 3.2 |
+  | last | Kyuhee | 362.00 | 2807.8 | +63.07% | +22.92% | +16.37% | 1.62% | 25.58 | 3.0 |
+  | exp_tmo | Cuong | 366.41 | 1996.6 | +65.06% | +21.98% | +15.35% | 1.43% | 39.15 | 0.3 |
+  | ema | Kyuhee | 369.05 | 4432.1 | +66.25% | +21.41% | +14.74% | 1.84% | 23.17 | 3.0 |
+  | robust_hm | Kyuhee | 381.66 | 7444.4 | +71.93% | +18.73% | +11.83% | 1.88% | 21.35 | 3.5 |
+  | hm | Kyuhee | 401.16 | 7459.4 | +80.71% | +14.58% | +7.32% | 2.32% | 15.48 | 3.5 |
+  | last+probe0 | Kyuhee(ablation) | 895.92 | 1018.8 | +303.59% | -90.78% | -106.98% | 0.26% | 3.73 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 289.311}; ema={'params': {'alpha': 0.9}, 'probe_every': 5, 'train_mean_ms': 293.488}; hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 326.467}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 312.372}; exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 275.451}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 282.12}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 315.262}
+  fold time 23 s
+
+######## mobilenet_v3_large · ALL FOLDS (6 folds, 40 test traces, each tested once)
+
+  [mobilenet_v3_large · all 6 folds · RTT 5 ms · best_fixed(train)=bicycle:features4_7, bus:features4_7, car:features4_7, foot:features4_7, train:features4_7, tram:features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           183.5   380.4   1018.8     0.0    0.0  -167.1    -52.6   0.00   23.6      0 100.0     0     3.1
+  exp_lat               Cuong               277.1   589.0   1321.6    93.6   51.0   -73.5    -28.4   1.17   25.7    436  56.6     0     3.1
+  exp_lat_cvar          Cuong               279.2  1018.8   1018.8    95.7   52.1   -71.4    -27.8   0.99   29.1    639  48.0     0     3.0
+  last                  Kyuhee              283.9   817.4   1271.4   100.4   54.7   -66.6    -26.6   1.14   23.6    208  62.2     1     3.0
+  ema                   Kyuhee              290.1   613.3   1705.2   106.6   58.1   -60.4    -25.0   1.27   21.6    166  61.6     1     3.0
+  exp_tmo               Cuong               305.2  1018.8   1018.8   121.8   66.4   -45.3    -21.1   0.96   35.9    750  42.9     0     0.3
+  robust_hm             Kyuhee              307.1  1018.8   2654.3   123.6   67.4   -43.4    -20.6   1.30   17.1    942  44.5     0     3.6
+  hm                    Kyuhee              326.9  1018.8   3050.1   143.4   78.2   -23.7    -15.5   1.43   11.7    665  46.0     0     3.5
+  best_fixed(hindsight) reference           350.5   412.9   7444.4   167.1   91.0     0.0     -9.4   2.00    0.1      0  28.8     0     0.1
+  best_fixed(train)     reference           386.9   380.4  10354.3   203.4  110.8    36.3      0.0   1.98    0.0      0  17.6     0     0.1
+  last+probe0           Kyuhee(ablation)    665.5  1018.8   1018.8   482.0  262.7   314.9     72.0   0.21    9.7     40  30.3     1     3.0
+
+  [mobilenet_v3_large · all 6 folds · RTT 20 ms · best_fixed(train)=bicycle:features4_7, bus:features4_7, car:features4_7, foot:features4_7, train:features4_7, tram:features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           198.2   395.4   1018.8     0.0    0.0  -167.3    -50.7   0.00   23.6      0 100.0     0     3.1
+  exp_lat               Cuong               291.6   604.0   1336.6    93.4   47.1   -74.0    -27.4   1.17   25.7    436  56.6     0     3.0
+  exp_lat_cvar          Cuong               293.5  1018.8   1018.8    95.3   48.1   -72.0    -27.0   0.99   29.1    639  48.0     0     3.1
+  last                  Kyuhee              298.4   832.4   1286.4   100.2   50.5   -67.2    -25.8   1.14   23.6    208  62.2     1     3.0
+  ema                   Kyuhee              303.6   625.7   1595.3   105.4   53.2   -61.9    -24.4   1.25   21.6    166  61.7     1     3.0
+  exp_tmo               Cuong               319.5  1018.8   1018.8   121.3   61.2   -46.0    -20.5   0.97   35.9    750  42.9     0     0.3
+  robust_hm             Kyuhee              321.4  1018.8   2669.3   123.2   62.2   -44.1    -20.0   1.30   17.1    943  44.5     0     3.6
+  hm                    Kyuhee              341.2  1018.8   3065.1   143.0   72.1   -24.4    -15.1   1.43   11.7    665  46.0     0     3.5
+  best_fixed(hindsight) reference           365.5   427.9   7459.4   167.3   84.4     0.0     -9.0   2.01    0.1      0  28.8     0     0.1
+  best_fixed(train)     reference           401.9   395.4  10369.3   203.7  102.8    36.3      0.0   1.98    0.0      0  17.6     0     0.1
+  last+probe0           Kyuhee(ablation)    671.8  1018.8   1018.8   473.6  239.0   306.3     67.2   0.21    9.7     40  30.3     1     3.0
+
+  [mobilenet_v3_large · all 6 folds · RTT 50 ms · best_fixed(train)=bicycle:features4_7, bus:features4_7, car:features4_7, foot:features4_7, train:features4_7, tram:features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           227.6   425.4   1018.8     0.0    0.0  -167.9    -47.3   0.00   23.6      0 100.0     0     3.0
+  exp_lat               Cuong               320.6   634.0   1366.6    93.0   40.8   -75.0    -25.8   1.18   25.7    436  56.6     0     3.2
+  exp_lat_cvar          Cuong               322.2  1018.8   1030.4    94.6   41.6   -73.3    -25.4   1.01   29.1    639  48.0     0     3.1
+  last                  Kyuhee              327.4   884.2   1316.4    99.8   43.8   -68.1    -24.2   1.14   23.6    209  62.2     1     3.0
+  ema                   Kyuhee              333.0   664.4   1625.3   105.4   46.3   -62.5    -22.9   1.24   21.6    168  61.6     1     3.0
+  exp_tmo               Cuong               348.0  1018.8   1018.8   120.4   52.9   -47.5    -19.4   0.97   35.9    750  42.9     0     0.3
+  robust_hm             Kyuhee              348.4  1018.8   2618.1   120.8   53.1   -47.1    -19.3   1.28   17.2    946  44.6     0     3.7
+  hm                    Kyuhee              369.7  1018.8   3095.1   142.1   62.4   -25.8    -14.4   1.43   11.7    665  46.0     0     3.4
+  best_fixed(hindsight) reference           395.5   457.9   7489.4   167.9   73.8     0.0     -8.4   2.02    0.1      0  28.8     0     0.1
+  best_fixed(train)     reference           431.9   425.4  10399.3   204.2   89.7    36.3      0.0   2.01    0.0      0  17.6     0     0.1
+  last+probe0           Kyuhee(ablation)    684.5  1018.8   1018.8   456.9  200.7   289.0     58.5   0.21    9.7     40  30.3     1     3.0
+
+  [mobilenet_v3_large · all 6 folds · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 203.10 | 1018.8 | +0.00% | +50.08% | +45.19% | 0.00% | 23.56 | 3.1 |
+  | best_fixed(hindsight) | Ref | 370.55 | 7459.4 | +82.44% | +8.93% | -0.00% | 2.01% | 0.15 | 0.0 |
+  | best_fixed(train) | Ref | 406.87 | 10354.3 | +100.33% | -0.00% | -9.80% | 1.99% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 296.42 | 1336.6 | +45.94% | +27.15% | +20.01% | 1.17% | 25.74 | 3.1 |
+  | exp_lat_cvar | Cuong | 298.31 | 1018.8 | +46.88% | +26.68% | +19.49% | 1.00% | 29.14 | 3.1 |
+  | last | Kyuhee | 303.24 | 1304.1 | +49.30% | +25.47% | +18.16% | 1.14% | 23.61 | 3.0 |
+  | ema | Kyuhee | 308.93 | 1625.3 | +52.11% | +24.07% | +16.63% | 1.26% | 21.62 | 3.0 |
+  | exp_tmo | Cuong | 324.26 | 1018.8 | +59.65% | +20.30% | +12.49% | 0.97% | 35.90 | 0.3 |
+  | robust_hm | Kyuhee | 325.65 | 2654.3 | +60.34% | +19.96% | +12.12% | 1.29% | 17.16 | 3.6 |
+  | hm | Kyuhee | 345.92 | 3095.1 | +70.32% | +14.98% | +6.64% | 1.43% | 11.75 | 3.5 |
+  | last+probe0 | Kyuhee(ablation) | 673.94 | 1018.8 | +231.82% | -65.64% | -81.88% | 0.21% | 9.70 | 3.0 |
+
+######## resnet18 · test=bicycle (2 traces) · train 38 traces
+
+  [resnet18 · test=bicycle · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           130.4   138.3    138.3     0.0    0.0    -7.8     -5.7   0.00   21.0      0 100.0     0     3.0
+  exp_lat               Cuong               138.3   138.3    138.3     7.8    6.0     0.0      0.0   0.00    0.0      0  49.6     0     2.5
+  best_fixed(train)     reference           138.3   138.3    138.3     7.8    6.0     0.0      0.0   0.00    0.0      0  49.6     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     7.8    6.0     0.0      0.0   0.00    0.0      0  49.6     0     2.5
+  best_fixed(hindsight) reference           138.3   138.3    138.3     7.8    6.0     0.0      0.0   0.00    0.0      0  49.6     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     7.8    6.0     0.0      0.0   0.00    0.0      0  49.6     0     0.2
+  last+probe0           Kyuhee(ablation)    138.3   138.3    138.3     7.9    6.1     0.1      0.1   0.17    0.2      2  49.6     0     3.1
+  ema                   Kyuhee              139.7   149.3    192.0     9.2    7.1     1.4      1.0   5.22    7.6     43  48.0     0     2.5
+  last                  Kyuhee              139.7   138.3    197.6     9.3    7.1     1.4      1.0   4.80    8.3     43  50.8     0     3.2
+  robust_hm             Kyuhee              140.1   138.3    189.3     9.6    7.4     1.8      1.3   3.37    6.7     40  49.2     0     3.8
+  hm                    Kyuhee              140.5   138.3    187.9    10.1    7.8     2.3      1.6   4.89    7.5     44  48.8     0     3.0
+
+  [resnet18 · test=bicycle · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           134.1   138.3    138.3     0.0    0.0    -4.2     -3.1   0.00   17.3      0 100.0     0     3.0
+  exp_lat               Cuong               138.3   138.3    138.3     4.2    3.1     0.0      0.0   0.00    0.0      0  49.5     0     2.5
+  best_fixed(train)     reference           138.3   138.3    138.3     4.2    3.1     0.0      0.0   0.00    0.0      0  49.5     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     4.2    3.1     0.0      0.0   0.00    0.0      0  49.5     0     2.5
+  best_fixed(hindsight) reference           138.3   138.3    138.3     4.2    3.1     0.0      0.0   0.00    0.0      0  49.5     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     4.2    3.1     0.0      0.0   0.00    0.0      0  49.5     0     0.1
+  last+probe0           Kyuhee(ablation)    138.4   138.3    138.3     4.3    3.2     0.1      0.1   0.17    0.2      2  49.5     0     2.5
+  robust_hm             Kyuhee              140.6   138.3    204.3     6.5    4.9     2.3      1.7   3.37    6.7     40  49.0     0     3.6
+  ema                   Kyuhee              140.6   138.3    212.6     6.6    4.9     2.3      1.7   4.55    7.7     44  49.5     0     2.5
+  hm                    Kyuhee              140.6   138.3    201.6     6.6    4.9     2.3      1.7   3.96    7.7     45  49.5     0     4.5
+  last                  Kyuhee              148.5   138.3    203.1    14.4   10.8    10.2      7.4   4.72    8.3     43  51.0     0     2.5
+
+  [resnet18 · test=bicycle · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           137.9   138.3    138.3     0.0    0.0    -0.4     -0.3   0.00    6.8      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     0.4    0.2     0.0      0.0   0.00    0.0      0  49.4     0     5.1
+  best_fixed(train)     reference           138.3   138.3    138.3     0.4    0.2     0.0      0.0   0.00    0.0      0  49.4     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     0.4    0.2     0.0      0.0   0.00    0.0      0  49.4     0     3.1
+  best_fixed(hindsight) reference           138.3   138.3    138.3     0.4    0.2     0.0      0.0   0.00    0.0      0  49.4     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     0.4    0.2     0.0      0.0   0.00    0.0      0  49.4     0     0.2
+  last+probe0           Kyuhee(ablation)    138.4   138.3    138.3     0.5    0.4     0.2      0.1   0.17    0.2      2  49.4     0     2.5
+  robust_hm             Kyuhee              141.6   138.3    234.3     3.7    2.6     3.3      2.4   3.37    6.7     40  49.4     0     3.0
+  last                  Kyuhee              141.7   138.3    228.8     3.7    2.7     3.4      2.4   4.13    7.8     45  50.6     0     3.0
+  ema                   Kyuhee              141.7   138.3    230.8     3.8    2.7     3.4      2.5   3.79    7.5     45  49.4     0     3.1
+  hm                    Kyuhee              141.7   138.3    230.8     3.8    2.7     3.4      2.5   3.79    7.5     45  49.4     0     3.7
+
+  [resnet18 · test=bicycle · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 134.14 | 138.3 | +0.00% | +2.99% | +2.99% | 0.00% | 15.08 | 3.0 |
+  | best_fixed(hindsight) | Ref | 138.27 | 138.3 | +3.08% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +3.08% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +3.08% | -0.00% | -0.00% | 0.00% | 0.00 | 2.8 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +3.08% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +3.08% | -0.00% | -0.00% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 138.38 | 138.3 | +3.16% | -0.08% | -0.08% | 0.17% | 0.31 | 3.0 |
+  | ema | Kyuhee | 140.65 | 218.8 | +4.86% | -1.72% | -1.72% | 4.52% | 7.64 | 2.8 |
+  | robust_hm | Kyuhee | 140.73 | 213.4 | +4.92% | -1.78% | -1.78% | 3.37% | 6.71 | 3.6 |
+  | hm | Kyuhee | 140.95 | 216.8 | +5.08% | -1.94% | -1.94% | 4.21% | 7.61 | 3.7 |
+  | last | Kyuhee | 143.28 | 216.6 | +6.82% | -3.62% | -3.62% | 4.55% | 8.20 | 3.1 |
+
+  tuned: last={'params': {}, 'probe_every': 26, 'train_mean_ms': 144.469}; ema={'params': {'alpha': 0.3}, 'probe_every': 26, 'train_mean_ms': 143.523}; hm={'params': {'k': 5}, 'probe_every': 26, 'train_mean_ms': 144.014}; robust_hm={'params': {'k': 5}, 'probe_every': 29, 'train_mean_ms': 143.842}; exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 138.271}
+  fold time 24 s
+
+######## resnet18 · test=bus (11 traces) · train 29 traces
+
+  [resnet18 · test=bus · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           127.5   138.3    138.3     0.0    0.0    -9.0     -7.8   0.00   19.6      0 100.0     0     3.0
+  best_fixed(hindsight) reference           136.6   138.3    157.4     9.0    7.1     0.0     -1.2   1.42    0.0      0  50.0     0     0.1
+  exp_lat               Cuong               138.3   138.3    138.3    10.7    8.4     1.7      0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3    10.7    8.4     1.7      0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3    10.7    8.4     1.7      0.0   0.00    0.0      0  49.9     0     3.0
+  exp_tmo               Cuong               138.3   138.3    138.3    10.7    8.4     1.7      0.0   0.00    0.0      0  49.9     0     0.2
+  last+probe0           Kyuhee(ablation)    138.3   138.3    138.3    10.7    8.4     1.7      0.0   0.26    0.5     11  49.8     0     3.0
+  last                  Kyuhee              139.0   138.3    187.9    11.4    8.9     2.4      0.5   4.72    8.3    185  50.8     0     3.0
+  ema                   Kyuhee              139.5   156.6    196.0    12.0    9.4     3.0      0.9   5.96    7.3    177  50.3     0     3.0
+  hm                    Kyuhee              141.1   138.3    185.3    13.6   10.7     4.6      2.1   4.37    7.5    188  49.6     0     3.3
+  robust_hm             Kyuhee              141.8   138.3    181.9    14.3   11.2     5.2      2.6   3.82    7.6    192  49.5     0     3.0
+
+  [resnet18 · test=bus · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           131.9   138.3    138.3     0.0    0.0    -5.5     -4.6   0.00   17.8      0 100.0     0     3.0
+  best_fixed(hindsight) reference           137.4   138.3    172.4     5.5    4.2     0.0     -0.6   1.97    0.0      0  50.1     0     0.1
+  exp_lat               Cuong               138.3   138.3    138.3     6.4    4.8     0.9      0.0   0.00    0.0      0  49.9     0     2.7
+  best_fixed(train)     reference           138.3   138.3    138.3     6.4    4.8     0.9      0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     6.4    4.8     0.9      0.0   0.00    0.0      0  49.9     0     3.0
+  exp_tmo               Cuong               138.3   138.3    138.3     6.4    4.8     0.9      0.0   0.00    0.0      0  49.9     0     0.2
+  last+probe0           Kyuhee(ablation)    138.4   138.3    138.3     6.5    4.9     1.0      0.1   0.26    0.5     11  49.8     0     2.5
+  last                  Kyuhee              141.5   138.3    199.3     9.6    7.3     4.1      2.3   4.39    8.0    186  50.7     0     3.0
+  hm                    Kyuhee              141.9   138.3    198.8    10.0    7.6     4.5      2.6   4.05    7.6    190  49.5     0     3.4
+  ema                   Kyuhee              142.0   138.3    201.8    10.1    7.7     4.6      2.7   4.53    7.7    187  49.4     0     3.0
+  robust_hm             Kyuhee              142.8   138.3    196.9    11.0    8.3     5.4      3.3   3.84    7.7    194  49.3     0     3.2
+
+  [resnet18 · test=bus · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           137.0   138.3    138.3     0.0    0.0    -1.3     -0.9   0.00    8.8      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     1.3    1.0     0.0      0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     1.3    1.0     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     1.3    1.0     0.0      0.0   0.00    0.0      0  50.0     0     3.1
+  best_fixed(hindsight) reference           138.3   138.3    138.3     1.3    1.0     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     1.3    1.0     0.0      0.0   0.00    0.0      0  50.0     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     1.5    1.1     0.2      0.2   0.24    0.4     11  50.0     0     2.5
+  ema                   Kyuhee              147.4   138.3    227.2    10.4    7.6     9.1      6.6   3.90    7.6    192  50.4     0     3.8
+  hm                    Kyuhee              147.8   138.3    227.2    10.8    7.9     9.5      6.9   3.92    7.6    194  50.2     0     3.4
+  robust_hm             Kyuhee              147.9   138.3    227.2    11.0    8.0     9.7      7.0   3.84    7.6    195  50.0     0     3.1
+  last                  Kyuhee              149.1   138.3    228.1    12.1    8.9    10.8      7.8   4.09    7.8    190  52.0     0     2.9
+
+  [resnet18 · test=bus · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 132.13 | 138.3 | -0.00% | +4.44% | +3.85% | 0.00% | 15.41 | 3.0 |
+  | best_fixed(hindsight) | Ref | 137.42 | 146.0 | +4.00% | +0.62% | +0.00% | 1.13% | 0.03 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +4.65% | -0.00% | -0.62% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +4.65% | -0.00% | -0.62% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +4.65% | -0.00% | -0.62% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +4.65% | -0.00% | -0.62% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 138.38 | 138.3 | +4.73% | -0.08% | -0.70% | 0.25% | 0.46 | 2.9 |
+  | ema | Kyuhee | 142.97 | 217.0 | +8.20% | -3.39% | -4.04% | 4.79% | 7.53 | 3.0 |
+  | last | Kyuhee | 143.19 | 216.2 | +8.37% | -3.56% | -4.20% | 4.40% | 8.05 | 3.0 |
+  | hm | Kyuhee | 143.60 | 214.9 | +8.68% | -3.85% | -4.50% | 4.11% | 7.60 | 3.4 |
+  | robust_hm | Kyuhee | 144.20 | 213.8 | +9.13% | -4.29% | -4.93% | 3.83% | 7.64 | 3.1 |
+
+  tuned: last={'params': {}, 'probe_every': 26, 'train_mean_ms': 144.863}; ema={'params': {'alpha': 0.3}, 'probe_every': 26, 'train_mean_ms': 143.479}; hm={'params': {'k': 5}, 'probe_every': 26, 'train_mean_ms': 143.895}; robust_hm={'params': {'k': 5}, 'probe_every': 26, 'train_mean_ms': 143.927}; exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 138.271}
+  fold time 20 s
+
+######## resnet18 · test=car (8 traces) · train 32 traces
+
+  [resnet18 · test=car · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           125.8   138.3    138.3     0.0    0.0   -12.5     -9.0   0.00   20.4      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3    12.5    9.9     0.0      0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3    12.5    9.9     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3    12.5    9.9     0.0      0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3    12.5    9.9     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3    12.5    9.9     0.0      0.0   0.00    0.0      0  50.0     0     0.2
+  ema                   Kyuhee              139.8   157.3    190.3    14.0   11.1     1.5      1.1   6.80    7.2    111  49.1     0     3.1
+  last+probe0           Kyuhee(ablation)    140.5   138.3    138.3    14.8   11.7     2.3      1.6   0.36    0.6      8  49.6     0     3.0
+  hm                    Kyuhee              143.0   141.5    185.2    17.3   13.7     4.8      3.4   5.21    7.5    120  49.7     0     3.5
+  last                  Kyuhee              143.2   138.3    186.5    17.4   13.9     4.9      3.6   4.55    8.0    115  49.6     0     3.2
+  robust_hm             Kyuhee              144.2   138.3    177.9    18.4   14.6     5.9      4.3   3.90    7.8    128  49.1     0     3.8
+
+  [resnet18 · test=car · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           131.0   138.3    138.3     0.0    0.0    -7.3     -5.3   0.00   20.0      0 100.0     0     3.0
+  exp_lat               Cuong               138.3   138.3    138.3     7.3    5.6     0.0      0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     7.3    5.6     0.0      0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     7.3    5.6     0.0      0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     7.3    5.6     0.0      0.0   0.00    0.0      0  49.9     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     7.3    5.6     0.0      0.0   0.00    0.0      0  49.9     0     0.2
+  last+probe0           Kyuhee(ablation)    140.8   138.3    138.3     9.8    7.5     2.5      1.8   0.30    0.5      8  49.8     0     3.1
+  ema                   Kyuhee              144.4   142.9    195.3    13.4   10.3     6.1      4.4   5.06    7.6    123  49.9     0     3.1
+  hm                    Kyuhee              145.3   138.3    195.2    14.3   10.9     7.0      5.1   4.61    7.6    125  49.6     0     3.5
+  robust_hm             Kyuhee              145.3   138.3    192.3    14.4   11.0     7.1      5.1   3.87    7.7    128  49.5     0     3.5
+  last                  Kyuhee              145.6   138.3    196.1    14.6   11.2     7.3      5.3   4.79    8.2    118  52.3     0     3.1
+
+  [resnet18 · test=car · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           137.4   138.3    138.3     0.0    0.0    -0.8     -0.6   0.00    9.2      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     0.8    0.6     0.0      0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     0.8    0.6     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     0.8    0.6     0.0      0.0   0.00    0.0      0  49.8     0     2.5
+  best_fixed(hindsight) reference           138.3   138.3    138.3     0.8    0.6     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     0.8    0.6     0.0      0.0   0.00    0.0      0  49.8     0     0.2
+  last+probe0           Kyuhee(ablation)    140.9   138.3    138.3     3.5    2.5     2.6      1.9   0.27    0.5      8  49.8     0     3.0
+  last                  Kyuhee              143.8   138.3    224.5     6.4    4.6     5.5      4.0   4.17    7.8    123  53.4     0     3.1
+  ema                   Kyuhee              146.5   138.3    223.2     9.1    6.6     8.3      6.0   3.90    7.7    128  49.5     0     3.0
+  hm                    Kyuhee              146.5   138.3    223.2     9.1    6.6     8.3      6.0   3.90    7.7    128  49.5     0     3.5
+  robust_hm             Kyuhee              146.5   138.3    223.2     9.1    6.6     8.3      6.0   3.84    7.7    128  49.8     0     3.6
+
+  [resnet18 · test=car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 131.38 | 138.3 | +0.00% | +4.98% | +4.98% | 0.00% | 16.53 | 3.1 |
+  | best_fixed(hindsight) | Ref | 138.27 | 138.3 | +5.24% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +5.24% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +5.24% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +5.24% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +5.24% | -0.00% | -0.00% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 140.73 | 138.3 | +7.11% | -1.78% | -1.78% | 0.31% | 0.54 | 3.0 |
+  | ema | Kyuhee | 143.56 | 213.5 | +9.27% | -3.83% | -3.83% | 5.25% | 7.54 | 3.1 |
+  | last | Kyuhee | 144.19 | 211.3 | +9.75% | -4.28% | -4.28% | 4.51% | 8.02 | 3.1 |
+  | hm | Kyuhee | 144.95 | 212.3 | +10.32% | -4.83% | -4.83% | 4.57% | 7.62 | 3.5 |
+  | robust_hm | Kyuhee | 145.35 | 211.0 | +10.63% | -5.12% | -5.12% | 3.87% | 7.73 | 3.6 |
+
+  tuned: last={'params': {}, 'probe_every': 27, 'train_mean_ms': 144.279}; ema={'params': {'alpha': 0.3}, 'probe_every': 26, 'train_mean_ms': 143.281}; hm={'params': {'k': 5}, 'probe_every': 26, 'train_mean_ms': 143.554}; robust_hm={'params': {'k': 5}, 'probe_every': 26, 'train_mean_ms': 143.696}; exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 138.271}
+  fold time 22 s
+
+######## resnet18 · test=foot (8 traces) · train 32 traces
+
+  [resnet18 · test=foot · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           129.1   138.3    138.3     0.0    0.0    -9.1     -6.6   0.00   22.4      0 100.0     0     3.0
+  exp_lat               Cuong               138.3   138.3    138.3     9.1    7.1     0.0      0.0   0.00    0.0      0  49.7     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     9.1    7.1     0.0      0.0   0.00    0.0      0  49.7     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     9.1    7.1     0.0      0.0   0.00    0.0      0  49.7     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     9.1    7.1     0.0      0.0   0.00    0.0      0  49.7     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     9.1    7.1     0.0      0.0   0.00    0.0      0  49.7     0     0.2
+  last+probe0           Kyuhee(ablation)    138.4   138.3    138.3     9.3    7.2     0.2      0.1   0.23    0.4      8  49.7     0     3.1
+  ema                   Kyuhee              138.5   138.3    166.3     9.4    7.3     0.3      0.2   1.91    2.5     39  49.5     0     3.0
+  robust_hm             Kyuhee              141.2   138.3    184.4    12.1    9.3     3.0      2.1   3.49    6.9    118  48.8     0     3.4
+  last                  Kyuhee              144.7   138.3    196.6    15.5   12.0     6.4      4.6   4.05    7.4    115  48.2     0     3.0
+  hm                    Kyuhee              145.7   138.3    187.8    16.6   12.8     7.4      5.4   3.84    6.9    116  48.8     0     3.5
+
+  [resnet18 · test=foot · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           133.3   138.3    138.3     0.0    0.0    -5.0     -3.6   0.00   19.7      0 100.0     0     3.0
+  exp_lat               Cuong               138.3   138.3    138.3     5.0    3.7     0.0      0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     5.0    3.7     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     5.0    3.7     0.0      0.0   0.00    0.0      0  49.8     0     3.1
+  best_fixed(hindsight) reference           138.3   138.3    138.3     5.0    3.7     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     5.0    3.7     0.0      0.0   0.00    0.0      0  49.8     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     5.1    3.9     0.2      0.1   0.23    0.4      8  49.8     0     2.9
+  ema                   Kyuhee              139.1   138.3    175.1     5.7    4.3     0.8      0.6   1.26    2.4     40  49.5     0     3.0
+  last                  Kyuhee              141.7   138.3    206.9     8.4    6.3     3.5      2.5   3.93    7.3    117  48.6     0     3.1
+  robust_hm             Kyuhee              141.7   138.3    198.9     8.4    6.3     3.5      2.5   3.46    6.8    118  49.6     0     3.5
+  hm                    Kyuhee              141.8   138.3    200.0     8.5    6.4     3.5      2.6   3.52    6.9    118  49.3     0     2.9
+
+  [resnet18 · test=foot · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           138.0   138.3    138.3     0.0    0.0    -0.3     -0.2   0.00    8.2      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     0.3    0.2     0.0      0.0   0.00    0.0      0  49.6     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     0.3    0.2     0.0      0.0   0.00    0.0      0  49.6     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     0.3    0.2     0.0      0.0   0.00    0.0      0  49.6     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     0.3    0.2     0.0      0.0   0.00    0.0      0  49.6     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     0.3    0.2     0.0      0.0   0.00    0.0      0  49.6     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     0.6    0.4     0.3      0.2   0.23    0.4      8  49.6     0     3.0
+  ema                   Kyuhee              139.4   138.3    204.8     1.4    1.0     1.1      0.8   1.17    2.3     40  49.6     0     3.0
+  hm                    Kyuhee              142.8   138.3    228.0     4.8    3.5     4.5      3.3   3.46    6.9    118  50.0     0     3.5
+  robust_hm             Kyuhee              142.8   138.3    228.9     4.8    3.5     4.5      3.3   3.46    6.8    118  49.6     0     3.2
+  last                  Kyuhee              145.1   138.3    232.0     7.1    5.1     6.8      4.9   3.55    6.9    118  50.4     0     3.0
+
+  [resnet18 · test=foot · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 133.47 | 138.3 | +0.00% | +3.47% | +3.47% | 0.00% | 16.76 | 3.0 |
+  | best_fixed(hindsight) | Ref | 138.27 | 138.3 | +3.60% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +3.60% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +3.60% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +3.60% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +3.60% | -0.00% | -0.00% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 138.47 | 138.3 | +3.75% | -0.15% | -0.15% | 0.23% | 0.46 | 3.0 |
+  | ema | Kyuhee | 139.00 | 173.9 | +4.14% | -0.52% | -0.52% | 1.45% | 2.43 | 3.0 |
+  | robust_hm | Kyuhee | 141.92 | 214.3 | +6.33% | -2.64% | -2.64% | 3.47% | 6.86 | 3.4 |
+  | hm | Kyuhee | 143.42 | 214.9 | +7.46% | -3.73% | -3.73% | 3.61% | 6.88 | 3.5 |
+  | last | Kyuhee | 143.82 | 217.9 | +7.75% | -4.01% | -4.01% | 3.84% | 7.23 | 3.1 |
+
+  tuned: last={'params': {}, 'probe_every': 29, 'train_mean_ms': 144.464}; ema={'params': {'alpha': 0.5}, 'probe_every': 93, 'train_mean_ms': 139.284}; hm={'params': {'k': 5}, 'probe_every': 29, 'train_mean_ms': 144.201}; robust_hm={'params': {'k': 5}, 'probe_every': 29, 'train_mean_ms': 144.039}; exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 138.271}
+  fold time 42 s
+
+######## resnet18 · test=train (3 traces) · train 37 traces
+
+  [resnet18 · test=train · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           134.0   138.3    138.3     0.0    0.0    -4.3     -3.1   0.00   16.1      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     4.3    3.2     0.0      0.0   0.00    0.0      0  49.8     0     3.1
+  best_fixed(train)     reference           138.3   138.3    138.3     4.3    3.2     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     4.3    3.2     0.0      0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     4.3    3.2     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     4.3    3.2     0.0      0.0   0.00    0.0      0  49.8     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     4.5    3.3     0.2      0.2   0.20    0.3      3  49.8     0     3.0
+  ema                   Kyuhee              160.3   138.3    214.5    26.3   19.6    22.0     15.9   3.40    6.7     52  48.6     0     3.1
+  robust_hm             Kyuhee              160.3   138.3    214.5    26.3   19.6    22.0     15.9   3.40    6.7     52  48.6     0     3.7
+  hm                    Kyuhee              160.3   138.3    214.5    26.3   19.6    22.0     15.9   3.40    6.7     52  48.6     0     3.8
+  last                  Kyuhee              165.5   138.3    200.3    31.5   23.5    27.3     19.7   3.79    7.1     52  50.2     0     3.1
+
+  [resnet18 · test=train · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           136.2   138.3    138.3     0.0    0.0    -2.1     -1.5   0.00   11.8      0 100.0     0     3.2
+  exp_lat               Cuong               138.3   138.3    138.3     2.1    1.6     0.0      0.0   0.00    0.0      0  49.7     0     2.5
+  best_fixed(train)     reference           138.3   138.3    138.3     2.1    1.6     0.0      0.0   0.00    0.0      0  49.7     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     2.1    1.6     0.0      0.0   0.00    0.0      0  49.7     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     2.1    1.6     0.0      0.0   0.00    0.0      0  49.7     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     2.1    1.6     0.0      0.0   0.00    0.0      0  49.7     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     2.4    1.7     0.2      0.2   0.20    0.3      3  49.7     0     3.0
+  last                  Kyuhee              160.8   138.3    229.5    24.6   18.1    22.5     16.3   3.53    6.9     52  49.7     0     3.0
+  ema                   Kyuhee              160.8   138.3    229.5    24.6   18.1    22.5     16.3   3.40    6.7     52  49.2     0     3.2
+  robust_hm             Kyuhee              160.8   138.3    229.5    24.6   18.1    22.5     16.3   3.40    6.7     52  49.2     0     3.4
+  hm                    Kyuhee              160.8   138.3    229.5    24.6   18.1    22.5     16.3   3.40    6.7     52  49.2     0     3.6
+
+  [resnet18 · test=train · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           138.1   138.3    138.3     0.0    0.0    -0.2     -0.2   0.00    3.4      0 100.0     0     3.0
+  exp_lat               Cuong               138.3   138.3    138.3     0.2    0.2     0.0      0.0   0.00    0.0      0  50.0     0     2.9
+  best_fixed(train)     reference           138.3   138.3    138.3     0.2    0.2     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     0.2    0.2     0.0      0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     0.2    0.2     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     0.2    0.2     0.0      0.0   0.00    0.0      0  50.0     0     0.2
+  last+probe0           Kyuhee(ablation)    138.6   138.3    138.3     0.5    0.4     0.3      0.2   0.20    0.3      3  50.0     0     3.0
+  ema                   Kyuhee              161.8   138.3    259.5    23.8   17.2    23.6     17.0   3.40    6.7     52  48.1     0     2.5
+  robust_hm             Kyuhee              161.8   138.3    259.5    23.8   17.2    23.6     17.0   3.40    6.7     52  48.1     0     3.6
+  hm                    Kyuhee              161.8   138.3    259.5    23.8   17.2    23.6     17.0   3.40    6.7     52  48.1     0     3.2
+  last                  Kyuhee              161.9   138.3    266.0    23.9   17.3    23.7     17.1   3.53    6.9     52  50.0     0     3.2
+
+  [resnet18 · test=train · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 136.07 | 138.3 | -0.00% | +1.59% | +1.59% | 0.00% | 10.41 | 3.1 |
+  | best_fixed(hindsight) | Ref | 138.27 | 138.3 | +1.61% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +1.61% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +1.61% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +1.61% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +1.61% | -0.00% | -0.00% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 138.53 | 138.3 | +1.80% | -0.18% | -0.18% | 0.20% | 0.37 | 3.0 |
+  | ema | Kyuhee | 160.97 | 235.0 | +18.30% | -16.42% | -16.42% | 3.40% | 6.77 | 3.0 |
+  | robust_hm | Kyuhee | 160.97 | 235.0 | +18.30% | -16.42% | -16.42% | 3.40% | 6.77 | 3.6 |
+  | hm | Kyuhee | 160.97 | 235.0 | +18.30% | -16.42% | -16.42% | 3.40% | 6.77 | 3.6 |
+  | last | Kyuhee | 162.75 | 238.6 | +19.60% | -17.70% | -17.70% | 3.61% | 6.99 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 29, 'train_mean_ms': 142.629}; ema={'params': {'alpha': 0.2}, 'probe_every': 29, 'train_mean_ms': 142.041}; hm={'params': {'k': 20}, 'probe_every': 29, 'train_mean_ms': 142.383}; robust_hm={'params': {'k': 5}, 'probe_every': 29, 'train_mean_ms': 142.025}; exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 138.271}
+  fold time 24 s
+
+######## resnet18 · test=tram (8 traces) · train 32 traces
+
+  [resnet18 · test=tram · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           127.9   138.3    138.3     0.0    0.0   -10.3     -7.5   0.00   21.1      0 100.0     0     3.2
+  exp_lat               Cuong               138.3   138.3    138.3    10.3    8.1     0.0      0.0   0.00    0.0      0  49.7     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3    10.3    8.1     0.0      0.0   0.00    0.0      0  49.7     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3    10.3    8.1     0.0      0.0   0.00    0.0      0  49.7     0     3.1
+  best_fixed(hindsight) reference           138.3   138.3    138.3    10.3    8.1     0.0      0.0   0.00    0.0      0  49.7     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3    10.3    8.1     0.0      0.0   0.00    0.0      0  49.7     0     0.2
+  last+probe0           Kyuhee(ablation)    138.4   138.3    138.3    10.5    8.2     0.2      0.1   0.23    0.4      8  49.7     0     3.1
+  last                  Kyuhee              143.8   138.3    206.9    15.8   12.4     5.5      4.0   4.84    8.4    123  50.6     0     3.2
+  robust_hm             Kyuhee              147.4   138.3    171.6    19.4   15.2     9.1      6.6   1.89    3.7     65  49.4     0     3.0
+  ema                   Kyuhee              148.9   138.3    180.0    20.9   16.4    10.6      7.7   2.73    3.9     63  50.0     0     3.1
+  hm                    Kyuhee              148.9   138.3    175.5    21.0   16.4    10.6      7.7   2.26    3.8     64  49.3     0     3.4
+
+  [resnet18 · test=tram · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.6   138.3    138.3     0.0    0.0    -5.6     -4.1   0.00   19.8      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     5.6    4.3     0.0      0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     5.6    4.3     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     5.6    4.3     0.0      0.0   0.00    0.0      0  49.8     0     2.5
+  best_fixed(hindsight) reference           138.3   138.3    138.3     5.6    4.3     0.0      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     5.6    4.3     0.0      0.0   0.00    0.0      0  49.8     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     5.8    4.4     0.2      0.1   0.23    0.4      8  49.8     0     3.0
+  robust_hm             Kyuhee              147.6   138.3    186.6    15.0   11.3     9.4      6.8   1.89    3.7     65  49.6     0     3.0
+  hm                    Kyuhee              147.7   138.3    190.3    15.0   11.3     9.4      6.8   2.35    3.9     65  50.1     0     3.3
+  ema                   Kyuhee              147.7   138.3    190.1    15.1   11.4     9.4      6.8   2.20    3.9     65  49.5     0     5.4
+  last                  Kyuhee              149.8   138.3    227.7    17.2   12.9    11.5      8.3   4.44    8.0    124  50.8     0     3.0
+
+  [resnet18 · test=tram · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           137.9   138.3    138.3     0.0    0.0    -0.4     -0.3   0.00    9.2      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     0.4    0.3     0.0      0.0   0.00    0.0      0  50.0     0     3.3
+  best_fixed(train)     reference           138.3   138.3    138.3     0.4    0.3     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     0.4    0.3     0.0      0.0   0.00    0.0      0  50.0     0     2.5
+  best_fixed(hindsight) reference           138.3   138.3    138.3     0.4    0.3     0.0      0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     0.4    0.3     0.0      0.0   0.00    0.0      0  50.0     0     0.2
+  last+probe0           Kyuhee(ablation)    138.5   138.3    138.3     0.7    0.5     0.3      0.2   0.23    0.4      8  50.0     0     2.5
+  ema                   Kyuhee              148.2   138.3    216.6    10.3    7.5     9.9      7.2   1.89    3.7     65  50.0     0     3.0
+  robust_hm             Kyuhee              148.2   138.3    216.6    10.3    7.5     9.9      7.2   1.89    3.7     65  50.0     0     3.4
+  hm                    Kyuhee              148.2   138.3    216.6    10.3    7.5     9.9      7.2   1.89    3.7     65  50.0     0     3.4
+  last                  Kyuhee              151.0   138.3    257.7    13.1    9.5    12.7      9.2   3.97    7.6    126  51.3     0     3.1
+
+  [resnet18 · test=tram · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 132.81 | 138.3 | +0.00% | +3.95% | +3.95% | 0.00% | 16.71 | 3.1 |
+  | best_fixed(hindsight) | Ref | 138.27 | 138.3 | +4.12% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +4.12% | -0.00% | -0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +4.12% | -0.00% | -0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +4.12% | -0.00% | -0.00% | 0.00% | 0.00 | 2.7 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +4.12% | -0.00% | -0.00% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 138.48 | 138.3 | +4.27% | -0.15% | -0.15% | 0.23% | 0.45 | 3.0 |
+  | robust_hm | Kyuhee | 147.74 | 203.1 | +11.25% | -6.85% | -6.85% | 1.89% | 3.76 | 3.0 |
+  | last | Kyuhee | 148.19 | 230.6 | +11.58% | -7.17% | -7.17% | 4.42% | 8.01 | 3.1 |
+  | hm | Kyuhee | 148.26 | 204.4 | +11.64% | -7.22% | -7.22% | 2.17% | 3.81 | 3.4 |
+  | ema | Kyuhee | 148.26 | 205.0 | +11.64% | -7.23% | -7.23% | 2.27% | 3.86 | 3.1 |
+
+  tuned: last={'params': {}, 'probe_every': 27, 'train_mean_ms': 143.332}; ema={'params': {'alpha': 0.4}, 'probe_every': 55, 'train_mean_ms': 140.221}; hm={'params': {'k': 5}, 'probe_every': 55, 'train_mean_ms': 140.637}; robust_hm={'params': {'k': 5}, 'probe_every': 55, 'train_mean_ms': 140.851}; exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 138.271}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 138.271}
+  fold time 31 s
+
+######## resnet18 · ALL FOLDS (6 folds, 40 test traces, each tested once)
+
+  [resnet18 · all 6 folds · RTT 5 ms · best_fixed(train)=bicycle:all_local, bus:all_local, car:all_local, foot:all_local, train:all_local, tram:all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           128.3   138.3    138.3     0.0    0.0    -9.5     -7.2   0.00   20.4      0 100.0     0     3.0
+  best_fixed(hindsight) reference           137.8   138.3    138.3     9.5    7.4     0.0     -0.3   0.40    0.0      0  49.8     0     0.1
+  exp_lat               Cuong               138.3   138.3    138.3     9.9    7.7     0.5      0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     9.9    7.7     0.5      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     9.9    7.7     0.5      0.0   0.00    0.0      0  49.8     0     3.0
+  exp_tmo               Cuong               138.3   138.3    138.3     9.9    7.7     0.5      0.0   0.00    0.0      0  49.8     0     0.2
+  last+probe0           Kyuhee(ablation)    138.8   138.3    138.3    10.4    8.1     1.0      0.4   0.26    0.5     40  49.7     0     3.0
+  ema                   Kyuhee              142.9   138.3    190.0    14.6   11.4     5.2      3.4   4.46    5.7    485  49.6     0     3.0
+  last                  Kyuhee              144.1   138.3    192.1    15.7   12.3     6.3      4.2   4.51    8.0    633  49.9     0     3.1
+  robust_hm             Kyuhee              144.7   138.3    182.5    16.3   12.7     6.9      4.6   3.33    6.6    595  49.2     0     3.5
+  hm                    Kyuhee              145.4   138.3    186.8    17.1   13.3     7.6      5.2   3.97    6.6    584  49.3     0     3.5
+
+  [resnet18 · all 6 folds · RTT 20 ms · best_fixed(train)=bicycle:all_local, bus:all_local, car:all_local, foot:all_local, train:all_local, tram:all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.6   138.3    138.3     0.0    0.0    -5.4     -4.1   0.00   18.4      0 100.0     0     3.0
+  best_fixed(hindsight) reference           138.0   138.3    138.3     5.4    4.1     0.0     -0.2   0.56    0.0      0  49.9     0     0.1
+  exp_lat               Cuong               138.3   138.3    138.3     5.6    4.2     0.2      0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     5.6    4.2     0.2      0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     5.6    4.2     0.2      0.0   0.00    0.0      0  49.8     0     3.0
+  exp_tmo               Cuong               138.3   138.3    138.3     5.6    4.2     0.2      0.0   0.00    0.0      0  49.8     0     0.2
+  last+probe0           Kyuhee(ablation)    138.9   138.3    138.3     6.2    4.7     0.8      0.4   0.24    0.5     40  49.8     0     3.0
+  ema                   Kyuhee              144.5   138.3    197.6    11.9    8.9     6.5      4.5   3.47    5.9    511  49.5     0     3.1
+  hm                    Kyuhee              145.1   138.3    198.8    12.5    9.4     7.1      5.0   3.67    6.7    595  49.6     0     3.4
+  robust_hm             Kyuhee              145.4   138.3    197.2    12.8    9.6     7.4      5.2   3.33    6.6    597  49.4     0     3.4
+  last                  Kyuhee              146.0   138.3    203.1    13.4   10.1     8.0      5.6   4.33    7.9    640  50.6     0     3.0
+
+  [resnet18 · all 6 folds · RTT 50 ms · best_fixed(train)=bicycle:all_local, bus:all_local, car:all_local, foot:all_local, train:all_local, tram:all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           137.6   138.3    138.3     0.0    0.0    -0.7     -0.5   0.00    8.3      0 100.0     0     3.1
+  exp_lat               Cuong               138.3   138.3    138.3     0.7    0.5     0.0      0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(train)     reference           138.3   138.3    138.3     0.7    0.5     0.0      0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               138.3   138.3    138.3     0.7    0.5     0.0      0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(hindsight) reference           138.3   138.3    138.3     0.7    0.5     0.0      0.0   0.00    0.0      0  49.9     0     0.1
+  exp_tmo               Cuong               138.3   138.3    138.3     0.7    0.5     0.0      0.0   0.00    0.0      0  49.9     0     0.2
+  last+probe0           Kyuhee(ablation)    139.0   138.3    138.3     1.4    1.0     0.7      0.5   0.23    0.5     40  49.9     0     2.9
+  ema                   Kyuhee              146.7   138.3    225.2     9.2    6.7     8.4      6.1   2.95    5.8    522  49.9     0     3.0
+  hm                    Kyuhee              147.5   138.3    227.5     9.9    7.2     9.2      6.7   3.38    6.7    602  49.9     0     3.5
+  robust_hm             Kyuhee              147.5   138.3    227.6     9.9    7.2     9.2      6.7   3.32    6.6    598  49.8     0     3.5
+  last                  Kyuhee              148.3   138.3    231.5    10.7    7.8    10.0      7.3   3.93    7.5    654  51.7     0     3.0
+
+  [resnet18 · all 6 folds · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 132.84 | 138.3 | +0.00% | +3.93% | +3.76% | 0.00% | 15.68 | 3.1 |
+  | best_fixed(hindsight) | Ref | 138.03 | 138.3 | +3.90% | +0.17% | -0.00% | 0.32% | 0.01 | 0.0 |
+  | best_fixed(train) | Ref | 138.27 | 138.3 | +4.09% | -0.00% | -0.17% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 138.27 | 138.3 | +4.09% | -0.00% | -0.17% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 138.27 | 138.3 | +4.09% | -0.00% | -0.17% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 138.27 | 138.3 | +4.09% | -0.00% | -0.17% | 0.00% | 0.00 | 0.2 |
+  | last+probe0 | Kyuhee(ablation) | 138.86 | 138.3 | +4.53% | -0.43% | -0.60% | 0.24% | 0.46 | 3.0 |
+  | ema | Kyuhee | 144.72 | 212.8 | +8.94% | -4.66% | -4.85% | 3.62% | 5.81 | 3.0 |
+  | robust_hm | Kyuhee | 145.86 | 213.3 | +9.80% | -5.49% | -5.67% | 3.33% | 6.64 | 3.5 |
+  | hm | Kyuhee | 146.01 | 214.7 | +9.91% | -5.60% | -5.78% | 3.67% | 6.68 | 3.5 |
+  | last | Kyuhee | 146.12 | 218.6 | +10.00% | -5.68% | -5.86% | 4.26% | 7.81 | 3.0 |

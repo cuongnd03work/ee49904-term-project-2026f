@@ -1,0 +1,83 @@
+$ /Users/kyuhee/TermProjectAINL/ee49904-term-project-2026f/split-inference/starter/split_bench.py --models mobilenet_v3_large,resnet18 --bandwidth 0.5,1,2,5,10,20,50,100,200,500 --rtt 5,20,50 --device-slowdown 25 --tail-speedup 40 --threads 4 --out /Users/kyuhee/TermProjectAINL/ee49904-term-project-2026f/split-inference/q1_regimes/results/q1_20261203_153149/bench_NCHW.csv
+
+torch 2.8.0 · threads 4 · weights random · layout NCHW(default)
+
+### mobilenet_v3_large — profiling stages…
+  stage           output shape          out elements  stage ms   cum. ms  jitter max/min
+  features0_2     (1, 16, 112, 112)          200,704      0.33      0.33            1.1x
+  features2_4     (1, 24, 56, 56)             75,264      1.73      2.06            1.3x
+  features4_7     (1, 40, 28, 28)             31,360      4.96      7.02            1.1x
+  features7_13    (1, 112, 14, 14)            21,952      3.89     10.91            1.2x
+  features13_17   (1, 960, 7, 7)              47,040     30.38     41.29            1.0x
+  head            (1, 1000)                    1,000      0.05     41.34            1.1x
+  best @      0 Mb/s · RTT    5 ms · fp32  → all_local          1033.4 ms
+  best @      0 Mb/s · RTT   20 ms · fp32  → all_local          1033.4 ms
+  best @      0 Mb/s · RTT   50 ms · fp32  → all_local          1033.4 ms
+  best @      1 Mb/s · RTT    5 ms · fp32  → features7_13        981.0 ms
+  best @      1 Mb/s · RTT   20 ms · fp32  → features7_13        996.0 ms
+  best @      1 Mb/s · RTT   50 ms · fp32  → features7_13       1026.0 ms
+  best @      2 Mb/s · RTT    5 ms · fp32  → features7_13        629.7 ms
+  best @      2 Mb/s · RTT   20 ms · fp32  → features7_13        644.7 ms
+  best @      2 Mb/s · RTT   50 ms · fp32  → features7_13        674.7 ms
+  best @      5 Mb/s · RTT    5 ms · fp32  → features4_7         382.2 ms
+  best @      5 Mb/s · RTT   20 ms · fp32  → features4_7         397.2 ms
+  best @      5 Mb/s · RTT   50 ms · fp32  → features4_7         427.2 ms
+  best @     10 Mb/s · RTT    5 ms · fp32  → features4_7         281.8 ms
+  best @     10 Mb/s · RTT   20 ms · fp32  → features4_7         296.8 ms
+  best @     10 Mb/s · RTT   50 ms · fp32  → features4_7         326.8 ms
+  best @     20 Mb/s · RTT    5 ms · fp32  → features2_4         177.9 ms
+  best @     20 Mb/s · RTT   20 ms · fp32  → features2_4         192.9 ms
+  best @     20 Mb/s · RTT   50 ms · fp32  → features2_4         222.9 ms
+  best @     50 Mb/s · RTT    5 ms · fp32  → input               102.4 ms
+  best @     50 Mb/s · RTT   20 ms · fp32  → input               117.4 ms
+  best @     50 Mb/s · RTT   50 ms · fp32  → input               147.4 ms
+  best @    100 Mb/s · RTT    5 ms · fp32  → input                54.2 ms
+  best @    100 Mb/s · RTT   20 ms · fp32  → input                69.2 ms
+  best @    100 Mb/s · RTT   50 ms · fp32  → input                99.2 ms
+  best @    200 Mb/s · RTT    5 ms · fp32  → input                30.1 ms
+  best @    200 Mb/s · RTT   20 ms · fp32  → input                45.1 ms
+  best @    200 Mb/s · RTT   50 ms · fp32  → input                75.1 ms
+  best @    500 Mb/s · RTT    5 ms · fp32  → input                15.7 ms
+  best @    500 Mb/s · RTT   20 ms · fp32  → input                30.7 ms
+  best @    500 Mb/s · RTT   50 ms · fp32  → input                60.7 ms
+
+### resnet18 — profiling stages…
+  stage           output shape          out elements  stage ms   cum. ms  jitter max/min
+  stem            (1, 64, 56, 56)            200,704      1.11      1.11            1.7x
+  layer1          (1, 64, 56, 56)            200,704      0.95      2.06            1.2x
+  layer2          (1, 128, 28, 28)           100,352      0.93      2.99            1.1x
+  layer3          (1, 256, 14, 14)            50,176      1.05      4.04            1.1x
+  layer4          (1, 512, 7, 7)              25,088      1.49      5.53            1.1x
+  head            (1, 1000)                    1,000      0.01      5.54            1.1x
+  best @      0 Mb/s · RTT    5 ms · fp32  → all_local           138.6 ms
+  best @      0 Mb/s · RTT   20 ms · fp32  → all_local           138.6 ms
+  best @      0 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @      1 Mb/s · RTT    5 ms · fp32  → all_local           138.6 ms
+  best @      1 Mb/s · RTT   20 ms · fp32  → all_local           138.6 ms
+  best @      1 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @      2 Mb/s · RTT    5 ms · fp32  → all_local           138.6 ms
+  best @      2 Mb/s · RTT   20 ms · fp32  → all_local           138.6 ms
+  best @      2 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @      5 Mb/s · RTT    5 ms · fp32  → all_local           138.6 ms
+  best @      5 Mb/s · RTT   20 ms · fp32  → all_local           138.6 ms
+  best @      5 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @     10 Mb/s · RTT    5 ms · fp32  → all_local           138.6 ms
+  best @     10 Mb/s · RTT   20 ms · fp32  → all_local           138.6 ms
+  best @     10 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @     20 Mb/s · RTT    5 ms · fp32  → all_local           138.6 ms
+  best @     20 Mb/s · RTT   20 ms · fp32  → all_local           138.6 ms
+  best @     20 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @     50 Mb/s · RTT    5 ms · fp32  → input               101.5 ms
+  best @     50 Mb/s · RTT   20 ms · fp32  → input               116.5 ms
+  best @     50 Mb/s · RTT   50 ms · fp32  → all_local           138.6 ms
+  best @    100 Mb/s · RTT    5 ms · fp32  → input                53.3 ms
+  best @    100 Mb/s · RTT   20 ms · fp32  → input                68.3 ms
+  best @    100 Mb/s · RTT   50 ms · fp32  → input                98.3 ms
+  best @    200 Mb/s · RTT    5 ms · fp32  → input                29.2 ms
+  best @    200 Mb/s · RTT   20 ms · fp32  → input                44.2 ms
+  best @    200 Mb/s · RTT   50 ms · fp32  → input                74.2 ms
+  best @    500 Mb/s · RTT    5 ms · fp32  → input                14.8 ms
+  best @    500 Mb/s · RTT   20 ms · fp32  → input                29.8 ms
+  best @    500 Mb/s · RTT   50 ms · fp32  → input                59.8 ms
+
+Saved 420 rows to /Users/kyuhee/TermProjectAINL/ee49904-term-project-2026f/split-inference/q1_regimes/results/q1_20261203_153149/bench_NCHW.csv.

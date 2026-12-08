@@ -1,0 +1,16 @@
+  [selftest] Pinning server and client to 4 threads each (cores 10). If the two processes fight over the same cores, a cost the prediction model lacks shows up as error.
+
+  model mobilenet_v3_large · split point input · NCHW · link 50.0 Mb/s · RTT 20.0 ms
+  bytes sent                 603,689
+  device compute                 0.0 ms
+  serialization                  0.3 ms
+  transfer+remote+resp         175.2 ms
+    · RTT (measured)            24.3 ms
+    · remote deserial.           0.4 ms
+    · remote compute            53.3 ms
+    · actual transfer           97.2 ms  → effective bandwidth 49.7 Mb/s (target 50)
+  ────────────────────────────────────
+  measured end-to-end          175.5 ms
+  predicted (bench)            157.5 ms
+  error                       +11.5 %
+Q2JSON {"model": "mobilenet_v3_large", "split": "input", "layout": "NCHW", "bw_target": 50.0, "rtt_target_ms": 20.0, "threads": 4, "iters": 20, "bytes_measured": 603689, "bytes_predicted": 602112, "measured_ms": 175.5359, "predicted_ms": 157.4881, "error_pct": 11.46, "m_dev_ms": 0.0257, "m_ser_ms": 0.3354, "m_transfer_ms": 97.2212, "m_rtt_ms": 24.2518, "m_deser_ms": 0.4384, "m_remote_ms": 53.2635, "m_wire_ms": 175.1748, "eff_bw_mbps": 49.676, "p_dev_ms": 0, "p_transfer_ms": 96.3379, "p_rtt_ms": 20.0, "p_remote_ms": 41.1502, "stage_ms": {"features0_2": 0.336, "features2_4": 1.7244, "features4_7": 4.9045, "features7_13": 3.8287, "features13_17": 30.3058, "head": 0.0507}, "stage_spread_ms": {"features0_2": [0.336, 0.342, 0.3497], "features2_4": [1.7244, 1.7508, 2.5415], "features4_7": [4.9045, 5.1488, 5.3227], "features7_13": [3.8287, 4.0036, 4.074], "features13_17": [30.3058, 30.7457, 31.4268], "head": [0.0507, 0.0511, 0.0528]}, "numels": {"features0_2": 200704, "features2_4": 75264, "features4_7": 31360, "features7_13": 21952, "features13_17": 47040, "head": 1000}, "in_numel": 150528}

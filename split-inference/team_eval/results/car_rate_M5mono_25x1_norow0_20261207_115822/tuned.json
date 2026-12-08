@@ -1,0 +1,71 @@
+{
+ "mobilenet_v3_large": {
+  "car": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 4,
+     "train_mean_ms": 354.526
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.9
+     },
+     "probe_every": 4,
+     "train_mean_ms": 356.073
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 396.247
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 378.749
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 20,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 334.722
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 341.455
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.4,lag=2,theta=0.05,k_min=6",
+     "train_mean_ms": 370.513
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.85,ucb=0.015,lam=0.25,theta=0.08,g_rst=0.25,cp=0.4,k_min=6",
+     "train_mean_ms": 470.171
+    }
+   },
+   "test_traces": [
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv"
+   ],
+   "best_fixed_train": {
+    "20.0": "features4_7"
+   }
+  }
+ }
+}

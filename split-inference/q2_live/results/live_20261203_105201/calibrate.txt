@@ -1,0 +1,15 @@
+  [selftest] Pinning server and client to 4 threads each (cores 10). If the two processes fight over the same cores, a cost the prediction model lacks shows up as error.
+
+  Pacer calibration — effective bandwidth measured per target bandwidth
+      target   effective achieved
+           5         5.0     100%
+          10        10.0     100%
+          25        24.9     100%
+          50        49.8     100%
+         100        97.8      98%
+         250       236.3      95%
+
+  → reference value: the highest target the pacer tracked in this calibration is about 250 Mb/s.
+     This is a **reference value, not a guaranteed ceiling**. Calibration measures one payload
+     size with nothing else running; a real run shares the machine with whatever else is open.
+     The effective bandwidth is printed in the report of each run, so base your claims on that.

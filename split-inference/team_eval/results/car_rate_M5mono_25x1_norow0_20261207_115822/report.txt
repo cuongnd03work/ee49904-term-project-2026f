@@ -1,0 +1,39 @@
+=== all team policies · M5 profiles (monotonic) · 25x/1x · link=rate · RTT [20.0] · folds car · row0=dropped · timeout=off · switch_cost=0 ms · hyst=off · objective=mean ===
+
+######## mobilenet_v3_large · test=car (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=car · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           211.6   336.7    790.1     0.0    0.0  -111.7    -40.1   0.00   22.4      0 100.0     0     3.0
+  last                  Kyuhee              263.8   376.5   1053.3    52.1   24.6   -59.6    -25.3   0.57   22.5     24  71.4     1     2.8
+  exp_lat               Cuong               265.5   370.6   1053.3    53.9   25.4   -57.8    -24.8   0.66   21.8     50  60.7     0     3.0
+  exp_lat_cvar          Cuong               269.0   403.4   1053.3    57.4   27.1   -54.3    -23.8   0.60   21.3     60  48.2     0     3.0
+  ema                   Kyuhee              273.3   361.3   1053.3    61.6   29.1   -50.1    -22.6   0.66   21.2     19  71.0     1     3.0
+  hm                    Kyuhee              281.0   388.0   1053.3    69.4   32.8   -42.3    -20.4   0.72    8.0     60  48.3     0     6.0
+  robust_hm             Kyuhee              282.9   436.6   1053.3    71.3   33.7   -40.4    -19.9   0.66   11.3    106  47.2     0     3.6
+  adaptive_p1           Nghia               290.7   379.0   1053.3    79.0   37.4   -32.7    -17.7   0.69    4.5     13  49.8     0     9.3
+  best_fixed(hindsight) reference           323.3   340.6   1319.4   111.7   52.8     0.0     -8.5   1.14    0.1      0  38.7     0     0.1
+  ans_ns                Nghia               324.9   504.2   1053.3   113.3   53.5     1.6     -8.0   0.99    5.0     14  46.2     0    16.5
+  best_fixed(train)     reference           353.3   336.7    888.7   141.6   66.9    29.9      0.0   0.96    0.0      0  11.5     0     0.1
+  vanilla_ans           Nghia(baseline)     468.3  1053.3   2137.9   256.7  121.3   145.0     32.6   2.73    6.0     59  43.6     0    14.9
+  last+probe0           Kyuhee(ablation)    622.4  1053.3   1053.3   410.8  194.1   299.1     76.2   0.21   12.6      8  43.1     1     2.9
+
+  [mobilenet_v3_large · test=car · pooled over RTT [20.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 211.64 | 790.1 | +0.00% | +40.09% | +34.54% | 0.00% | 22.45 | 3.0 |
+  | best_fixed(hindsight) | Ref | 323.34 | 1319.4 | +52.78% | +8.47% | -0.00% | 1.14% | 0.12 | 0.0 |
+  | best_fixed(train) | Ref | 353.27 | 888.7 | +66.92% | -0.00% | -9.26% | 0.96% | 0.00 | 0.0 |
+  | last | Kyuhee | 263.78 | 1053.3 | +24.63% | +25.33% | +18.42% | 0.57% | 22.51 | 2.8 |
+  | exp_lat | Cuong | 265.49 | 1053.3 | +25.44% | +24.85% | +17.89% | 0.66% | 21.82 | 3.0 |
+  | exp_lat_cvar | Cuong | 269.05 | 1053.3 | +27.12% | +23.84% | +16.79% | 0.60% | 21.28 | 3.0 |
+  | ema | Kyuhee | 273.27 | 1053.3 | +29.12% | +22.65% | +15.48% | 0.66% | 21.19 | 3.0 |
+  | hm | Kyuhee | 281.05 | 1053.3 | +32.79% | +20.45% | +13.08% | 0.72% | 8.03 | 6.0 |
+  | robust_hm | Kyuhee | 282.92 | 1053.3 | +33.68% | +19.92% | +12.50% | 0.66% | 11.27 | 3.6 |
+  | adaptive_p1 | Nghia | 290.69 | 1053.3 | +37.35% | +17.72% | +10.10% | 0.69% | 4.50 | 9.3 |
+  | ans_ns | Nghia | 324.92 | 1053.3 | +53.52% | +8.03% | -0.49% | 0.99% | 5.00 | 16.5 |
+  | vanilla_ans | Nghia(baseline) | 468.32 | 2137.9 | +121.28% | -32.56% | -44.84% | 2.73% | 6.05 | 14.9 |
+  | last+probe0 | Kyuhee(ablation) | 622.39 | 1053.3 | +194.08% | -76.18% | -92.49% | 0.21% | 12.59 | 2.9 |
+
+  tuned: last={'params': {}, 'probe_every': 4, 'train_mean_ms': 354.526}; ema={'params': {'alpha': 0.9}, 'probe_every': 4, 'train_mean_ms': 356.073}; hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 396.247}; robust_hm={'params': {'k': 5}, 'probe_every': 1, 'train_mean_ms': 378.749}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 334.722}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 341.455}; adaptive_p1={'params': 'a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.4,lag=2,theta=0.05,k_min=6', 'train_mean_ms': 370.513}; ans_ns={'params': 'proxy=flops,gamma=0.85,ucb=0.015,lam=0.25,theta=0.08,g_rst=0.25,cp=0.4,k_min=6', 'train_mean_ms': 470.171}
+  fold time 64 s

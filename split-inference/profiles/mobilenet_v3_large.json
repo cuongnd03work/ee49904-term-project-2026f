@@ -1,0 +1,58 @@
+{
+  "model": "mobilenet_v3_large",
+  "layout": "NCHW",
+  "source": "reconstructed from eval_mobilenet_v3_large_20261120_180250_steps.csv (scenario 25x/40x)",
+  "splits": {
+    "input": {
+      "tx_bytes": 603823,
+      "dev_ms": 0.012749999999783768,
+      "ser_ms": 0.25120800000033583,
+      "deser_ms": 0.3009999999998847,
+      "remote_ms": 49.41150000000016
+    },
+    "features0_2": {
+      "tx_bytes": 804527,
+      "dev_ms": 0.45916699999981603,
+      "ser_ms": 0.29120899999934835,
+      "deser_ms": 0.37466599999991246,
+      "remote_ms": 55.70725000000021
+    },
+    "features2_4": {
+      "tx_bytes": 302767,
+      "dev_ms": 2.237625000000243,
+      "ser_ms": 0.14866699999949162,
+      "deser_ms": 0.19958399999975285,
+      "remote_ms": 40.92983299999986
+    },
+    "features4_7": {
+      "tx_bytes": 127151,
+      "dev_ms": 7.799332999999465,
+      "ser_ms": 0.12220899999881851,
+      "deser_ms": 0.2027919999996186,
+      "remote_ms": 33.84729100000072
+    },
+    "features7_13": {
+      "tx_bytes": 89519,
+      "dev_ms": 11.818165999999408,
+      "ser_ms": 0.11258400000002666,
+      "deser_ms": 0.15116700000028516,
+      "remote_ms": 30.33883299999829
+    },
+    "features13_17": {
+      "tx_bytes": 189871,
+      "dev_ms": 41.3964999999994,
+      "ser_ms": 0.1472079999995657,
+      "deser_ms": 0.20162500000076022,
+      "remote_ms": 0.21029200000022286
+    },
+    "all_local": {
+      "tx_bytes": 0,
+      "dev_ms": 42.60770800000025,
+      "ser_ms": 0.0,
+      "deser_ms": 0.0,
+      "remote_ms": 0.0
+    }
+  },
+  "created": "2026-11-26T13:21:56",
+  "machine": "arm64 macOS-26.6-arm64-arm-64bit"
+}
