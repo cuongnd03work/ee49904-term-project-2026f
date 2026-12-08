@@ -42,17 +42,22 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--repeats", type=int, default=20)      # kit default (split_bench.py / splitlib)
     ap.add_argument("--warmup", type=int, default=5)        # kit default
+    ap.add_argument("--layout", choices=["nchw", "nhwc"], default="nchw",
+                    help="memory layout: nchw (default) or nhwc (channels_last)")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
-    out_t, out_n = HERE / "profiles_monotonic", HERE / "profiles_monotonic_nghia"
+    cl = (a.layout == "nhwc")
+    suf = "_nhwc" if cl else ""
+    out_t, out_n = HERE / f"profiles_monotonic{suf}", HERE / f"profiles_monotonic{suf}_nghia"
     out_t.mkdir(exist_ok=True)
     out_n.mkdir(exist_ok=True)
 
     for model in a.models.split(","):
         team = json.loads((REPO / "profiles" / f"{model}.json").read_text())
-        names, mods = S.build_model(model)
+        names, mods = S.build_model(model, channels_last=cl)
         S.set_split_index(names)
-        stage_s, _shapes, numels, in_numel, spread = S.profile_stages(mods, repeats=a.repeats, warmup=a.warmup)
+        stage_s, _shapes, numels, in_numel, spread = S.profile_stages(
+            mods, repeats=a.repeats, warmup=a.warmup, channels_last=cl)
         st = [x * 1000.0 for x in stage_s]
         total = sum(st)
         cuts = S.split_points(names)
@@ -69,8 +74,8 @@ def main():
             t = team["splits"][c]
             splits[c] = {"tx_bytes": t["tx_bytes"], "dev_ms": dev, "remote_ms": rem,
                          "ser_ms": t["ser_ms"], "deser_ms": t["deser_ms"]}
-        meta = {"model": model, "layout": "nchw",
-                "source": f"splitlib.profile_stages (min of {a.repeats}, warmup {a.warmup}, threads {a.threads}); "
+        meta = {"model": model, "layout": a.layout,
+                "source": f"splitlib.profile_stages (min of {a.repeats}, warmup {a.warmup}, threads {a.threads}, layout {a.layout}); "
                           f"tx_bytes/ser/deser from profiles/{model}.json",
                 "stage_ms_min": dict(zip(names, [round(x, 4) for x in st])),
                 "stage_spread_ms_min_med_max": {n: [round(v * 1000, 4) for v in s] for n, s in zip(names, spread)},

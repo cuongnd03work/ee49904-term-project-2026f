@@ -1,0 +1,89 @@
+{
+ "model_name": "resnet18",
+ "channels_last": false,
+ "split_order": [
+  "input",
+  "stem",
+  "layer1",
+  "layer2",
+  "layer3",
+  "layer4",
+  "all_local"
+ ],
+ "metadata": {
+  "source": "splitlib.profile_stages (min of 20, warmup 5, threads 4, layout nhwc); tx_bytes/ser/deser from profiles/resnet18.json",
+  "created": "2026-12-08T19:21:45"
+ },
+ "entries": {
+  "input": {
+   "split_point": "input",
+   "raw_numel": 150528,
+   "raw_fp32_bytes": 602112,
+   "tx_bytes_fp32": 603813,
+   "dev_ms_1x": 0.0,
+   "remote_ms_1x": 5.291417999998771,
+   "ser_ms": 0.42408400000004676,
+   "deser_ms": 0.8882080000001125
+  },
+  "stem": {
+   "split_point": "stem",
+   "raw_numel": 200704,
+   "raw_fp32_bytes": 802816,
+   "tx_bytes_fp32": 804517,
+   "dev_ms_1x": 0.9055829999997655,
+   "remote_ms_1x": 4.385834999999005,
+   "ser_ms": 0.5414580000007163,
+   "deser_ms": 0.929542000000172
+  },
+  "layer1": {
+   "split_point": "layer1",
+   "raw_numel": 200704,
+   "raw_fp32_bytes": 802816,
+   "tx_bytes_fp32": 804517,
+   "dev_ms_1x": 1.9751249999995224,
+   "remote_ms_1x": 3.3162929999992485,
+   "ser_ms": 0.5598750000004316,
+   "deser_ms": 0.9868330000006864
+  },
+  "layer2": {
+   "split_point": "layer2",
+   "raw_numel": 100352,
+   "raw_fp32_bytes": 401408,
+   "tx_bytes_fp32": 403109,
+   "dev_ms_1x": 2.9012499999998553,
+   "remote_ms_1x": 2.3901679999989156,
+   "ser_ms": 0.35262499999966224,
+   "deser_ms": 0.3598330000000871
+  },
+  "layer3": {
+   "split_point": "layer3",
+   "raw_numel": 50176,
+   "raw_fp32_bytes": 200704,
+   "tx_bytes_fp32": 202405,
+   "dev_ms_1x": 3.851458999999835,
+   "remote_ms_1x": 1.439958999998936,
+   "ser_ms": 0.23425000000010243,
+   "deser_ms": 0.28458299999911674
+  },
+  "layer4": {
+   "split_point": "layer4",
+   "raw_numel": 25088,
+   "raw_fp32_bytes": 100352,
+   "tx_bytes_fp32": 102053,
+   "dev_ms_1x": 5.276083999999237,
+   "remote_ms_1x": 0.015333999999533887,
+   "ser_ms": 0.1621249999992358,
+   "deser_ms": 0.20670800000033296
+  },
+  "all_local": {
+   "split_point": "all_local",
+   "raw_numel": 0,
+   "raw_fp32_bytes": 0,
+   "tx_bytes_fp32": 0,
+   "dev_ms_1x": 5.291417999998771,
+   "remote_ms_1x": 0.0,
+   "ser_ms": 0.0,
+   "deser_ms": 0.0
+  }
+ }
+}

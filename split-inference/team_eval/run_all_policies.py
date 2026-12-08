@@ -92,7 +92,8 @@ HYST_FAMILIES = {f"{f}_hyst": [{"n_bins": b, "tail_weight": w, "theta": th} for 
                  for f, w in (("exp_lat", 0.0), ("exp_lat_cvar", 0.1))}
 PROFILE_SETS = {   # (Kyuhee/Cuong layout, Nghia layout)
     "team": (REPO / "profiles", HERE / "profiles_nghia_format"),                    # per-cut medians (live harness)
-    "monotonic": (HERE / "profiles_monotonic", HERE / "profiles_monotonic_nghia"),  # per-stage minima (kit splitlib)
+    "monotonic": (HERE / "profiles_monotonic", HERE / "profiles_monotonic_nghia"),  # per-stage minima (kit splitlib, NCHW)
+    "monotonic_nhwc": (HERE / "profiles_monotonic_nhwc", HERE / "profiles_monotonic_nhwc_nghia"),  # per-stage minima (NHWC)
 }
 PROF = {"set": "team"}
 
@@ -510,7 +511,8 @@ def main():
     TIMEOUT["local_finish"] = a.timeout_local_finish
     SWITCH["ms"] = a.switch_cost
     owners_tag = "" if set(owners) == {"kyuhee", "cuong", "nghia"} else "_" + "-".join(owners)
-    a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5{'mono' if a.profile_set == 'monotonic' else ''}_{a.ds:g}x{a.ts:g}"
+    prof_tag = {"team": "", "monotonic": "mono", "monotonic_nhwc": "mononhwc"}[a.profile_set]
+    a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5{prof_tag}_{a.ds:g}x{a.ts:g}"
                                         + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + ("_hyst" if a.hyst else "") + ("_objcomp" if a.objective == "composite" else "") + owners_tag + time.strftime("_%Y%m%d_%H%M%S"))
     a.out.mkdir(parents=True, exist_ok=True)
     rows, lines = [], []

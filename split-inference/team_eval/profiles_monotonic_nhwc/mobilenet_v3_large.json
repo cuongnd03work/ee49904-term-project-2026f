@@ -1,0 +1,98 @@
+{
+ "model": "mobilenet_v3_large",
+ "layout": "nhwc",
+ "source": "splitlib.profile_stages (min of 20, warmup 5, threads 4, layout nhwc); tx_bytes/ser/deser from profiles/mobilenet_v3_large.json",
+ "stage_ms_min": {
+  "features0_2": 2.4608,
+  "features2_4": 7.9615,
+  "features4_7": 10.4427,
+  "features7_13": 31.424,
+  "features13_17": 37.6091,
+  "head": 0.0453
+ },
+ "stage_spread_ms_min_med_max": {
+  "features0_2": [
+   2.4608,
+   2.6619,
+   3.0205
+  ],
+  "features2_4": [
+   7.9615,
+   8.1687,
+   11.6609
+  ],
+  "features4_7": [
+   10.4427,
+   11.0704,
+   33.6691
+  ],
+  "features7_13": [
+   31.424,
+   32.1723,
+   44.3154
+  ],
+  "features13_17": [
+   37.6091,
+   38.9276,
+   41.4375
+  ],
+  "head": [
+   0.0453,
+   0.0526,
+   0.0627
+  ]
+ },
+ "created": "2026-12-08T19:21:45",
+ "machine": "arm64 macOS-27.2.1-arm64-arm-64bit, torch 2.8.0",
+ "splits": {
+  "input": {
+   "tx_bytes": 603823,
+   "dev_ms": 0.0,
+   "remote_ms": 89.94345800000025,
+   "ser_ms": 0.25120800000033583,
+   "deser_ms": 0.3009999999998847
+  },
+  "features0_2": {
+   "tx_bytes": 804527,
+   "dev_ms": 2.460791999999934,
+   "remote_ms": 87.48266600000031,
+   "ser_ms": 0.29120899999934835,
+   "deser_ms": 0.37466599999991246
+  },
+  "features2_4": {
+   "tx_bytes": 302767,
+   "dev_ms": 10.422291999999889,
+   "remote_ms": 79.52116600000036,
+   "ser_ms": 0.14866699999949162,
+   "deser_ms": 0.19958399999975285
+  },
+  "features4_7": {
+   "tx_bytes": 127151,
+   "dev_ms": 20.86499999999991,
+   "remote_ms": 69.07845800000032,
+   "ser_ms": 0.12220899999881851,
+   "deser_ms": 0.2027919999996186
+  },
+  "features7_13": {
+   "tx_bytes": 89519,
+   "dev_ms": 52.28900000000025,
+   "remote_ms": 37.654458,
+   "ser_ms": 0.11258400000002666,
+   "deser_ms": 0.15116700000028516
+  },
+  "features13_17": {
+   "tx_bytes": 189871,
+   "dev_ms": 89.89812500000016,
+   "remote_ms": 0.04533300000009177,
+   "ser_ms": 0.1472079999995657,
+   "deser_ms": 0.20162500000076022
+  },
+  "all_local": {
+   "tx_bytes": 0,
+   "dev_ms": 89.94345800000025,
+   "remote_ms": 0.0,
+   "ser_ms": 0.0,
+   "deser_ms": 0.0
+  }
+ }
+}

@@ -1,0 +1,583 @@
+=== all team policies · M5 profiles (monotonic_nhwc) · 25x/40x · link=rate · RTT [5.0, 20.0, 50.0] · folds all · row0=dropped · timeout=off · switch_cost=0 ms · hyst=off · objective=mean ===
+
+######## mobilenet_v3_large · test=bicycle (2 traces) · train 38 traces
+
+  [mobilenet_v3_large · test=bicycle · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           277.4   733.9   2248.6     0.0    0.0  -275.2    -61.3   0.00    8.3      0 100.0     0     2.7
+  exp_lat               Cuong               397.3  1355.8   2248.6   119.9   43.2  -155.3    -44.6   0.76   24.1     30  56.6     0     2.7
+  exp_lat_cvar          Cuong               453.3  1518.8   2248.6   175.9   63.4   -99.3    -36.7   0.67   30.6     38  39.4     1     2.7
+  exp_tmo               Cuong               495.3  1352.8   2248.6   217.9   78.5   -57.3    -30.9   0.67   36.8     30  35.4     0     0.3
+  best_fixed(hindsight) reference           552.6   742.1  10700.8   275.2   99.2     0.0    -22.9   1.35    0.1      0  30.3     0     0.1
+  best_fixed(train)     reference           716.6   733.9  10700.8   439.2  158.3   164.0     -0.0   1.26    0.0      0  21.2     0     0.1
+
+  [mobilenet_v3_large · test=bicycle · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           292.2   748.9   2248.6     0.0    0.0  -275.4    -60.1   0.00    8.3      0 100.0     0     3.2
+  exp_lat               Cuong               411.9  1370.8   2248.6   119.7   41.0  -155.7    -43.7   0.76   24.1     30  56.6     0     3.2
+  exp_lat_cvar          Cuong               467.9  1533.8   2248.6   175.7   60.1   -99.7    -36.1   0.67   30.6     38  39.4     1     3.2
+  exp_tmo               Cuong               509.9  1367.8   2248.6   217.7   74.5   -57.7    -30.3   0.67   36.8     30  35.4     0     0.3
+  best_fixed(hindsight) reference           567.6   757.1  10715.8   275.4   94.2     0.0    -22.4   1.35    0.1      0  30.3     0     0.1
+  best_fixed(train)     reference           731.6   748.9  10715.8   439.4  150.4   164.0     -0.0   1.26    0.0      0  21.2     0     0.1
+
+  [mobilenet_v3_large · test=bicycle · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           321.8   778.9   2248.6     0.0    0.0  -275.8    -57.7   0.00    8.3      0 100.0     0     2.5
+  exp_lat               Cuong               441.2  1400.8   2248.6   119.3   37.1  -156.5    -42.1   0.76   24.1     30  56.6     0     3.0
+  exp_lat_cvar          Cuong               496.9  1563.8   2248.6   175.1   54.4  -100.7    -34.8   0.67   30.6     38  39.4     1     2.6
+  exp_tmo               Cuong               539.2  1397.8   2248.6   217.3   67.5   -58.5    -29.2   0.67   36.8     30  35.4     0     0.3
+  best_fixed(hindsight) reference           597.6   787.1  10745.8   275.8   85.7     0.0    -21.5   1.35    0.1      0  30.3     0     0.1
+  best_fixed(train)     reference           761.6   778.9  10745.8   439.8  136.7   164.0     -0.0   1.26    0.0      0  21.2     0     0.1
+
+  [mobilenet_v3_large · test=bicycle · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 297.14 | 2248.6 | +0.00% | +59.66% | +48.11% | 0.00% | 8.34 | 3.0 |
+  | best_fixed(hindsight) | Ref | 572.61 | 10700.8 | +92.70% | +22.27% | +0.00% | 1.35% | 0.14 | 0.0 |
+  | best_fixed(train) | Ref | 736.62 | 10700.8 | +147.90% | +0.00% | -28.64% | 1.26% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 416.79 | 2248.6 | +40.26% | +43.42% | +27.21% | 0.76% | 24.15 | 3.1 |
+  | exp_lat_cvar | Cuong | 472.70 | 2248.6 | +59.08% | +35.83% | +17.45% | 0.67% | 30.64 | 2.8 |
+  | exp_tmo | Cuong | 514.79 | 2248.6 | +73.25% | +30.11% | +10.10% | 0.67% | 36.87 | 0.3 |
+
+  tuned: exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 446.7}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 471.473}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 510.525}
+  fold time 13 s
+
+######## mobilenet_v3_large · test=bus (11 traces) · train 29 traces
+
+  [mobilenet_v3_large · test=bus · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           232.0   547.9   1222.3     0.0    0.0  -219.0    -64.5   0.00    7.5      0 100.0     0     3.0
+  exp_lat               Cuong               352.4   674.0   2248.6   120.4   51.9   -98.6    -46.0   0.67   21.6     58  42.5     1     3.2
+  exp_lat_cvar          Cuong               368.8   723.5   2248.6   136.8   59.0   -82.2    -43.5   0.53   23.1     82  38.8     1     3.2
+  exp_tmo               Cuong               427.6   676.3   2248.6   195.6   84.3   -23.3    -34.5   0.63   29.8     58  36.9     1     0.3
+  best_fixed(hindsight) reference           451.0   629.7   2100.9   219.0   94.4     0.0    -31.0   0.98    0.1      0  30.9     0     0.1
+  best_fixed(train)     reference           653.1   646.3   1222.3   421.1  181.5   202.1     -0.0   0.85    0.0      0  19.3     0     0.1
+
+  [mobilenet_v3_large · test=bus · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           246.9   562.9   1237.3     0.0    0.0  -219.1    -63.1   0.00    7.5      0 100.0     0     3.0
+  exp_lat               Cuong               367.2   689.0   2248.6   120.4   48.8   -98.7    -45.0   0.67   21.6     58  42.5     1     3.1
+  exp_lat_cvar          Cuong               383.5   738.5   2248.6   136.7   55.4   -82.4    -42.6   0.53   23.1     82  38.8     1     2.7
+  exp_tmo               Cuong               442.5   691.3   2248.6   195.6   79.2   -23.5    -33.8   0.63   29.8     58  36.9     1     0.3
+  best_fixed(hindsight) reference           466.0   644.7   2115.9   219.1   88.8     0.0    -30.3   0.98    0.1      0  30.9     0     0.1
+  best_fixed(train)     reference           668.1   661.3   1237.3   421.2  170.6   202.1     -0.0   0.85    0.0      0  19.3     0     0.1
+
+  [mobilenet_v3_large · test=bus · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           276.6   592.9   1267.3     0.0    0.0  -219.4    -60.4   0.00    7.5      0 100.0     0     3.0
+  exp_lat               Cuong               396.9   719.0   2248.6   120.3   43.5   -99.1    -43.1   0.67   21.6     58  42.5     1     3.1
+  exp_lat_cvar          Cuong               413.0   768.5   2248.6   136.4   49.3   -82.9    -40.8   0.53   23.1     82  38.8     1     2.7
+  exp_tmo               Cuong               472.1   721.3   2248.6   195.5   70.7   -23.9    -32.4   0.63   29.8     58  36.9     1     0.2
+  best_fixed(hindsight) reference           496.0   674.7   2145.9   219.4   79.3     0.0    -29.0   0.98    0.1      0  30.9     0     0.1
+  best_fixed(train)     reference           698.1   691.3   1267.3   421.5  152.4   202.1     -0.0   0.85    0.0      0  19.3     0     0.1
+
+  [mobilenet_v3_large · test=bus · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 251.82 | 1242.4 | -0.00% | +62.59% | +46.53% | 0.00% | 7.49 | 3.0 |
+  | best_fixed(hindsight) | Ref | 470.97 | 2171.8 | +87.03% | +30.03% | -0.00% | 0.98% | 0.13 | 0.0 |
+  | best_fixed(train) | Ref | 673.11 | 1242.4 | +167.30% | +0.00% | -42.92% | 0.85% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 372.18 | 2248.6 | +47.80% | +44.71% | +20.97% | 0.67% | 21.64 | 3.1 |
+  | exp_lat_cvar | Cuong | 388.44 | 2248.6 | +54.25% | +42.29% | +17.52% | 0.53% | 23.10 | 3.1 |
+  | exp_tmo | Cuong | 447.40 | 2248.6 | +77.67% | +33.53% | +5.00% | 0.63% | 29.81 | 0.3 |
+
+  tuned: exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 469.048}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 495.498}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 522.951}
+  fold time 11 s
+
+######## mobilenet_v3_large · test=car (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=car · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           212.6   489.9   1182.2     0.0    0.0  -226.5    -67.1   0.00    4.7      0 100.0     0     3.1
+  exp_lat               Cuong               314.0   633.6   2248.6   101.4   47.7  -125.1    -51.5   0.63   14.1     36  48.1     1     3.1
+  exp_lat_cvar          Cuong               331.1   653.5   2248.6   118.5   55.8  -108.0    -48.8   0.54   19.9     50  42.9     1     3.2
+  exp_tmo               Cuong               368.3   647.1   2248.6   155.7   73.2   -70.8    -43.1   0.54   28.4     36  45.5     1     0.3
+  best_fixed(hindsight) reference           439.1   594.5   2146.5   226.5  106.5     0.0    -32.1   0.96    0.1      0  34.0     0     0.1
+  best_fixed(train)     reference           646.8   630.2   1182.2   434.1  204.2   207.7      0.0   0.78    0.0      0  18.6     0     0.1
+
+  [mobilenet_v3_large · test=car · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           227.5   504.9   1197.2     0.0    0.0  -226.6    -65.6   0.00    4.7      0 100.0     0     3.0
+  exp_lat               Cuong               328.8   648.6   2248.6   101.3   44.5  -125.3    -50.3   0.63   14.1     36  48.1     1     3.2
+  exp_lat_cvar          Cuong               345.9   668.5   2248.6   118.4   52.1  -108.2    -47.7   0.54   19.9     50  42.9     1     3.0
+  exp_tmo               Cuong               383.2   662.1   2248.6   155.7   68.4   -70.9    -42.1   0.54   28.4     36  45.5     1     0.3
+  best_fixed(hindsight) reference           454.1   609.5   2161.5   226.6   99.6     0.0    -31.4   0.96    0.1      0  34.0     0     0.1
+  best_fixed(train)     reference           661.8   645.2   1197.2   434.3  190.9   207.7      0.0   0.78    0.0      0  18.6     0     0.1
+
+  [mobilenet_v3_large · test=car · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           257.3   534.9   1227.2     0.0    0.0  -226.8    -62.8   0.00    4.7      0 100.0     0     3.0
+  exp_lat               Cuong               358.5   678.6   2248.6   101.2   39.4  -125.6    -48.2   0.63   14.1     36  48.1     1     3.1
+  exp_lat_cvar          Cuong               375.5   698.5   2248.6   118.2   46.0  -108.6    -45.7   0.54   19.9     50  42.9     1     3.0
+  exp_tmo               Cuong               412.8   692.1   2248.6   155.6   60.5   -71.3    -40.3   0.54   28.4     36  45.5     1     0.2
+  best_fixed(hindsight) reference           484.1   639.5   2191.5   226.8   88.2     0.0    -30.0   0.96    0.1      0  34.0     0     0.1
+  best_fixed(train)     reference           691.8   675.2   1227.2   434.5  168.9   207.7      0.0   0.78    0.0      0  18.6     0     0.1
+
+  [mobilenet_v3_large · test=car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 232.45 | 1201.2 | +0.00% | +65.14% | +49.37% | 0.00% | 4.70 | 3.0 |
+  | best_fixed(hindsight) | Ref | 459.09 | 2161.5 | +97.50% | +31.15% | +0.00% | 0.96% | 0.12 | 0.0 |
+  | best_fixed(train) | Ref | 666.75 | 1201.2 | +186.84% | -0.00% | -45.23% | 0.78% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 333.75 | 2248.6 | +43.58% | +49.94% | +27.30% | 0.63% | 14.16 | 3.1 |
+  | exp_lat_cvar | Cuong | 350.84 | 2248.6 | +50.93% | +47.38% | +23.58% | 0.54% | 19.89 | 3.1 |
+  | exp_tmo | Cuong | 388.10 | 2248.6 | +66.96% | +41.79% | +15.46% | 0.54% | 28.43 | 0.3 |
+
+  tuned: exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 469.223}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 485.11}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 522.278}
+  fold time 12 s
+
+######## mobilenet_v3_large · test=foot (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=foot · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           276.8   762.2   2248.6     0.0    0.0  -270.2    -61.6   0.00    9.0      0 100.0     0     3.0
+  exp_lat               Cuong               424.7  1340.7   2248.6   148.0   53.5  -122.2    -41.1   0.94   22.7     76  42.8     1     3.0
+  exp_lat_cvar          Cuong               477.9  1722.9   2248.6   201.1   72.7   -69.1    -33.8   0.79   29.0    137  37.5     0     2.7
+  exp_tmo               Cuong               489.9  1339.2   2248.6   213.1   77.0   -57.1    -32.1   0.79   32.1     76  40.5     1     0.3
+  best_fixed(hindsight) reference           547.0   767.2  10700.8   270.2   97.6     0.0    -24.2   1.44    0.1      0  28.3     0     0.1
+  best_fixed(train)     reference           721.6   762.2  10700.8   444.9  160.7   174.6      0.0   1.41    0.0      0  22.7     0     0.1
+
+  [mobilenet_v3_large · test=foot · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           291.5   777.2   2248.6     0.0    0.0  -270.4    -60.4   0.00    9.0      0 100.0     0     3.0
+  exp_lat               Cuong               439.4  1355.7   2248.6   147.8   50.7  -122.6    -40.4   0.94   22.7     76  42.8     1     3.0
+  exp_lat_cvar          Cuong               492.3  1737.9   2248.6   200.7   68.9   -69.7    -33.2   0.79   29.0    137  37.5     0     3.0
+  exp_tmo               Cuong               504.6  1354.2   2248.6   213.0   73.1   -57.4    -31.5   0.79   32.1     76  40.5     1     0.3
+  best_fixed(hindsight) reference           562.0   782.2  10715.8   270.4   92.8     0.0    -23.7   1.44    0.1      0  28.3     0     0.1
+  best_fixed(train)     reference           736.6   777.2  10715.8   445.1  152.7   174.6      0.0   1.41    0.0      0  22.7     0     0.1
+
+  [mobilenet_v3_large · test=foot · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           321.1   807.2   2248.6     0.0    0.0  -270.9    -58.1   0.00    9.0      0 100.0     0     3.1
+  exp_lat               Cuong               468.7  1385.7   2248.6   147.6   46.0  -123.3    -38.9   0.94   22.7     76  42.8     1     3.1
+  exp_lat_cvar          Cuong               521.1  1767.9   2248.6   200.0   62.3   -70.9    -32.0   0.82   29.0    137  37.5     0     2.7
+  exp_tmo               Cuong               533.9  1384.2   2248.6   212.8   66.3   -58.1    -30.4   0.79   32.1     76  40.5     1     0.3
+  best_fixed(hindsight) reference           592.0   812.2  10745.8   270.9   84.3     0.0    -22.8   1.44    0.1      0  28.3     0     0.1
+  best_fixed(train)     reference           766.6   807.2  10745.8   445.5  138.7   174.6      0.0   1.41    0.0      0  22.7     0     0.1
+
+  [mobilenet_v3_large · test=foot · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 296.48 | 2248.6 | +0.00% | +60.02% | +47.71% | 0.00% | 8.97 | 3.0 |
+  | best_fixed(hindsight) | Ref | 566.98 | 10700.8 | +91.24% | +23.55% | +0.00% | 1.44% | 0.12 | 0.0 |
+  | best_fixed(train) | Ref | 741.63 | 10700.8 | +150.15% | -0.00% | -30.80% | 1.41% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 444.28 | 2248.6 | +49.86% | +40.09% | +21.64% | 0.94% | 22.68 | 3.1 |
+  | exp_lat_cvar | Cuong | 497.09 | 2248.6 | +67.67% | +32.97% | +12.33% | 0.80% | 29.01 | 2.8 |
+  | exp_tmo | Cuong | 509.46 | 2248.6 | +71.84% | +31.31% | +10.15% | 0.79% | 32.15 | 0.3 |
+
+  tuned: exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 443.129}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 469.823}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 494.261}
+  fold time 12 s
+
+######## mobilenet_v3_large · test=train (3 traces) · train 37 traces
+
+  [mobilenet_v3_large · test=train · RTT 5 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           413.9  2248.6   2248.6     0.0    0.0  -672.0    -74.0   0.00   18.6      0 100.0     0     2.7
+  exp_lat               Cuong               715.8  2248.6   8475.0   301.9   72.9  -370.1    -55.1   2.94   44.1     88  50.5     0     2.9
+  exp_lat_cvar          Cuong               729.2  2248.6   8475.0   315.3   76.2  -356.8    -54.3   2.87   42.5     88  43.8     0     2.8
+  exp_tmo               Cuong               768.9  2248.6   8475.0   354.9   85.8  -317.1    -51.8   2.87   42.9     88  42.8     0     0.3
+  best_fixed(hindsight) reference          1086.0  3676.0  10700.8   672.0  162.4     0.0    -31.9   5.68    0.0      0  22.3     0     0.1
+  best_fixed(train)     reference          1594.8  7762.1  24489.3  1180.9  285.3   508.9      0.0   6.47    0.0      0  32.5     0     0.1
+
+  [mobilenet_v3_large · test=train · RTT 20 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           428.1  2248.6   2248.6     0.0    0.0  -672.9    -73.4   0.00   18.6      0 100.0     0     2.7
+  exp_lat               Cuong               729.9  2248.6   8490.0   301.9   70.5  -371.0    -54.7   2.94   44.1     88  50.5     0     2.7
+  exp_lat_cvar          Cuong               743.3  2248.6   8490.0   315.3   73.7  -357.6    -53.8   2.87   42.5     88  43.8     0     2.7
+  exp_tmo               Cuong               783.0  2248.6   8490.0   354.9   82.9  -318.0    -51.4   2.87   42.9     88  42.8     0     0.3
+  best_fixed(hindsight) reference          1101.0  3691.0  10715.8   672.9  157.2     0.0    -31.6   5.68    0.0      0  22.3     0     0.1
+  best_fixed(train)     reference          1609.8  7777.1  24504.3  1181.8  276.1   508.9      0.0   6.47    0.0      0  32.5     0     0.1
+
+  [mobilenet_v3_large · test=train · RTT 50 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           456.4  2248.6   2248.6     0.0    0.0  -674.6    -72.2   0.00   18.6      0 100.0     0     2.7
+  exp_lat               Cuong               758.2  2248.6   8520.0   301.9   66.1  -372.7    -53.8   2.94   44.1     88  50.5     0     3.1
+  exp_lat_cvar          Cuong               771.6  2248.6   8520.0   315.2   69.1  -359.3    -52.9   2.87   42.5     88  43.8     0     2.6
+  exp_tmo               Cuong               811.3  2248.6   8520.0   354.9   77.8  -319.7    -50.5   2.87   42.9     88  42.8     0     0.3
+  best_fixed(hindsight) reference          1131.0  3721.0  10745.8   674.6  147.8     0.0    -31.0   5.68    0.0      0  22.3     0     0.1
+  best_fixed(train)     reference          1639.8  7807.1  24534.3  1183.5  259.3   508.9      0.0   6.47    0.0      0  32.5     0     0.1
+
+  [mobilenet_v3_large · test=train · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 432.79 | 2248.6 | -0.00% | +73.20% | +60.87% | 0.00% | 18.66 | 2.7 |
+  | best_fixed(hindsight) | Ref | 1105.95 | 10745.8 | +155.54% | +31.51% | -0.00% | 5.68% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 1614.85 | 24534.3 | +273.13% | -0.00% | -46.01% | 6.47% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 734.66 | 8490.0 | +69.75% | +54.51% | +33.57% | 2.94% | 44.13 | 3.0 |
+  | exp_lat_cvar | Cuong | 748.05 | 8490.0 | +72.84% | +53.68% | +32.36% | 2.87% | 42.50 | 2.8 |
+  | exp_tmo | Cuong | 787.71 | 8490.0 | +82.01% | +51.22% | +28.78% | 2.87% | 42.89 | 0.3 |
+
+  tuned: exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 420.901}; exp_lat_cvar={'params': {'n_bins': 30, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 438.591}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 480.614}
+  fold time 13 s
+
+######## mobilenet_v3_large · test=tram (8 traces) · train 32 traces
+
+  [mobilenet_v3_large · test=tram · RTT 5 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           314.0   801.3   2248.6     0.0    0.0  -365.3    -60.6   0.00   13.3      0 100.0     0     3.0
+  exp_lat               Cuong               534.8  2100.9   8475.0   220.9   70.3  -144.4    -32.8   1.51   19.9    118  40.0     0     3.3
+  exp_lat_cvar          Cuong               539.2  1915.8   8475.0   225.3   71.8  -140.0    -32.3   1.45   26.6    118  36.7     0     3.1
+  exp_tmo               Cuong               566.0  1915.8   8475.0   252.1   80.3  -113.3    -28.9   1.45   29.6    118  36.9     0     0.3
+  best_fixed(hindsight) reference           679.3   854.0  10700.8   365.3  116.4     0.0    -14.7   2.55    0.1      0  32.5     0     0.1
+  best_fixed(train)     reference           796.1   801.3  10700.8   482.1  153.6   116.8      0.0   2.35    0.0      0  25.1     0     0.1
+
+  [mobilenet_v3_large · test=tram · RTT 20 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           328.6   816.3   2248.6     0.0    0.0  -365.7    -59.5   0.00   13.3      0 100.0     0     3.0
+  exp_lat               Cuong               549.3  2115.9   8490.0   220.7   67.2  -145.0    -32.3   1.51   19.9    118  40.0     0     2.8
+  exp_lat_cvar          Cuong               553.7  1930.8   8490.0   225.1   68.5  -140.6    -31.7   1.45   26.6    118  36.7     0     3.2
+  exp_tmo               Cuong               580.5  1930.8   8490.0   251.9   76.7  -113.8    -28.4   1.45   29.6    118  36.9     0     0.3
+  best_fixed(hindsight) reference           694.3   869.0  10715.8   365.7  111.3     0.0    -14.4   2.55    0.1      0  32.5     0     0.1
+  best_fixed(train)     reference           811.1   816.3  10715.8   482.5  146.8   116.8      0.0   2.35    0.0      0  25.1     0     0.1
+
+  [mobilenet_v3_large · test=tram · RTT 50 ms · best_fixed(train)=features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           357.9   846.3   2248.6     0.0    0.0  -366.4    -57.4   0.00   13.3      0 100.0     0     3.0
+  exp_lat               Cuong               578.3  2145.9   8520.0   220.4   61.6  -146.0    -31.2   1.51   19.9    118  40.0     0     3.1
+  exp_lat_cvar          Cuong               582.7  1960.8   8520.0   224.8   62.8  -141.6    -30.7   1.45   26.6    118  36.7     0     3.1
+  exp_tmo               Cuong               609.5  1960.8   8520.0   251.6   70.3  -114.8    -27.5   1.45   29.6    118  36.9     0     0.3
+  best_fixed(hindsight) reference           724.3   899.0  10745.8   366.4  102.4     0.0    -13.9   2.55    0.1      0  32.5     0     0.1
+  best_fixed(train)     reference           841.1   846.3  10745.8   483.2  135.0   116.8      0.0   2.35    0.0      0  25.1     0     0.1
+
+  [mobilenet_v3_large · test=tram · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 333.49 | 2248.6 | -0.00% | +59.13% | +52.31% | 0.00% | 13.30 | 3.0 |
+  | best_fixed(hindsight) | Ref | 699.27 | 10715.8 | +109.69% | +14.31% | +0.00% | 2.55% | 0.14 | 0.0 |
+  | best_fixed(train) | Ref | 816.06 | 10715.8 | +144.70% | -0.00% | -16.70% | 2.35% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 554.15 | 8475.0 | +66.17% | +32.09% | +20.75% | 1.51% | 19.90 | 3.2 |
+  | exp_lat_cvar | Cuong | 558.53 | 8475.0 | +67.48% | +31.56% | +20.13% | 1.45% | 26.57 | 3.2 |
+  | exp_tmo | Cuong | 585.33 | 8475.0 | +75.52% | +28.27% | +16.29% | 1.45% | 29.64 | 0.3 |
+
+  tuned: exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 418.575}; exp_lat_cvar={'params': {'n_bins': 30, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 444.18}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 485.468}
+  fold time 12 s
+
+######## mobilenet_v3_large · ALL FOLDS (6 folds, 40 test traces, each tested once)
+
+  [mobilenet_v3_large · all 6 folds · RTT 5 ms · best_fixed(train)=bicycle:features4_7, bus:features4_7, car:features4_7, foot:features4_7, train:features2_4, tram:features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           271.1   726.8   2248.6     0.0    0.0  -300.4    -65.1   0.00    9.4      0 100.0     0     3.0
+  exp_lat               Cuong               427.8  1343.5   2543.3   156.8   57.8  -143.6    -44.9   1.07   22.2    406  44.6     0     3.1
+  exp_lat_cvar          Cuong               451.4  1411.2   2248.6   180.3   66.5  -120.1    -41.9   0.97   26.4    513  39.3     0     3.1
+  exp_tmo               Cuong               488.4  1339.4   2248.6   217.4   80.2   -83.0    -37.1   0.99   31.6    406  39.3     0     0.3
+  best_fixed(hindsight) reference           571.4   736.2  10700.8   300.4  110.8     0.0    -26.4   1.79    0.1      0  29.7     0     0.1
+  best_fixed(train)     reference           776.6   728.3  10700.8   505.6  186.5   205.2      0.0   1.73    0.0      0  23.7     0     0.1
+
+  [mobilenet_v3_large · all 6 folds · RTT 20 ms · best_fixed(train)=bicycle:features4_7, bus:features4_7, car:features4_7, foot:features4_7, train:features2_4, tram:features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           285.8   741.8   2248.6     0.0    0.0  -300.6    -63.9   0.00    9.4      0 100.0     0     3.0
+  exp_lat               Cuong               442.5  1358.5   2558.3   156.7   54.8  -144.0    -44.1   1.07   22.2    406  44.6     0     3.1
+  exp_lat_cvar          Cuong               465.9  1426.2   2248.6   180.1   63.0  -120.5    -41.1   0.97   26.4    513  39.3     0     3.1
+  exp_tmo               Cuong               503.1  1354.4   2248.6   217.3   76.0   -83.3    -36.4   0.99   31.6    406  39.3     0     0.3
+  best_fixed(hindsight) reference           586.4   751.2  10715.8   300.6  105.2     0.0    -25.9   1.79    0.1      0  29.7     0     0.1
+  best_fixed(train)     reference           791.6   743.3  10715.8   505.8  177.0   205.2      0.0   1.73    0.0      0  23.7     0     0.1
+
+  [mobilenet_v3_large · all 6 folds · RTT 50 ms · best_fixed(train)=bicycle:features4_7, bus:features4_7, car:features4_7, foot:features4_7, train:features2_4, tram:features4_7]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           315.3   771.8   2248.6     0.0    0.0  -301.1    -61.6   0.00    9.4      0 100.0     0     3.0
+  exp_lat               Cuong               471.8  1388.5   2588.3   156.5   49.6  -144.6    -42.6   1.07   22.2    406  44.6     0     3.1
+  exp_lat_cvar          Cuong               495.1  1456.2   2248.6   179.8   57.0  -121.3    -39.7   0.97   26.4    513  39.3     0     3.0
+  exp_tmo               Cuong               532.4  1384.4   2248.6   217.1   68.9   -84.0    -35.2   0.99   31.6    406  39.3     0     0.3
+  best_fixed(hindsight) reference           616.4   781.2  10745.8   301.1   95.5     0.0    -25.0   1.79    0.1      0  29.7     0     0.1
+  best_fixed(train)     reference           821.6   773.3  10745.8   506.3  160.6   205.2      0.0   1.73    0.0      0  23.7     0     0.1
+
+  [mobilenet_v3_large · all 6 folds · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 290.72 | 2248.6 | -0.00% | +63.50% | +50.84% | 0.00% | 9.38 | 3.0 |
+  | best_fixed(hindsight) | Ref | 591.43 | 10700.8 | +103.43% | +25.76% | -0.00% | 1.79% | 0.13 | 0.0 |
+  | best_fixed(train) | Ref | 796.61 | 10715.8 | +174.01% | -0.00% | -34.69% | 1.73% | 0.01 | 0.0 |
+  | exp_lat | Cuong | 447.37 | 2588.3 | +53.88% | +43.84% | +24.36% | 1.07% | 22.20 | 3.1 |
+  | exp_lat_cvar | Cuong | 470.80 | 2248.6 | +61.94% | +40.90% | +20.40% | 0.97% | 26.44 | 3.1 |
+  | exp_tmo | Cuong | 507.99 | 2248.6 | +74.73% | +36.23% | +14.11% | 0.99% | 31.55 | 0.3 |
+
+######## resnet18 · test=bicycle (2 traces) · train 38 traces
+
+  [resnet18 · test=bicycle · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           126.0   132.3    132.3     0.0    0.0    -6.2     -4.7   0.00   20.5      0 100.0     0     3.0
+  exp_lat               Cuong               132.3   132.3    132.3     6.2    5.0     0.0     -0.0   0.00    0.0      0  49.6     0     2.5
+  best_fixed(train)     reference           132.3   132.3    132.3     6.2    5.0     0.0     -0.0   0.00    0.0      0  49.6     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     6.2    5.0     0.0     -0.0   0.00    0.0      0  49.6     0     2.5
+  best_fixed(hindsight) reference           132.3   132.3    132.3     6.2    5.0     0.0     -0.0   0.00    0.0      0  49.6     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     6.2    5.0     0.0     -0.0   0.00    0.0      0  49.6     0     0.2
+
+  [resnet18 · test=bicycle · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           129.2   132.3    132.3     0.0    0.0    -3.1     -2.3   0.00   15.4      0 100.0     0     3.2
+  exp_lat               Cuong               132.3   132.3    132.3     3.1    2.4     0.0     -0.0   0.00    0.0      0  49.5     0     3.1
+  best_fixed(train)     reference           132.3   132.3    132.3     3.1    2.4     0.0     -0.0   0.00    0.0      0  49.5     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     3.1    2.4     0.0     -0.0   0.00    0.0      0  49.5     0     2.5
+  best_fixed(hindsight) reference           132.3   132.3    132.3     3.1    2.4     0.0     -0.0   0.00    0.0      0  49.5     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     3.1    2.4     0.0     -0.0   0.00    0.0      0  49.5     0     0.1
+
+  [resnet18 · test=bicycle · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.2   132.3    132.3     0.0    0.0    -0.1     -0.1   0.00    3.9      0 100.0     0     3.0
+  exp_lat               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     2.5
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.2
+
+  [resnet18 · test=bicycle · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 129.14 | 132.3 | -0.00% | +2.38% | +2.38% | 0.00% | 13.31 | 3.1 |
+  | best_fixed(hindsight) | Ref | 132.28 | 132.3 | +2.43% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +2.43% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +2.43% | +0.00% | +0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +2.43% | +0.00% | +0.00% | 0.00% | 0.00 | 2.5 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +2.43% | +0.00% | +0.00% | 0.00% | 0.00 | 0.2 |
+
+  tuned: exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 132.285}
+  fold time 13 s
+
+######## resnet18 · test=bus (11 traces) · train 29 traces
+
+  [resnet18 · test=bus · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           123.4   132.3    132.3     0.0    0.0    -7.5     -6.7   0.00   19.6      0 100.0     0     3.0
+  best_fixed(hindsight) reference           130.9   132.3    157.4     7.5    6.1     0.0     -1.0   1.69    0.0      0  50.0     0     0.1
+  exp_lat               Cuong               132.3   132.3    132.3     8.8    7.2     1.4     -0.0   0.00    0.0      0  49.9     0     2.9
+  best_fixed(train)     reference           132.3   132.3    132.3     8.8    7.2     1.4     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     8.8    7.2     1.4     -0.0   0.00    0.0      0  49.9     0     2.7
+  exp_tmo               Cuong               132.3   132.3    132.3     8.8    7.2     1.4     -0.0   0.00    0.0      0  49.9     0     0.2
+
+  [resnet18 · test=bus · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           127.3   132.3    132.3     0.0    0.0    -4.5     -3.8   0.00   16.1      0 100.0     0     3.0
+  best_fixed(hindsight) reference           131.7   132.3    172.4     4.5    3.5     0.0     -0.4   2.38    0.0      0  50.1     0     0.1
+  exp_lat               Cuong               132.3   132.3    132.3     5.0    3.9     0.5     -0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     5.0    3.9     0.5     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     5.0    3.9     0.5     -0.0   0.00    0.0      0  50.0     0     2.9
+  exp_tmo               Cuong               132.3   132.3    132.3     5.0    3.9     0.5     -0.0   0.00    0.0      0  50.0     0     0.2
+
+  [resnet18 · test=bus · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           131.5   132.3    132.3     0.0    0.0    -0.8     -0.6   0.00    6.7      0 100.0     0     2.9
+  exp_lat               Cuong               132.3   132.3    132.3     0.8    0.6     0.0     -0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     0.8    0.6     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.8    0.6     0.0     -0.0   0.00    0.0      0  49.9     0     2.9
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.8    0.6     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.8    0.6     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+
+  [resnet18 · test=bus · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 127.41 | 132.3 | -0.00% | +3.68% | +3.22% | 0.00% | 14.14 | 3.0 |
+  | best_fixed(hindsight) | Ref | 131.65 | 146.0 | +3.33% | +0.48% | +0.00% | 1.36% | 0.03 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +3.82% | +0.00% | -0.48% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +3.82% | +0.00% | -0.48% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +3.82% | +0.00% | -0.48% | 0.00% | 0.00 | 2.9 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +3.82% | +0.00% | -0.48% | 0.00% | 0.00 | 0.2 |
+
+  tuned: exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 132.285}
+  fold time 11 s
+
+######## resnet18 · test=car (8 traces) · train 32 traces
+
+  [resnet18 · test=car · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           122.0   132.3    132.3     0.0    0.0   -10.3     -7.8   0.00   20.5      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3    10.3    8.4     0.0     -0.0   0.00    0.0      0  49.9     0     3.1
+  best_fixed(train)     reference           132.3   132.3    132.3    10.3    8.4     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3    10.3    8.4     0.0     -0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(hindsight) reference           132.3   132.3    132.3    10.3    8.4     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3    10.3    8.4     0.0     -0.0   0.00    0.0      0  49.9     0     0.2
+
+  [resnet18 · test=car · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           126.7   132.3    132.3     0.0    0.0    -5.6     -4.2   0.00   18.4      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3     5.6    4.4     0.0     -0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     5.6    4.4     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     5.6    4.4     0.0     -0.0   0.00    0.0      0  49.9     0     2.9
+  best_fixed(hindsight) reference           132.3   132.3    132.3     5.6    4.4     0.0     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     5.6    4.4     0.0     -0.0   0.00    0.0      0  49.9     0     0.2
+
+  [resnet18 · test=car · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           131.9   132.3    132.3     0.0    0.0    -0.4     -0.3   0.00    4.6      0 100.0     0     3.0
+  exp_lat               Cuong               132.3   132.3    132.3     0.4    0.3     0.0     -0.0   0.00    0.0      0  50.0     0     2.5
+  best_fixed(train)     reference           132.3   132.3    132.3     0.4    0.3     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.4    0.3     0.0     -0.0   0.00    0.0      0  50.0     0     3.1
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.4    0.3     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.4    0.3     0.0     -0.0   0.00    0.0      0  50.0     0     0.2
+
+  [resnet18 · test=car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 126.86 | 132.3 | +0.00% | +4.10% | +4.10% | 0.00% | 14.51 | 3.1 |
+  | best_fixed(hindsight) | Ref | 132.28 | 132.3 | +4.28% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +4.28% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +4.28% | +0.00% | +0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +4.28% | +0.00% | +0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +4.28% | +0.00% | +0.00% | 0.00% | 0.00 | 0.2 |
+
+  tuned: exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 132.285}
+  fold time 12 s
+
+######## resnet18 · test=foot (8 traces) · train 32 traces
+
+  [resnet18 · test=foot · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           125.0   132.3    132.3     0.0    0.0    -7.3     -5.5   0.00   21.9      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3     7.3    5.8     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     7.3    5.8     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     7.3    5.8     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(hindsight) reference           132.3   132.3    132.3     7.3    5.8     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     7.3    5.8     0.0     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · test=foot · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           128.6   132.3    132.3     0.0    0.0    -3.7     -2.8   0.00   18.1      0 100.0     0     3.0
+  exp_lat               Cuong               132.3   132.3    132.3     3.7    2.9     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     3.7    2.9     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     3.7    2.9     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(hindsight) reference           132.3   132.3    132.3     3.7    2.9     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     3.7    2.9     0.0     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · test=foot · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.2   132.3    132.3     0.0    0.0    -0.1     -0.1   0.00    2.9      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  49.0     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  49.0     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  49.0     0     3.1
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  49.0     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  49.0     0     0.2
+
+  [resnet18 · test=foot · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 128.60 | 132.3 | -0.00% | +2.78% | +2.78% | 0.00% | 14.32 | 3.0 |
+  | best_fixed(hindsight) | Ref | 132.28 | 132.3 | +2.86% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +2.86% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +2.86% | +0.00% | +0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +2.86% | +0.00% | +0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +2.86% | +0.00% | +0.00% | 0.00% | 0.00 | 0.2 |
+
+  tuned: exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 132.285}
+  fold time 12 s
+
+######## resnet18 · test=train (3 traces) · train 37 traces
+
+  [resnet18 · test=train · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           129.0   132.3    132.3     0.0    0.0    -3.3     -2.5   0.00   15.2      0 100.0     0     2.9
+  exp_lat               Cuong               132.3   132.3    132.3     3.3    2.6     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     3.3    2.6     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     3.3    2.6     0.0     -0.0   0.00    0.0      0  49.8     0     2.9
+  best_fixed(hindsight) reference           132.3   132.3    132.3     3.3    2.6     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     3.3    2.6     0.0     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · test=train · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           130.8   132.3    132.3     0.0    0.0    -1.5     -1.2   0.00    9.9      0 100.0     0     3.0
+  exp_lat               Cuong               132.3   132.3    132.3     1.5    1.2     0.0     -0.0   0.00    0.0      0  49.7     0     2.8
+  best_fixed(train)     reference           132.3   132.3    132.3     1.5    1.2     0.0     -0.0   0.00    0.0      0  49.7     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     1.5    1.2     0.0     -0.0   0.00    0.0      0  49.7     0     2.8
+  best_fixed(hindsight) reference           132.3   132.3    132.3     1.5    1.2     0.0     -0.0   0.00    0.0      0  49.7     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     1.5    1.2     0.0     -0.0   0.00    0.0      0  49.7     0     0.2
+
+  [resnet18 · test=train · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.2   132.3    132.3     0.0    0.0    -0.1     -0.1   0.00    2.5      0 100.0     0     2.8
+  exp_lat               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     2.8
+  best_fixed(train)     reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     2.7
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.2
+
+  [resnet18 · test=train · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 130.65 | 132.3 | +0.00% | +1.24% | +1.24% | 0.00% | 9.19 | 2.9 |
+  | best_fixed(hindsight) | Ref | 132.28 | 132.3 | +1.25% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +1.25% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +1.25% | +0.00% | +0.00% | 0.00% | 0.00 | 2.8 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +1.25% | +0.00% | +0.00% | 0.00% | 0.00 | 2.8 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +1.25% | +0.00% | +0.00% | 0.00% | 0.00 | 0.2 |
+
+  tuned: exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 132.285}
+  fold time 13 s
+
+######## resnet18 · test=tram (8 traces) · train 32 traces
+
+  [resnet18 · test=tram · RTT 5 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           124.0   132.3    132.3     0.0    0.0    -8.3     -6.3   0.00   20.6      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3     8.3    6.7     0.0     -0.0   0.00    0.0      0  49.8     0     2.5
+  best_fixed(train)     reference           132.3   132.3    132.3     8.3    6.7     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     8.3    6.7     0.0     -0.0   0.00    0.0      0  49.8     0     2.9
+  best_fixed(hindsight) reference           132.3   132.3    132.3     8.3    6.7     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     8.3    6.7     0.0     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · test=tram · RTT 20 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           128.1   132.3    132.3     0.0    0.0    -4.2     -3.2   0.00   18.2      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3     4.2    3.3     0.0     -0.0   0.00    0.0      0  49.8     0     2.5
+  best_fixed(train)     reference           132.3   132.3    132.3     4.2    3.3     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     4.2    3.3     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(hindsight) reference           132.3   132.3    132.3     4.2    3.3     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     4.2    3.3     0.0     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · test=tram · RTT 50 ms · best_fixed(train)=all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.2   132.3    132.3     0.0    0.0    -0.1     -0.1   0.00    3.3      0 100.0     0     3.1
+  exp_lat               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     3.0
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.1    0.1     0.0     -0.0   0.00    0.0      0  50.0     0     0.2
+
+  [resnet18 · test=tram · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 128.08 | 132.3 | -0.00% | +3.18% | +3.18% | 0.00% | 14.02 | 3.1 |
+  | best_fixed(hindsight) | Ref | 132.28 | 132.3 | +3.28% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +3.28% | +0.00% | +0.00% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +3.28% | +0.00% | +0.00% | 0.00% | 0.00 | 2.9 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +3.28% | +0.00% | +0.00% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +3.28% | +0.00% | +0.00% | 0.00% | 0.00 | 0.2 |
+
+  tuned: exp_lat={'params': {'n_bins': 10, 'tail_weight': 0.0}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 0, 'train_mean_ms': 132.285}; exp_tmo={'params': {'n_bins': 10, 'tail_weight': 0.05}, 'probe_every': 0, 'train_mean_ms': 132.285}
+  fold time 12 s
+
+######## resnet18 · ALL FOLDS (6 folds, 40 test traces, each tested once)
+
+  [resnet18 · all 6 folds · RTT 5 ms · best_fixed(train)=bicycle:all_local, bus:all_local, car:all_local, foot:all_local, train:all_local, tram:all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           124.2   132.3    132.3     0.0    0.0    -7.7     -6.1   0.00   20.1      0 100.0     0     3.0
+  best_fixed(hindsight) reference           131.9   132.3    132.3     7.7    6.2     0.0     -0.3   0.48    0.0      0  49.9     0     0.1
+  exp_lat               Cuong               132.3   132.3    132.3     8.1    6.5     0.4     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     8.1    6.5     0.4     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     8.1    6.5     0.4     -0.0   0.00    0.0      0  49.8     0     3.0
+  exp_tmo               Cuong               132.3   132.3    132.3     8.1    6.5     0.4     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · all 6 folds · RTT 20 ms · best_fixed(train)=bicycle:all_local, bus:all_local, car:all_local, foot:all_local, train:all_local, tram:all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           128.0   132.3    132.3     0.0    0.0    -4.1     -3.2   0.00   16.8      0 100.0     0     3.1
+  best_fixed(hindsight) reference           132.1   132.3    132.3     4.1    3.2     0.0     -0.1   0.67    0.0      0  49.9     0     0.1
+  exp_lat               Cuong               132.3   132.3    132.3     4.3    3.4     0.2     -0.0   0.00    0.0      0  49.9     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     4.3    3.4     0.2     -0.0   0.00    0.0      0  49.9     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     4.3    3.4     0.2     -0.0   0.00    0.0      0  49.9     0     3.0
+  exp_tmo               Cuong               132.3   132.3    132.3     4.3    3.4     0.2     -0.0   0.00    0.0      0  49.9     0     0.2
+
+  [resnet18 · all 6 folds · RTT 50 ms · best_fixed(train)=bicycle:all_local, bus:all_local, car:all_local, foot:all_local, train:all_local, tram:all_local]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           132.0   132.3    132.3     0.0    0.0    -0.3     -0.3   0.00    4.4      0 100.0     0     3.0
+  exp_lat               Cuong               132.3   132.3    132.3     0.3    0.2     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(train)     reference           132.3   132.3    132.3     0.3    0.2     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_lat_cvar          Cuong               132.3   132.3    132.3     0.3    0.2     0.0     -0.0   0.00    0.0      0  49.8     0     3.0
+  best_fixed(hindsight) reference           132.3   132.3    132.3     0.3    0.2     0.0     -0.0   0.00    0.0      0  49.8     0     0.1
+  exp_tmo               Cuong               132.3   132.3    132.3     0.3    0.2     0.0     -0.0   0.00    0.0      0  49.8     0     0.2
+
+  [resnet18 · all 6 folds · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 128.05 | 132.3 | -0.00% | +3.20% | +3.07% | 0.00% | 13.75 | 3.0 |
+  | best_fixed(hindsight) | Ref | 132.11 | 132.3 | +3.16% | +0.14% | +0.00% | 0.38% | 0.01 | 0.0 |
+  | best_fixed(train) | Ref | 132.28 | 132.3 | +3.30% | +0.00% | -0.14% | 0.00% | 0.00 | 0.0 |
+  | exp_lat | Cuong | 132.28 | 132.3 | +3.30% | +0.00% | -0.14% | 0.00% | 0.00 | 3.0 |
+  | exp_lat_cvar | Cuong | 132.28 | 132.3 | +3.30% | +0.00% | -0.14% | 0.00% | 0.00 | 3.0 |
+  | exp_tmo | Cuong | 132.28 | 132.3 | +3.30% | +0.00% | -0.14% | 0.00% | 0.00 | 0.2 |
