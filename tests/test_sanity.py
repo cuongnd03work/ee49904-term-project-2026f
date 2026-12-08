@@ -29,21 +29,24 @@ from src.policies.cuong_policies import (  # noqa: E402
 
 
 class TestProfilesAndData(unittest.TestCase):
-    def test_frozen_nchw_profiles_are_monotonic_and_additive(self) -> None:
-        for model in ("mobilenet_v3_large", "resnet18"):
-            doc = load_profile(ROOT / "profiles", "nchw", model)
-            splits = doc["splits"]
-            total = splits[ALL_LOCAL]["dev_ms"]
-            prev_dev = -1.0
-            for name, entry in splits.items():
-                self.assertGreaterEqual(entry["dev_ms"], prev_dev - 1e-9, f"{model}:{name} not monotonic")
-                self.assertAlmostEqual(
-                    entry["dev_ms"] + entry["remote_ms"],
-                    total,
-                    places=5,
-                    msg=f"{model}:{name} dev+remote != all_local",
-                )
-                prev_dev = entry["dev_ms"]
+    def test_frozen_nchw_and_nhwc_profiles_are_monotonic_and_additive(self) -> None:
+        for layout in ("nchw", "nhwc"):
+            for model in ("mobilenet_v3_large", "resnet18"):
+                doc = load_profile(ROOT / "profiles", layout, model)
+                splits = doc["splits"]
+                total = splits[ALL_LOCAL]["dev_ms"]
+                prev_dev = -1.0
+                for name, entry in splits.items():
+                    self.assertGreaterEqual(
+                        entry["dev_ms"], prev_dev - 1e-9, f"{layout}/{model}:{name} not monotonic"
+                    )
+                    self.assertAlmostEqual(
+                        entry["dev_ms"] + entry["remote_ms"],
+                        total,
+                        places=5,
+                        msg=f"{layout}/{model}:{name} dev+remote != all_local",
+                    )
+                    prev_dev = entry["dev_ms"]
 
     def test_belgian_traces_count_and_no_row0(self) -> None:
         raw = load_belgian_traces(ROOT / "data" / "traces", drop_row0=False)
