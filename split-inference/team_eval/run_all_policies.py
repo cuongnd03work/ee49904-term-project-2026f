@@ -421,6 +421,10 @@ def main():
     ap.add_argument("--split-7030", default=None, metavar="SEEDS",
                     help="instead of leave-one-mode-out: per seed (e.g. 0,1,2,3,4), a trace-level random split stratified "
                          "by mobility mode, round(0.3 n) test traces per mode (at least 1), the rest train")
+    ap.add_argument("--lomo-7030", default=None, metavar="SEEDS",
+                    help="leave-one-mode-out + 70/30: per seed, hold out the same round(0.3 n) traces per mode as "
+                         "--split-7030 (at least 1). Fold (seed, f): test = every trace of mode f + the held-out 30%% of "
+                         "the other 5 modes; train = the other 70%% of the other 5 modes")
     ap.add_argument("--objective", choices=["mean", "composite"], default="mean",
                     help="tuning objective for EVERY policy: mean = pooled mean ms; composite = Nghia's "
                          "rel_regret + 0.5 x miss_rate + 0.1 x switch_rate, averaged over (trace, RTT) episodes")
@@ -443,7 +447,26 @@ def main():
         with a.test_trace.open() as f:
             stress = {a.test_trace.name: [float(r["bw_mbps"]) for r in csv.DictReader(f)]}
         a.folds = "stress"
-    split_test = {}
+    split_test, lomo_part = {}, {}
+
+    def held_out_30(seed):
+        import random
+        rng, test_names = random.Random(int(seed)), []
+        for mode in sorted({k.split("_")[1] for k in traces}):
+            names = sorted(k for k in traces if k.split("_")[1] == mode)
+            rng.shuffle(names)
+            test_names += names[:max(1, round(0.3 * len(names)))]
+        return sorted(test_names)
+
+    if a.lomo_7030:
+        for seed in a.lomo_7030.split(","):
+            h = held_out_30(seed)
+            for mode in sorted({k.split("_")[1] for k in traces}):
+                unseen = sorted(k for k in traces if k.split("_")[1] == mode)
+                seen30 = [k for k in h if k.split("_")[1] != mode]
+                split_test[f"seed{seed}_{mode}"] = sorted(unseen + seen30)
+                lomo_part[f"seed{seed}_{mode}"] = {"unseen_mode": unseen, "seen_mode_30": seen30}
+        a.folds = "lomo7030_" + a.lomo_7030.replace(",", "")
     if a.split_7030:
         import random
         for seed in a.split_7030.split(","):
@@ -471,6 +494,12 @@ def main():
     modes = sorted({k.split("_")[1] for k in traces})
     folds = modes if a.folds == "all" else (list(split_test) if split_test else a.folds.split(","))
     tuned_log = {}
+    if lomo_part:
+        for fold in folds:
+            u, s30 = lomo_part[fold]["unseen_mode"], lomo_part[fold]["seen_mode_30"]
+            n_train = len(traces) - len(u) - len(s30)
+            log(f"  split {fold}: test {len(u) + len(s30)} = unseen mode {len(u)} + seen-mode 30% {len(s30)} "
+                f"({', '.join(k.replace('report_', '').replace('.csv', '') for k in s30)}); train {n_train}")
 
     def emit(model, label, groups, t_local, ft_desc, tuned):
         mean = lambda xs: sum(xs) / len(xs)
@@ -529,6 +558,16 @@ def main():
     for model in a.models.split(","):
         profile = json.loads((PROFILE_SETS[PROF["set"]][0] / f"{model}.json").read_text())["splits"]
         merged, ft_all = {}, {}
+        part_merged = {"unseen_mode": {}, "seen_mode_30": {}}
+        seed_merged = {}
+
+        def add_into(dst, groups):
+            for key, g in groups.items():
+                m = dst.setdefault(key, {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [], "dns": [], "probes": 0})
+                for k in ("lat", "olat", "hlat", "cuts", "pairs", "dns"):
+                    m[k] += g[k]
+                m["probes"] += g["probes"]
+
         for fold in folds:
             if stress:
                 train, test = traces, stress
@@ -541,23 +580,42 @@ def main():
             t0 = time.time()
             log(f"\n######## {model} · test={fold} ({len(test)} traces) · train {len(train)} traces")
             scs, cu_states, tuned, fixed_train = tune_fold(model, profile, train, rtts, a.ds, a.ts, a.link, a.workers)
-            groups = evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, a.link)
             t_local = scs[rtts[0]].latency(ALL_LOCAL, 1.0)
+            if lomo_part:
+                groups = {}
+                for part in ("unseen_mode", "seen_mode_30"):
+                    pt = {k: test[k] for k in lomo_part[fold][part]}
+                    pg = evaluate(model, profile, pt, scs, cu_states, tuned, fixed_train, a.link)
+                    add_into(groups, pg)
+                    add_into(part_merged[part], pg)
+                add_into(seed_merged.setdefault(fold.split("_")[0], {}), groups)
+            else:
+                groups = evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, a.link)
             emit(model, f"test={fold}", groups, t_local, lambda r: fixed_train[r], tuned)
             tuned_clean = {k: {kk: vv for kk, vv in v.items() if kk != "cfg"} for k, v in tuned.items()}
             tuned_log.setdefault(model, {})[fold] = {"tuned": tuned_clean, "test_traces": sorted(test),
+                                                     "train_traces": sorted(train),
+                                                     **({"test_parts": lomo_part[fold]} if lomo_part else {}),
                                                      "best_fixed_train": {str(r): c for r, c in fixed_train.items()}}
             log(f"\n  tuned: " + "; ".join(f"{k}={v}" for k, v in tuned_clean.items()))
             log(f"  fold time {time.time() - t0:.0f} s")
-            for key, g in groups.items():
-                m = merged.setdefault(key, {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [], "dns": [], "probes": 0})
-                for k in ("lat", "olat", "hlat", "cuts", "pairs", "dns"):
-                    m[k] += g[k]
-                m["probes"] += g["probes"]
+            add_into(merged, groups)
             for r, c in fixed_train.items():
                 ft_all.setdefault(r, []).append(f"{fold}:{c}")
         if len(folds) > 1:
-            if split_test:
+            if lomo_part:
+                ft = lambda r: f"{len(folds)} per-fold choices"
+                for sd, g in seed_merged.items():
+                    log(f"\n######## {model} · {sd}: all 6 modes (each test set = unseen mode + seen-mode 30%)")
+                    emit(model, f"{sd} all modes", g, t_local, ft, {})
+                log(f"\n######## {model} · ALL FOLDS · unseen-mode part only (every trace of the held-out mode; "
+                    f"each trace once per seed)")
+                emit(model, "all folds · unseen mode", part_merged["unseen_mode"], t_local, ft, {})
+                log(f"\n######## {model} · ALL FOLDS · seen-mode 30% part only (held-out traces of modes that "
+                    f"were tuned on; each held-out trace is tested in 5 folds per seed)")
+                emit(model, "all folds · seen-mode 30%", part_merged["seen_mode_30"], t_local, ft, {})
+                log(f"\n######## {model} · ALL FOLDS ({len(folds)} folds = seeds x modes; both parts)")
+            elif split_test:
                 n_tr = sum(len(v) for v in split_test.values())
                 log(f"\n######## {model} · ALL FOLDS ({len(folds)} seeds of a 70/30 split, {n_tr} test traces in total; "
                     f"a trace can be tested under several seeds)")

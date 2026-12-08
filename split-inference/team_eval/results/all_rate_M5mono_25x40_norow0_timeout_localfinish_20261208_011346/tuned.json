@@ -1,0 +1,1242 @@
+{
+ "mobilenet_v3_large": {
+  "bicycle": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 246.962
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 3,
+     "train_mean_ms": 245.572
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 253.725
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 280.136
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 252.728
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 267.406
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 252.667
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 275.902
+    }
+   },
+   "test_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv"
+   ],
+   "train_traces": [
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  },
+  "bus": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 258.262
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 3,
+     "train_mean_ms": 257.683
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 267.264
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 292.197
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 261.637
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 284.687
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.85,lam=30.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 262.093
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.002,lam=0.05,theta=0.05,g_rst=0.25,cp=0.5,k_min=4",
+     "train_mean_ms": 288.391
+    }
+   },
+   "test_traces": [
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  },
+  "car": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 257.017
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 3,
+     "train_mean_ms": 254.78
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 264.27
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 292.578
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 261.863
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 278.221
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 263.222
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 288.041
+    }
+   },
+   "test_traces": [
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  },
+  "foot": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 246.342
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 2,
+     "train_mean_ms": 244.355
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 252.84
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 279.621
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 250.502
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 15,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 263.767
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 250.176
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 275.05
+    }
+   },
+   "test_traces": [
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  },
+  "train": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 235.742
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 2,
+     "train_mean_ms": 234.019
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 239.699
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 265.215
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 240.386
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 20,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 251.658
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=80.0,cp=0.65,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 240.863
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 264.019
+    }
+   },
+   "test_traces": [
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  },
+  "tram": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 1,
+     "train_mean_ms": 238.312
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.7
+     },
+     "probe_every": 3,
+     "train_mean_ms": 236.212
+    },
+    "hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 244.26
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 1,
+     "train_mean_ms": 269.631
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 30,
+      "tail_weight": 0.0
+     },
+     "probe_every": 1,
+     "train_mean_ms": 243.556
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 20,
+      "tail_weight": 0.1
+     },
+     "probe_every": 1,
+     "train_mean_ms": 256.385
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.85,lam=80.0,cp=0.5,lag=2,theta=0.05,k_min=4",
+     "train_mean_ms": 241.441
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.015,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=4",
+     "train_mean_ms": 264.933
+    }
+   },
+   "test_traces": [
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "features2_4",
+    "20.0": "features2_4",
+    "50.0": "features2_4"
+   }
+  }
+ },
+ "resnet18": {
+  "bicycle": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 93,
+     "train_mean_ms": 138.795
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.4
+     },
+     "probe_every": 53,
+     "train_mean_ms": 139.149
+    },
+    "hm": {
+     "params": {
+      "k": 20
+     },
+     "probe_every": 119,
+     "train_mean_ms": 138.862
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 230,
+     "train_mean_ms": 138.65
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=30.0,cp=0.4,lag=2,theta=0.05,k_min=8",
+     "train_mean_ms": 142.236
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.85,ucb=0.005,lam=0.05,theta=0.05,g_rst=0.15,cp=0.4,k_min=8",
+     "train_mean_ms": 143.471
+    }
+   },
+   "test_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv"
+   ],
+   "train_traces": [
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  },
+  "bus": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 59,
+     "train_mean_ms": 139.444
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.3
+     },
+     "probe_every": 59,
+     "train_mean_ms": 139.37
+    },
+    "hm": {
+     "params": {
+      "k": 20
+     },
+     "probe_every": 226,
+     "train_mean_ms": 138.612
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 230,
+     "train_mean_ms": 138.668
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.85,lam=50.0,cp=0.4,lag=1,theta=0.12,k_min=8",
+     "train_mean_ms": 142.553
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.85,ucb=0.005,lam=0.05,theta=0.12,g_rst=0.15,cp=0.4,k_min=8",
+     "train_mean_ms": 144.153
+    }
+   },
+   "test_traces": [
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  },
+  "car": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 58,
+     "train_mean_ms": 139.334
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.4
+     },
+     "probe_every": 58,
+     "train_mean_ms": 139.223
+    },
+    "hm": {
+     "params": {
+      "k": 20
+     },
+     "probe_every": 226,
+     "train_mean_ms": 138.634
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 230,
+     "train_mean_ms": 138.645
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=30.0,cp=0.4,lag=2,theta=0.05,k_min=8",
+     "train_mean_ms": 142.675
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.85,ucb=0.005,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=8",
+     "train_mean_ms": 144.145
+    }
+   },
+   "test_traces": [
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  },
+  "foot": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 93,
+     "train_mean_ms": 138.74
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.5
+     },
+     "probe_every": 58,
+     "train_mean_ms": 139.091
+    },
+    "hm": {
+     "params": {
+      "k": 20
+     },
+     "probe_every": 119,
+     "train_mean_ms": 138.838
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 117,
+     "train_mean_ms": 138.914
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=30.0,cp=0.4,lag=2,theta=0.05,k_min=8",
+     "train_mean_ms": 142.199
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.002,lam=0.05,theta=0.05,g_rst=0.25,cp=0.4,k_min=8",
+     "train_mean_ms": 143.17
+    }
+   },
+   "test_traces": [
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  },
+  "train": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 59,
+     "train_mean_ms": 139.184
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.4
+     },
+     "probe_every": 53,
+     "train_mean_ms": 139.104
+    },
+    "hm": {
+     "params": {
+      "k": 20
+     },
+     "probe_every": 119,
+     "train_mean_ms": 138.835
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 230,
+     "train_mean_ms": 138.632
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.85,lam=50.0,cp=0.4,lag=1,theta=0.12,k_min=8",
+     "train_mean_ms": 142.078
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.002,lam=0.05,theta=0.05,g_rst=0.25,cp=0.4,k_min=8",
+     "train_mean_ms": 143.172
+    }
+   },
+   "test_traces": [
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  },
+  "tram": {
+   "tuned": {
+    "last": {
+     "params": {},
+     "probe_every": 93,
+     "train_mean_ms": 138.723
+    },
+    "ema": {
+     "params": {
+      "alpha": 0.5
+     },
+     "probe_every": 58,
+     "train_mean_ms": 139.053
+    },
+    "hm": {
+     "params": {
+      "k": 20
+     },
+     "probe_every": 119,
+     "train_mean_ms": 138.807
+    },
+    "robust_hm": {
+     "params": {
+      "k": 5
+     },
+     "probe_every": 230,
+     "train_mean_ms": 138.632
+    },
+    "exp_lat": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.0
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "exp_lat_cvar": {
+     "params": {
+      "n_bins": 10,
+      "tail_weight": 0.1
+     },
+     "probe_every": 0,
+     "train_mean_ms": 138.271
+    },
+    "adaptive_p1": {
+     "params": "a_lo=0.35,a_hi=0.95,lam=30.0,cp=0.4,lag=2,theta=0.05,k_min=8",
+     "train_mean_ms": 142.149
+    },
+    "ans_ns": {
+     "params": "proxy=flops,gamma=0.92,ucb=0.002,lam=0.05,theta=0.05,g_rst=0.4,cp=0.4,k_min=8",
+     "train_mean_ms": 143.017
+    }
+   },
+   "test_traces": [
+    "report_tram_0001.csv",
+    "report_tram_0002.csv",
+    "report_tram_0003.csv",
+    "report_tram_0004.csv",
+    "report_tram_0005.csv",
+    "report_tram_0006.csv",
+    "report_tram_0007.csv",
+    "report_tram_0008.csv"
+   ],
+   "train_traces": [
+    "report_bicycle_0001.csv",
+    "report_bicycle_0002.csv",
+    "report_bus_0001.csv",
+    "report_bus_0002.csv",
+    "report_bus_0003.csv",
+    "report_bus_0004.csv",
+    "report_bus_0005.csv",
+    "report_bus_0006.csv",
+    "report_bus_0007.csv",
+    "report_bus_0008.csv",
+    "report_bus_0009.csv",
+    "report_bus_0010.csv",
+    "report_bus_0011.csv",
+    "report_car_0001.csv",
+    "report_car_0002.csv",
+    "report_car_0003.csv",
+    "report_car_0004.csv",
+    "report_car_0005.csv",
+    "report_car_0006.csv",
+    "report_car_0007.csv",
+    "report_car_0008.csv",
+    "report_foot_0001.csv",
+    "report_foot_0002.csv",
+    "report_foot_0003.csv",
+    "report_foot_0004.csv",
+    "report_foot_0005.csv",
+    "report_foot_0006.csv",
+    "report_foot_0007.csv",
+    "report_foot_0008.csv",
+    "report_train_0001.csv",
+    "report_train_0002.csv",
+    "report_train_0003.csv"
+   ],
+   "best_fixed_train": {
+    "5.0": "all_local",
+    "20.0": "all_local",
+    "50.0": "all_local"
+   }
+  }
+ }
+}

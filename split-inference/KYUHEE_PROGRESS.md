@@ -1,4 +1,4 @@
-# Kyuhee: progress summary (as of 2026-12-07)
+# Kyuhee: progress summary (as of 2026-12-08)
 
 This is the entry point to what I ran on `kyuhee/adaptive-policy`. Every number below comes from a
 results folder in this branch. The detailed docs it links to have the full tables and exact commands.
@@ -13,6 +13,7 @@ results folder in this branch. The detailed docs it links to have the full table
 | Hysteresis variants of Cuong's policies | section 4.3 below | `team_eval/results/all_*_hyst_*` |
 | Policies on the live harness (plan item, workshop demo) | [`live_policy/README.md`](live_policy/README.md) | `live_policy/results/` |
 | Acceptance clauses 1–5, stress trace, 70/30 split | [`team_eval/ACCEPTANCE_CLAUSES.md`](team_eval/ACCEPTANCE_CLAUSES.md) | `team_eval/results/{stress,7030}_*` |
+| Leave-one-mode-out + 70/30 split (team split from 12/8) | [`team_eval/ACCEPTANCE_CLAUSES.md`](team_eval/ACCEPTANCE_CLAUSES.md), "Leave-one-mode-out + 70/30" | `team_eval/results/lomo7030_*`, `team_eval/results/all_*_20261208_011346` |
 | Reproducibility check of Cuong's and Nghia's runs | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | |
 | Q1 regime boundaries + Q2 item 4 | [`q1_regimes/README.md`](q1_regimes/README.md) | `q1_regimes/results/` |
 | My first Extension A write-up (my 4 estimators only) | [`EXTENSION_A_KYUHEE.md`](EXTENSION_A_KYUHEE.md) | `results/policy_eval_*` |
@@ -60,6 +61,11 @@ the team profile. Use it with `run_all_policies.py --profile-set monotonic`.
 - resnet18 changes a lot. The team profile's remote times are about 4x the stage minima (22.1 vs
   5.6 ms for `input`). Q2 found the same pattern: compute inside the live request loop runs slower
   than the back-to-back stage profile (section 5).
+- **Profile files replaced on 12/8.** The `Experiment` merge brought Cuong's rebuild of this profile
+  (same script, created 2026-12-07T21:36:17). mobilenet `all_local` is now 40.753 ms (1018.8 ms at
+  25x), `features4_7` 7.043 / 33.711; resnet18 `all_local` 5.531, `input` remote 5.531, `layer4`
+  5.515 / 0.015. The table above and every run before 12/8 used the 12/2 version. Only the
+  leave-one-mode-out + 70/30 runs of 12/8 use the new files.
 
 ## 3. Extension A: results (all 6 folds, 40 traces, 53,988 requests per policy)
 
@@ -290,6 +296,10 @@ What happens when the Q2 measurements are put back into the model:
 6. **Generalization** ([`team_eval/ACCEPTANCE_CLAUSES.md`](team_eval/ACCEPTANCE_CLAUSES.md)).
    - The 70/30 split gives the same ranking as leave-one-mode-out.
    - On the white-noise stress trace, every adaptive policy loses to best_fixed on the mean.
+   - Leave-one-mode-out + 70/30 (30 folds, Cuong's 12/7 profile): exp_lat_cvar beats best_fixed on
+     p99 and miss in 30/30 folds but is +1.5% on the mean. On mobilenet, adaptive_p1 now has the
+     lowest mean (253.1 vs exp_lat 257.8 ms) and exp_lat the best p95 (522.7 vs 721.2 ms). Training
+     on a mode does not improve results on that mode's held-out traces.
 
 ## Reproduce
 
@@ -308,6 +318,8 @@ $SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --folds all
 $SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --test-trace ../traces/random_0_100_10k.csv   # stress, Exp 1
 $SPLIT_VENV/bin/python run_all_policies.py $C --test-trace ../traces/random_0_100_10k.csv                          # stress, Exp 2
 $SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --split-7030 0,1,2,3,4                       # 70/30
+$SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --folds all                                  # leave-one-mode-out, 12/7 profile
+$SPLIT_VENV/bin/python run_all_policies.py $C --timeout-local-finish --lomo-7030 0,1,2,3,4                        # leave-one-mode-out + 70/30
 $SPLIT_VENV/bin/python run_all_policies.py --folds car $C --ts 1 --rtts 20 --models mobilenet_v3_large   # live tuning (25x/1x)
 cd ../live_policy && $SPLIT_VENV/bin/python run_live_policy.py --tuned ../team_eval/results/<that run>/tuned.json
 cd ../q2_live && $SPLIT_VENV/bin/python run_q2_extra.py --high-bws "" --rep-bws 1,5,10,25,50,100 --repeats 5   # Q2 plan sweep

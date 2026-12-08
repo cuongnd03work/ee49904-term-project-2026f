@@ -160,14 +160,85 @@ Every fold tests a mobility mode that was not used for tuning.
 - The tail advantage does not. Live, all_local costs 1688 ms instead of the 1053 ms in the model, so
   each fallback costs more than the policy expects.
 
+### Leave-one-mode-out + 70/30 (clause 1, 2026-12-08)
+
+- **Setup** (`--lomo-7030 0,1,2,3,4`). This is the split the team uses from now on.
+  - Per seed, hold out the same 30% of each mode as `--split-7030` (bicycle 1, bus 3, car 2, foot 2,
+    train 1, tram 2).
+  - Fold (seed, f): test = every trace of mode f + the held-out 30% of the other 5 modes; train =
+    the other 70% of those 5 modes.
+  - Fold sizes (test / train): bicycle 12/28, bus 19/21, car 17/23, foot 17/23, train 13/27, tram 17/23.
+  - 5 seeds × 6 modes = 30 folds. Exp 1 setting (timeout + local finish), row 0 dropped.
+  - Reported in two parts: **unseen mode** (the held-out mode f) and **seen-mode 30%** (held-out
+    traces of modes that were in training).
+- **Profile.** The monotonic profile from the `Experiment` merge (Cuong, created
+  2026-12-07T21:36:17). mobilenet all_local at 25x is 1018.8 ms (1053.3 ms in the 12/2 profile used in
+  the sections above). Plain leave-one-mode-out was re-run with this profile for comparison.
+- **Sources:**
+  - `results/lomo7030_01234_rate_M5mono_25x40_norow0_timeout_localfinish_20261208_014936/`
+  - `results/all_rate_M5mono_25x40_norow0_timeout_localfinish_20261208_011346/` (leave-one-mode-out)
+
+**mobilenet, pooled RTT.** Each cell: mean / p95 / p99 (ms) / miss %.
+
+| policy | leave-one-mode-out (6 folds) | LOMO+70/30, all 30 folds | unseen mode | seen-mode 30% |
+|---|---|---|---|---|
+| oracle | 203.1 / 404.0 / 1018.8 / 0 | 205.6 / 409.4 / 1018.8 / 0 | 203.1 / 404.0 / 1018.8 / 0 | 207.4 / 413.6 / 1018.8 / 0 |
+| exp_lat | 251.5 / **484.7** / 1404.8 / 1.22 | 257.8 / **522.7** / 1418.4 / 1.24 | 254.9 / 506.3 / 1578.4 / 1.25 | 259.8 / 533.3 / 1380.9 / 1.24 |
+| exp_lat_cvar | 267.8 / 725.9 / **1044.1** / **1.02** | 275.2 / 1018.8 / **1082.2** / **1.06** | 271.3 / 1018.8 / 1062.6 / 1.03 | 278.0 / 1018.8 / 1097.2 / 1.07 |
+| adaptive_p1 | 251.7 / 741.7 / 1455.7 / 1.25 | **253.1** / 721.2 / 1392.4 / 1.22 | 251.7 / 740.4 / 1454.9 / 1.25 | 254.1 / 704.9 / 1356.3 / 1.21 |
+| ans_ns | 276.9 / 1018.8 / 2393.5 / 1.64 | 278.9 / 1018.8 / 2239.5 / 1.67 | 276.5 / 1018.8 / 2362.8 / 1.65 | 280.7 / 1018.8 / 2209.5 / 1.69 |
+| ema | 245.5 / 449.3 / 3566.0 / 1.64 | 248.0 / 461.4 / 3566.0 / 1.62 | 245.1 / 450.8 / 3566.0 / 1.60 | 250.1 / 467.8 / 3566.0 / 1.64 |
+| best_fixed(train) | 267.9 / 552.8 / 3566.1 / 2.67 | 271.2 / 564.7 / 3566.1 / 2.72 | 267.9 / 552.8 / 3566.1 / 2.67 | 273.5 / 574.6 / 3566.1 / 2.76 |
+
+| mobilenet, mean vs best_fixed(train) | seed 0 | 1 | 2 | 3 | 4 | all 30 folds | leave-one-mode-out |
+|---|---|---|---|---|---|---|---|
+| exp_lat_cvar | +3.7% | +3.1% | +4.0% | −0.2% | −2.4% | +1.5% | −0.1% |
+| exp_lat | −3.2% | −3.7% | −3.8% | −5.1% | −8.3% | −4.9% | −6.1% |
+| adaptive_p1 | −5.0% | −2.9% | −7.9% | −7.8% | −9.4% | −6.7% | −6.1% |
+
+**Per-fold wins, mobilenet, pooled RTT** (W = lower value, T = tie):
+
+| | 30 folds: mean | p95 | p99 | miss | leave-one-mode-out, 6 folds: mean | p99 | miss |
+|---|---|---|---|---|---|---|---|
+| exp_lat_cvar vs best_fixed | 10W | 1W | 30W | 30W | 2W | 6W | 6W |
+| exp_lat vs best_fixed | 30W | 19W | 30W | 30W | 5W | 6W | 6W |
+| adaptive_p1 vs best_fixed | 29W | 8W | 30W | 30W | 5W | 6W | 6W |
+| exp_lat vs adaptive_p1 | 7W | 20W 5T | 11W 13T | 12W 4T | 3W | 2W 4T | 3W |
+
+- **Sanity check.** The oracle on the unseen-mode part equals plain leave-one-mode-out exactly (same
+  test traces, same profile).
+- **Clause 1 under the new split.**
+  - Tail holds: exp_lat_cvar has a lower p99 and miss rate than best_fixed in 30/30 folds.
+  - Mean is not won: exp_lat_cvar is +1.5% overall and wins the mean in 10/30 folds.
+- **Having trained on the mode does not help.**
+  - Gap to the oracle mean on the unseen part vs the seen-mode 30% part: exp_lat 51.8 vs 52.4 ms,
+    adaptive_p1 48.6 vs 46.7 ms, exp_lat_cvar 68.2 vs 70.6 ms.
+  - The seen-mode 30% traces are harder overall: oracle 207.4 vs 203.1 ms.
+- **Change vs leave-one-mode-out.**
+  - exp_lat gets worse (mean +6.3 ms, p95 +38 ms). With 70% of the training traces, exp_lat tuned to
+    n_bins 20 in 9/30 folds and to n_bins 10 with probe_every 0 in seed4_train. In leave-one-mode-out
+    it tuned to n_bins 30 in 6/6 folds (`tuned.json`).
+  - adaptive_p1 barely moves (251.7 → 253.1). It now has the lowest mean on mobilenet (4.7 ms below
+    exp_lat); exp_lat keeps the better p95 (522.7 vs 721.2).
+- **Seed spread is larger than the policy gaps.**
+  - The standard deviation of the mean across seeds is about 22 ms for every policy.
+  - In seed 4 every policy, including the oracle, is worst. The seed's 30% set has harder traces.
+  - Compare policies within a fold (table above), not across seeds.
+- **resnet18.**
+  - exp_lat, exp_lat_cvar and best_fixed all stay at all_local in every fold: 138.3 ms, miss 0,
+    0 switches.
+  - adaptive_p1: miss 8.78% (8.88% in leave-one-mode-out). ans_ns: miss 9.69%.
+
 ## Updated verdict for clause 1
 
 - **Mean.** Passes when bandwidth is correlated over time:
   - live: exp_lat_cvar is better than best_fixed
   - leave-one-mode-out Exp 2: better in 6/6 folds
 - **Mean.** Fails or is borderline in these cases:
-  - with timeout: Exp 1 is better in 2/6 folds; 70/30 is +2.0%
+  - with timeout: Exp 1 is better in 2/6 folds; 70/30 is +2.0%; LOMO+70/30 is +1.5% (better in
+    10/30 folds)
   - on white-noise bandwidth: +31.7%
-- **Tail.** Holds in the simulator: leave-one-mode-out, 70/30, and stress with timeout.
+- **Tail.** Holds in the simulator: leave-one-mode-out, 70/30, LOMO+70/30 (30/30 folds), and stress
+  with timeout.
 - **Tail.** Fails on the live harness, because the device-compute gap makes fallbacks more expensive
   than modeled.
