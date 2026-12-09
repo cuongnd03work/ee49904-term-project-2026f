@@ -41,7 +41,7 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 │   ├── measure_partition_switch.py        # Measures preload/reload/script partition switch costs
 │   └── q2_live/                           # Unmodified split_serve.py live-harness sweep scripts
 ├── figures/
-│   └── make_figures.py                    # Reproduces fig1–fig5 (PDF/PNG) from frozen profiles & results
+│   └── make_figures.py                    # Reproduces Fig. 1 (fig1_q1_envelope.pdf/png) from frozen NCHW profiles
 ├── results/
 │   ├── q1_q2/                             # Exact Q1 boundaries, Q2 item 4 corrections, Q2 live records (q2_live_runs/), live parity, switch-cost measurements
 │   ├── main_lomo7030_nchw/                # Official 25-fold LOMO+70/30 results (NCHW)
@@ -185,7 +185,7 @@ When official main results (`results/main_lomo7030_<layout>/model_states.json`) 
 # 1. Print all auxiliary statistics cited in the report (Python stdlib only, < 1 s)
 python3 scripts/report_numbers.py
 
-# 2. Regenerate all report figures into figures/ (PDF + PNG, requires matplotlib)
+# 2. Regenerate Figure 1 (`figures/fig1_q1_envelope.{pdf,png}`, requires matplotlib)
 python3 figures/make_figures.py
 ```
 
@@ -199,5 +199,6 @@ Only needed if you wish to re-measure hardware timings on a different machine (r
 python3 src/profiling/build_monotonic_profile.py --layout nchw --threads 4 --repeats 20
 python3 src/profiling/build_monotonic_profile.py --layout nhwc --threads 4 --repeats 20
 python3 scripts/q2_live/run_q2_live.py
+python3 scripts/q2_live/run_q2_extra.py --high-bws "" --rep-bws 1,5,10,25,50,100 --repeats 5
 python3 scripts/measure_partition_switch.py --models mobilenet_v3_large,resnet18 --n 15
 ```
