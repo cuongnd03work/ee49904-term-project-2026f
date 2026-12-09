@@ -36,9 +36,16 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 │       ├── runner.py                      # Single-trace & custom-CSV simulation backend
 │       └── static/                        # Offline HTML/CSS/JS Workshop workbench
 ├── scripts/
-│   └── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
+│   ├── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
+│   ├── report_numbers.py                  # Computes auxiliary statistics cited in the final report
+│   ├── measure_partition_switch.py        # Measures preload/reload/script partition switch costs
+│   └── q2_live/                           # Unmodified split_serve.py live-harness sweep scripts
+├── figures/
+│   └── make_figures.py                    # Reproduces fig1–fig5 (PDF/PNG) from frozen profiles & results
 ├── results/
-│   └── q1_q2/                             # Exact Q1 boundaries, Q2 item 4 corrections, Q2 live records (q2_live_runs/), live parity, switch-cost measurements
+│   ├── q1_q2/                             # Exact Q1 boundaries, Q2 item 4 corrections, Q2 live records (q2_live_runs/), live parity, switch-cost measurements
+│   ├── main_lomo7030_nchw/                # Official 25-fold LOMO+70/30 results (NCHW)
+│   └── main_lomo7030_nhwc/                # Official 25-fold LOMO+70/30 results (NHWC)
 ├── docs/
 │   ├── METRICS_GUIDE.md                   # Exact formulas & definitions of every metric
 │   ├── EXPERIMENT_PROTOCOL.md             # Frozen protocol, 70/30 counts, clauses, ablations
@@ -172,11 +179,25 @@ When official main results (`results/main_lomo7030_<layout>/model_states.json`) 
 
 ---
 
-## 7. Optional: Re-Profiling on a New Device
+## 7. Report Figures & Auxiliary Statistics
 
-Only needed if you wish to measure new stage profiles on different hardware (requires Option B environment with PyTorch):
+```bash
+# 1. Print all auxiliary statistics cited in the report (Python stdlib only, < 1 s)
+python3 scripts/report_numbers.py
+
+# 2. Regenerate all report figures into figures/ (PDF + PNG, requires matplotlib)
+python3 figures/make_figures.py
+```
+
+---
+
+## 8. Optional: Re-Profiling, Q2 Live Sweeps, & Switch-Cost Measurement on a New Device
+
+Only needed if you wish to re-measure hardware timings on a different machine (requires Option B environment with PyTorch):
 
 ```bash
 python3 src/profiling/build_monotonic_profile.py --layout nchw --threads 4 --repeats 20
 python3 src/profiling/build_monotonic_profile.py --layout nhwc --threads 4 --repeats 20
+python3 scripts/q2_live/run_q2_live.py
+python3 scripts/measure_partition_switch.py --models mobilenet_v3_large,resnet18 --n 15
 ```
