@@ -24,3 +24,23 @@ mean lower 25
 miss lower 25
 p99 lower 15, p99 higher 0
 p95 higher 8
+
+== Ext A, numbers derived from the summary rows
+R4 dynamic regret of exp_tmo: (250.9 - 205.7) / 205.7 = 22.0% (gap 45.2 ms; Q1 'available information')
+R4 seed-to-seed SD of the pooled mean, best_fixed(train): 26.6 ms (sample SD over seeds 0-4)
+R4 seed-to-seed SD of the pooled mean, best_fixed(hindsight): 24.6 ms (sample SD over seeds 0-4)
+R4 seed-to-seed SD of the pooled mean, exp_tmo: 23.0 ms (sample SD over seeds 0-4)
+R4 seed-to-seed SD of the pooled mean, exp_lat: 20.9 ms (sample SD over seeds 0-4)
+R4 seed-to-seed SD of the pooled mean, exp_lat_cvar: 22.6 ms (sample SD over seeds 0-4)
+R6 (Exp. 2) best fixed: mean 409.1, p95 409.9, p99 10354.3 ms
+R6 exp_tmo: mean 327.2 (-20.0%), p95 1018.8, p99 1018.8, miss 0.98%, all_local 5.5% of requests, lower mean in 25/25 folds
+R6 exp_lat: mean 298.8 (-27.0%), p95 1018.8, p99 1142.1, miss 1.09%, all_local 4.3% of requests, lower mean in 25/25 folds
+R6 exp_lat_cvar: mean 307.7 (-24.8%), p95 1018.8, p99 1018.8, miss 0.98%, all_local 5.7% of requests, lower mean in 25/25 folds
+NHWC Exp. 1 best fixed: mean 431.9, p95 1006.7, p99 7870.3 ms
+NHWC Exp. 1 exp_tmo: mean 408.4 (-5.4%), p95 925.9, p99 7870.2, lower mean in 24/25 folds
+NHWC Exp. 1 exp_lat: mean 420.8 (-2.6%), p95 829.4, p99 7870.2, lower mean in 15/25 folds
+NHWC Exp. 1 exp_lat_cvar: mean 473.5 (+9.6%), p95 1502.7, p99 2248.6, lower mean in 1/25 folds
+NHWC Exp. 2 best fixed: mean 796.4, p95 762.6, p99 10715.8 ms
+NHWC Exp. 2 exp_tmo: mean 507.2 (-36.3%), p95 1400.8, p99 2248.6, lower mean in 25/25 folds
+NHWC Exp. 2 exp_lat: mean 462.5 (-41.9%), p95 1378.4, p99 2949.8, lower mean in 25/25 folds
+NHWC Exp. 2 exp_lat_cvar: mean 490.8 (-38.4%), p95 1514.7, p99 2248.6, lower mean in 25/25 folds

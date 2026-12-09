@@ -126,8 +126,67 @@ def profiles():
                   f"median/min there {r[worst][1]:.2f}")
 
 
+def rows(run_glob):
+    d = glob.glob(str(RES / run_glob))
+    assert len(d) == 1, (run_glob, d)
+    return list(csv.DictReader(open(Path(d[0]) / "summary.csv")))
+
+
+def pooled_row(r, policy, fold="all 25 folds", model="mobilenet_v3_large"):
+    return [x for x in r if x["model"] == model and x["fold"] == fold and x["policy"] == policy
+            and x["rtt_ms"] == "pooled"][0]
+
+
+def folds_lower_mean(r, pol, model="mobilenet_v3_large"):
+    f = {}
+    for x in r:
+        if x["model"] == model and x["fold"].startswith("test=") and x["rtt_ms"] == "pooled":
+            f.setdefault(x["fold"], {})[x["policy"]] = float(x["mean_ms"])
+    return sum(v[pol] < v["best_fixed(train)"] for v in f.values()), len(f)
+
+
+R4 = "lomo7030_01234_bus-car-foot-train-tram_rate_M5mono_25x40_norow0_timeout_localfinish_*_220025"
+R6 = "lomo7030_01234_bus-car-foot-train-tram_rate_M5mono_25x40_norow0_only-*_221235"
+NHWC1 = "lomo7030_01234_bus-car-foot-train-tram_rate_M5mononhwc_25x40_norow0_timeout_localfinish_*_181702"
+NHWC2 = "lomo7030_01234_bus-car-foot-train-tram_rate_M5mononhwc_25x40_norow0_only-*_181555"
+POL = ("exp_tmo", "exp_lat", "exp_lat_cvar")
+
+
+def derived():
+    print("\n== Ext A, numbers derived from the summary rows")
+    r4 = rows(R4)
+    orc, tmo = float(pooled_row(r4, "oracle")["mean_ms"]), float(pooled_row(r4, "exp_tmo")["mean_ms"])
+    print(f"R4 dynamic regret of exp_tmo: ({tmo:.1f} - {orc:.1f}) / {orc:.1f} = {100 * (tmo - orc) / orc:.1f}% "
+          f"(gap {tmo - orc:.1f} ms; Q1 'available information')")
+    for pol in ("best_fixed(train)", "best_fixed(hindsight)") + POL:
+        v = [float(pooled_row(r4, pol, f"seed{i} all modes")["mean_ms"]) for i in range(5)]
+        print(f"R4 seed-to-seed SD of the pooled mean, {pol}: {st.stdev(v):.1f} ms (sample SD over seeds 0-4)")
+    r6 = rows(R6)
+    bf = pooled_row(r6, "best_fixed(train)")
+    print(f"R6 (Exp. 2) best fixed: mean {float(bf['mean_ms']):.1f}, p95 {float(bf['p95_ms']):.1f}, "
+          f"p99 {float(bf['p99_ms']):.1f} ms")
+    for pol in POL:
+        x = pooled_row(r6, pol)
+        cuts = json.loads(x["cuts_used"])
+        share = 100 * cuts.get("all_local", 0) / sum(cuts.values())
+        lo, n = folds_lower_mean(r6, pol)
+        print(f"R6 {pol}: mean {float(x['mean_ms']):.1f} ({float(x['vs_best_fixed_train_pct']):+.1f}%), "
+              f"p95 {float(x['p95_ms']):.1f}, p99 {float(x['p99_ms']):.1f}, miss {float(x['deadline_miss_pct']):.2f}%, "
+              f"all_local {share:.1f}% of requests, lower mean in {lo}/{n} folds")
+    for tag, g in (("NHWC Exp. 1", NHWC1), ("NHWC Exp. 2", NHWC2)):
+        r = rows(g)
+        bf = pooled_row(r, "best_fixed(train)")
+        print(f"{tag} best fixed: mean {float(bf['mean_ms']):.1f}, p95 {float(bf['p95_ms']):.1f}, p99 {float(bf['p99_ms']):.1f} ms")
+        for pol in POL:
+            x = pooled_row(r, pol)
+            lo, n = folds_lower_mean(r, pol)
+            print(f"{tag} {pol}: mean {float(x['mean_ms']):.1f} ({float(x['vs_best_fixed_train_pct']):+.1f}%), "
+                  f"p95 {float(x['p95_ms']):.1f}, p99 {float(x['p99_ms']):.1f}, lower mean in {lo}/{n} folds")
+
+
 if __name__ == "__main__":
     setup_and_q1()
     profiles()
     switch_cost()
     per_fold()
+    derived()
