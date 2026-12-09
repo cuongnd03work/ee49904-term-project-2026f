@@ -22,9 +22,7 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 │   └── nhwc/                              # Frozen monotonic Apple M5 NHWC profiles (2026-12-08)
 ├── src/
 │   ├── profiling/
-│   │   ├── build_monotonic_profile.py     # Optional per-stage re-profiling on a new device
-│   │   ├── freeze_profile.py              # Profile extraction helper
-│   │   └── measure_switch_cost.py         # Switch-cost measurement helper
+│   │   └── build_monotonic_profile.py     # Optional per-stage re-profiling on a new device
 │   ├── policies/
 │   │   ├── cost_model.py                  # Unified latency, timeout+local-finish, per-step RTT
 │   │   └── cuong_policies.py              # exp_lat, exp_lat_cvar, exp_tmo (+ state serialization)
@@ -34,8 +32,7 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 │       ├── run_ablations.py               # Ablation suite A1–A5
 │       └── run_q1_regimes.py              # Exact Q1 regime boundary solver
 ├── scripts/
-│   ├── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
-│   └── legacy/                            # Archived early standalone scripts
+│   └── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
 ├── results/
 │   └── q1_q2/                             # Exact Q1 boundaries, Q2 live parity, switch-cost measurements
 ├── docs/
