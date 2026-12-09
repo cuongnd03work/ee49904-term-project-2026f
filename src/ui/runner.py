@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.evaluation.metrics import summarize_group  # noqa: E402
-from src.evaluation.run_q1_regimes import solve_regimes  # noqa: E402
+from src.evaluation.run_q1_q2_regimes import PROFILE_TERMS, build_lines, solve_lines  # noqa: E402
 from src.policies.cost_model import (  # noqa: E402
     ALL_LOCAL,
     Scenario,
@@ -377,8 +377,7 @@ def run_ui_experiment(payload: dict[str, Any]) -> dict[str, Any]:
         timelines[pname] = rdata["steps"]
         cdfs[pname] = _build_cdf(rdata["lat"])
 
-    sc_notmo = Scenario(profile, rtt_ms=rtt_ms, device_slowdown=ds, tail_speedup=ts, timeout_on=False)
-    regimes = solve_regimes(sc_notmo)
+    regimes = solve_lines(build_lines(profile, model, rtt_ms, ds, ts, PROFILE_TERMS, None))
 
     return {
         "meta": {
