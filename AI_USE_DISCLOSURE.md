@@ -1,30 +1,11 @@
-# AI Use Disclosure — template
+# AI Use Disclosure
 
-Generative AI tools are permitted in the term project, including for code. **Disclosure is required
-and is not penalized. Undisclosed use is an integrity matter.** Copy the table below into your final
-report as its last section (it does not count toward the 6-page limit), and into your selection + plan
-and progress note if you used AI tools for them.
+**EE49904 Term Project — Brief 2: Split Inference (Team Station `S1-2`)**
+Members: Dai Nghia Tran, Duc Cuong Nguyen, Kyuhee Bak
 
-| Tool / model (version if known) | Used for | Extent of involvement |
+| Tool / model | Used for | Extent of involvement |
 |---|---|---|
-| | | |
-| | | |
-
-How to fill it in:
-
-- **One row per tool and purpose.** "Claude — debugging" and "Claude — drafting Section 2" are two rows.
-- **Used for** — be specific: *debugging `decide()`*, *explaining a Batfish finding*, *first draft of the
-  related-work paragraph*, *generating the plotting script*.
-- **Extent** — say what the tool produced and what you did with it: *suggested a fix, which we rewrote
-  and tested*; *drafted the paragraph, which we edited*; *wrote the script, used as is*.
-- If you used no generative AI tools, say so in one sentence instead of the table.
-
-Two things the table does not cover:
-
-- In **brief 5** the model's output *is* the experimental data. Quoting it is expected and needs no
-  row here. Using a model to write your *analysis* of that data does.
-- You are responsible for everything you submit. "The tool wrote it" does not explain an error, and
-  it does not explain a result you cannot reproduce.
-
-Course materials (lecture decks, notes, exam questions) must not be uploaded to external AI services.
-The briefs and starter kits in this repository are public and may be.
+| Claude Code (Claude Opus 5.5) | Evaluation scripts (unified policy loop, monotonic profile, Q1/Q2 wrappers, switch-cost measurement, figure script); running experiments, including re-running them with the final repository code; result summaries | Generated code and summaries; we reviewed, re-ran, and checked every number against result files. |
+| Claude Code (Claude Opus 5.5) | Drafting, paragraph-by-paragraph review, revision, and shortening of the final report; cross-checking its numbers against the result files | Drafted and revised text; we approved every change and checked each number. |
+| Antigravity (Gemini) | Implementing and integrating adaptive split policies; adding NHWC monotonic profiling; running NCHW/NHWC evaluations | Generated and edited code, evaluation commands, and progress summaries; we reviewed the design, ran the experiments on an M5, and verified every number against the result CSV files. |
+| Antigravity coding assistant (Gemini) | Repository unification, evaluation and ablation scripts, offline workshop UI, sanity unit tests, and dataset preparation; paper reading and a survey for the policy | Drafted and refactored code, UI, tests, and literature summaries; we specified the protocol, reviewed every module, verified bit-for-bit parity against team runs, and tested all outputs. |
