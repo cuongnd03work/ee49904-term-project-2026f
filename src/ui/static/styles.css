@@ -326,6 +326,7 @@ select:focus, input:focus { outline: 1px solid var(--primary); border-color: var
 }
 
 /* Breakdown stacked bars */
+.bd-legend { margin-bottom: 9px; font-size: 11px; gap: 10px; }
 .breakdown-wrap { display: flex; flex-direction: column; gap: 8px; }
 .bd-row { display: grid; grid-template-columns: 125px 1fr 76px; align-items: center; gap: 10px; }
 .bd-bar {

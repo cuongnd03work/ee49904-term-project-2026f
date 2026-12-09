@@ -167,7 +167,7 @@
         ts: parseFloat($("inpTs").value),
         switch_cost_ms: parseFloat($("inpSw").value),
         exp_tmo_w: parseFloat($("inpW").value),
-        drop_row0: $("chkDropRow0").checked,
+        drop_row0: true,
         timeout_on: $("chkTimeout").checked,
         timeout_local_finish: $("chkLocalFinish").checked,
         custom_csv: STATE.customCsv,
@@ -350,10 +350,16 @@
   // ---- Canvas Charts ----
   function prepCanvas(canvas) {
     const dpr = window.devicePixelRatio || 1;
+    if (!canvas.dataset.logicalH) {
+      canvas.dataset.logicalH = String(parseInt(canvas.getAttribute("height"), 10) || 150);
+    }
+    const h = parseInt(canvas.dataset.logicalH, 10) || 150;
     const w = canvas.clientWidth || 720;
-    const h = parseInt(canvas.getAttribute("height"), 10) || 150;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    canvas.style.height = `${h}px`;
+    const bw = Math.round(w * dpr);
+    const bh = Math.round(h * dpr);
+    if (canvas.width !== bw) canvas.width = bw;
+    if (canvas.height !== bh) canvas.height = bh;
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);

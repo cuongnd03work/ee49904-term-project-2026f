@@ -81,7 +81,6 @@
           </label>
         </div>
         <div class="checks">
-          <label class="chk"><input id="chkDropRow0" type="checkbox" checked /> Drop Row 0 (no_row0)</label>
           <label class="chk"><input id="chkTimeout" type="checkbox" checked /> Hard Timeout (2.5x local)</label>
           <label class="chk"><input id="chkLocalFinish" type="checkbox" checked /> Local Finish Fallback</label>
         </div>
@@ -179,6 +178,16 @@
           <div class="card-head">
             <h3>Step <span id="bdStepIdx">0</span> Latency Breakdown (<span id="bdPolLabel">exp_tmo</span> vs <span id="bdCmpLabel">best_fixed(train)</span>)</h3>
             <span class="mono muted" id="bdSummaryText"></span>
+          </div>
+          <div class="legend-inline bd-legend">
+            <span><i class="dot" style="background:#38bdf8"></i>dev (Device)</span>
+            <span><i class="dot" style="background:#60a5fa"></i>ser (Serialize)</span>
+            <span><i class="dot" style="background:#f59e0b"></i>tx (Transfer)</span>
+            <span><i class="dot" style="background:#a78bfa"></i>rtt (RTT)</span>
+            <span><i class="dot" style="background:#2dd4bf"></i>des (Deserialize)</span>
+            <span><i class="dot" style="background:#22c55e"></i>rem (Server)</span>
+            <span><i class="dot" style="background:#ef4444"></i>loc_fin (Timeout Local Finish)</span>
+            <span><i class="dot" style="background:#fb7185"></i>sw (Switch Cost)</span>
           </div>
           <div id="breakdownContainer" class="breakdown-wrap"></div>
         </div>
