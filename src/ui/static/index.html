@@ -148,10 +148,12 @@
               <option value="8">8 Hz</option>
               <option value="16">16 Hz</option>
             </select>
+            <label class="chk chk-inline"><input id="chkProgressive" type="checkbox" checked /> Reveal up to t</label>
           </div>
           <div class="pb-scrub">
             <input id="scrubber" type="range" min="0" max="100" value="0" />
             <span id="stepReadout" class="mono">t = 0 / 0</span>
+            <button id="btnResetZoom" class="btn-ghost btn-sm hidden" type="button">Reset Zoom</button>
           </div>
         </div>
 
@@ -181,13 +183,13 @@
           </div>
           <div class="legend-inline bd-legend">
             <span><i class="dot" style="background:#38bdf8"></i>dev (Device)</span>
-            <span><i class="dot" style="background:#60a5fa"></i>ser (Serialize)</span>
-            <span><i class="dot" style="background:#f59e0b"></i>tx (Transfer)</span>
+            <span><i class="dot" style="background:#facc15"></i>ser (Serialize)</span>
+            <span><i class="dot" style="background:#f97316"></i>tx (Transfer)</span>
             <span><i class="dot" style="background:#a78bfa"></i>rtt (RTT)</span>
             <span><i class="dot" style="background:#2dd4bf"></i>des (Deserialize)</span>
             <span><i class="dot" style="background:#22c55e"></i>rem (Server)</span>
             <span><i class="dot" style="background:#ef4444"></i>loc_fin (Timeout Local Finish)</span>
-            <span><i class="dot" style="background:#fb7185"></i>sw (Switch Cost)</span>
+            <span><i class="dot" style="background:#f472b6"></i>sw (Switch Cost)</span>
           </div>
           <div id="breakdownContainer" class="breakdown-wrap"></div>
         </div>
@@ -196,10 +198,10 @@
         <div class="charts-stack">
           <div class="card chart-card">
             <div class="card-head">
-              <h3>Bandwidth Timeline (Mb/s) &amp; Exact Q1 Regime Boundaries</h3>
-              <span class="muted small">Click anywhere on a chart to jump to step t</span>
+              <h3>Bandwidth Timeline (Mb/s) &amp; Analytical Regime Boundaries</h3>
+              <span class="muted small" id="zoomReadout">Scroll to zoom · Drag to pan · Click to jump to t · Double-click to reset</span>
             </div>
-            <canvas id="chartBw" height="150"></canvas>
+            <canvas id="chartBw" height="165"></canvas>
           </div>
           <div class="card chart-card">
             <div class="card-head">

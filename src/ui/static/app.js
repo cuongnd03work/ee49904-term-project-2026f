@@ -4,6 +4,9 @@
 
   const $ = (id) => document.getElementById(id);
 
+  const CHART_PAD_L = 98;
+  const CHART_PAD_R = 16;
+
   const STATE = {
     catalog: null,
     data: null,
@@ -13,6 +16,9 @@
     customCsv: null,
     customName: null,
     officialResults: null,
+    viewStart: 0,
+    viewEnd: 0,
+    drag: null,
   };
 
   const SPLIT_COLORS = [
@@ -27,13 +33,13 @@
 
   const BD_COLORS = {
     dev: "#38bdf8",
-    ser: "#60a5fa",
-    transfer: "#f59e0b",
+    ser: "#facc15",
+    transfer: "#f97316",
     rtt_part: "#a78bfa",
     deser: "#2dd4bf",
     remote: "#22c55e",
     local_finish: "#ef4444",
-    sw_cost: "#fb7185",
+    sw_cost: "#f472b6",
   };
 
   async function apiGet(url) {
@@ -110,6 +116,8 @@
     $("btnNext").addEventListener("click", () => { pause(); setStep(STATE.t + 1); });
     $("btnReset").addEventListener("click", () => { pause(); setStep(0); });
     $("selHz").addEventListener("change", () => { if (STATE.playing) { pause(); play(); } });
+    $("chkProgressive").addEventListener("change", () => renderAllCharts());
+    $("btnResetZoom").addEventListener("click", resetZoom);
     $("scrubber").addEventListener("input", (e) => { pause(); setStep(parseInt(e.target.value, 10)); });
 
     $("fileCustomCsv").addEventListener("change", async (e) => {
@@ -136,21 +144,103 @@
     $("selResLayout").addEventListener("change", refreshOfficialResults);
     $("selFoldPolicy").addEventListener("change", renderFoldRankTable);
 
-    // Clickable chart scrubbers
+    // Synchronized click-to-jump, wheel-to-zoom, drag-to-pan, double-click-to-reset across all 3 charts
     for (const cid of ["chartBw", "chartCut", "chartLat"]) {
-      $(cid).addEventListener("click", (ev) => {
+      const cv = $(cid);
+      cv.addEventListener("wheel", (ev) => {
         if (!STATE.data) return;
-        const rect = ev.target.getBoundingClientRect();
-        const padL = cid === "chartCut" ? 94 : 54;
-        const padR = 14;
-        const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left - padL) / (rect.width - padL - padR)));
-        const idx = Math.round(frac * (STATE.data.meta.steps - 1));
-        pause();
-        setStep(idx);
+        ev.preventDefault();
+        const maxIdx = Math.max(1, STATE.data.meta.steps - 1);
+        const rect = cv.getBoundingClientRect();
+        const plotW = Math.max(1, rect.width - CHART_PAD_L - CHART_PAD_R);
+        const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left - CHART_PAD_L) / plotW));
+        const curSpan = Math.max(1, STATE.viewEnd - STATE.viewStart);
+        const anchor = STATE.viewStart + frac * curSpan;
+        const factor = ev.deltaY < 0 ? 0.78 : 1 / 0.78;
+        const minSpan = Math.min(maxIdx, 10);
+        const newSpan = Math.max(minSpan, Math.min(maxIdx, curSpan * factor));
+        let ns = anchor - frac * newSpan;
+        let ne = ns + newSpan;
+        if (ns < 0) { ne -= ns; ns = 0; }
+        if (ne > maxIdx) { ns -= (ne - maxIdx); ne = maxIdx; }
+        STATE.viewStart = Math.max(0, ns);
+        STATE.viewEnd = Math.min(maxIdx, ne);
+        updateZoomUi();
+        renderAllCharts();
+      }, { passive: false });
+
+      cv.addEventListener("mousedown", (ev) => {
+        if (!STATE.data || ev.button !== 0) return;
+        const rect = cv.getBoundingClientRect();
+        STATE.drag = {
+          canvas: cv,
+          startX: ev.clientX,
+          moved: false,
+          origStart: STATE.viewStart,
+          origEnd: STATE.viewEnd,
+          plotW: Math.max(1, rect.width - CHART_PAD_L - CHART_PAD_R),
+        };
+      });
+
+      cv.addEventListener("dblclick", () => {
+        if (!STATE.data) return;
+        resetZoom();
       });
     }
 
+    window.addEventListener("mousemove", (ev) => {
+      if (!STATE.drag || !STATE.data) return;
+      const dx = ev.clientX - STATE.drag.startX;
+      if (Math.abs(dx) > 4) STATE.drag.moved = true;
+      if (!STATE.drag.moved) return;
+      const maxIdx = Math.max(1, STATE.data.meta.steps - 1);
+      const span = STATE.drag.origEnd - STATE.drag.origStart;
+      if (span >= maxIdx - 1e-6) return;
+      const deltaSteps = -(dx / STATE.drag.plotW) * span;
+      let ns = STATE.drag.origStart + deltaSteps;
+      let ne = STATE.drag.origEnd + deltaSteps;
+      if (ns < 0) { ne -= ns; ns = 0; }
+      if (ne > maxIdx) { ns -= (ne - maxIdx); ne = maxIdx; }
+      STATE.viewStart = Math.max(0, ns);
+      STATE.viewEnd = Math.min(maxIdx, ne);
+      updateZoomUi();
+      renderAllCharts();
+    });
+
+    window.addEventListener("mouseup", (ev) => {
+      if (!STATE.drag || !STATE.data) return;
+      const d = STATE.drag;
+      STATE.drag = null;
+      if (!d.moved) {
+        const rect = d.canvas.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (ev.clientX - rect.left - CHART_PAD_L) / d.plotW));
+        const idx = Math.round(STATE.viewStart + frac * (STATE.viewEnd - STATE.viewStart));
+        pause();
+        setStep(idx);
+      }
+    });
+
     window.addEventListener("resize", () => { if (STATE.data) renderAllCharts(); });
+  }
+
+  function resetZoom() {
+    if (!STATE.data) return;
+    STATE.viewStart = 0;
+    STATE.viewEnd = Math.max(0, STATE.data.meta.steps - 1);
+    updateZoomUi();
+    renderAllCharts();
+  }
+
+  function updateZoomUi() {
+    if (!STATE.data) return;
+    const maxIdx = Math.max(1, STATE.data.meta.steps - 1);
+    const span = Math.max(1, STATE.viewEnd - STATE.viewStart);
+    const zoom = maxIdx / span;
+    const isZoomed = zoom > 1.02;
+    $("btnResetZoom").classList.toggle("hidden", !isZoomed);
+    $("zoomReadout").textContent = isZoomed
+      ? `Zoom ${zoom.toFixed(1)}x · steps ${Math.round(STATE.viewStart)}–${Math.round(STATE.viewEnd)} (Drag to pan · Double-click to reset)`
+      : "Scroll to zoom · Drag to pan · Click to jump to t · Double-click to reset";
   }
 
   // ---- Run Backend Evaluation ----
@@ -176,12 +266,17 @@
       const t0 = performance.now();
       STATE.data = await apiPost("/api/run", payload);
       const dt = (performance.now() - t0).toFixed(0);
-      STATE.t = 0;
-      $("scrubber").max = Math.max(0, STATE.data.meta.steps - 1);
-      $("scrubber").value = "0";
+      const maxIdx = Math.max(0, STATE.data.meta.steps - 1);
+      // Start at full trace view so spikes are visible right away; Play rewinds to t=0 and reveals progressively
+      STATE.t = maxIdx;
+      STATE.viewStart = 0;
+      STATE.viewEnd = maxIdx;
+      $("scrubber").max = String(maxIdx);
+      $("scrubber").value = String(maxIdx);
+      updateZoomUi();
       renderMetadata();
       renderScorecardTab();
-      renderAtStep(0);
+      renderAtStep(STATE.t);
       setStatus(`Done in ${dt} ms · ${STATE.data.meta.trace_name}`);
     } catch (err) {
       setStatus(`Error: ${err.message}`, true);
@@ -200,12 +295,18 @@
   // ---- Playback Controls ----
   function play() {
     if (!STATE.data) return;
+    const maxIdx = Math.max(0, STATE.data.meta.steps - 1);
+    if (STATE.t >= maxIdx) {
+      STATE.t = 0;
+      $("scrubber").value = "0";
+      renderAtStep(0);
+    }
     STATE.playing = true;
     $("btnPlay").textContent = "Pause";
     const hz = parseInt($("selHz").value, 10) || 4;
     STATE.timer = setInterval(() => {
-      if (STATE.t >= STATE.data.meta.steps - 1) {
-        setStep(0);
+      if (STATE.t >= maxIdx) {
+        pause();
       } else {
         setStep(STATE.t + 1);
       }
@@ -226,6 +327,18 @@
     if (!STATE.data) return;
     const maxIdx = Math.max(0, STATE.data.meta.steps - 1);
     STATE.t = Math.max(0, Math.min(maxIdx, idx));
+    // Auto-follow zoomed window during playback if playhead leaves view
+    if (STATE.playing) {
+      const span = STATE.viewEnd - STATE.viewStart;
+      if (span < maxIdx - 1e-6 && (STATE.t < STATE.viewStart || STATE.t > STATE.viewEnd)) {
+        let ns = Math.max(0, STATE.t - span * 0.15);
+        let ne = ns + span;
+        if (ne > maxIdx) { ne = maxIdx; ns = Math.max(0, ne - span); }
+        STATE.viewStart = ns;
+        STATE.viewEnd = ne;
+        updateZoomUi();
+      }
+    }
     $("scrubber").value = String(STATE.t);
     renderAtStep(STATE.t);
   }
@@ -374,10 +487,11 @@
     renderCdfChart();
   }
 
-  function drawCursor(ctx, x, padT, plotH) {
+  function drawCursor(ctx, x, padL, plotW, padT, plotH) {
+    if (x < padL - 1 || x > padL + plotW + 1) return;
     ctx.save();
     ctx.strokeStyle = "#f59e0b";
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.6;
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
     ctx.moveTo(x, padT);
@@ -386,52 +500,137 @@
     ctx.restore();
   }
 
+  function drawXAxisTicks(ctx, padL, plotW, baseY, vStart, vEnd) {
+    ctx.save();
+    ctx.fillStyle = "#93a1b8";
+    ctx.font = "10px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    const ticks = 6;
+    const span = Math.max(1, vEnd - vStart);
+    for (let k = 0; k <= ticks; k++) {
+      const idx = Math.round(vStart + (span * k) / ticks);
+      const x = padL + ((idx - vStart) / span) * plotW;
+      ctx.fillText(`t=${idx}`, x, baseY);
+    }
+    ctx.restore();
+  }
+
+  function getChartBounds(n) {
+    const vStart = Math.max(0, STATE.viewStart);
+    const vEnd = Math.max(vStart + 1e-6, Math.min(n - 1, STATE.viewEnd || n - 1));
+    const progressive = $("chkProgressive") ? $("chkProgressive").checked : true;
+    const drawEnd = progressive ? Math.min(n - 1, STATE.t) : n - 1;
+    const iMin = Math.max(0, Math.floor(vStart) - 1);
+    const iMax = Math.min(drawEnd, Math.ceil(vEnd) + 1);
+    return { vStart, vEnd, drawEnd, iMin, iMax };
+  }
+
   function renderBwChart() {
     const { ctx, w, h } = prepCanvas($("chartBw"));
     const steps = STATE.data.timelines.oracle;
     const n = steps.length;
-    const padL = 54, padR = 14, padT = 12, padB = 22;
+    const padL = CHART_PAD_L, padR = CHART_PAD_R, padT = 12, padB = 22;
     const pw = w - padL - padR, ph = h - padT - padB;
+    const { vStart, vEnd, drawEnd, iMin, iMax } = getChartBounds(n);
+    const span = Math.max(1e-6, vEnd - vStart);
     const maxBw = Math.max(10, ...steps.map((s) => s.bw)) * 1.08;
-    const xOf = (i) => padL + (i / Math.max(1, n - 1)) * pw;
+    const xOf = (i) => padL + ((i - vStart) / span) * pw;
     const yOf = (v) => padT + ph - (v / maxBw) * ph;
 
-    // Grid & Y labels
+    // Grid & right-aligned Y labels
     ctx.strokeStyle = "#1f293b";
     ctx.fillStyle = "#93a1b8";
     ctx.font = "10.5px ui-monospace, monospace";
+    ctx.textAlign = "right";
     for (let k = 0; k <= 4; k++) {
       const val = (maxBw * k) / 4;
       const y = yOf(val);
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-      ctx.fillText(val.toFixed(0), 6, y + 3);
+      ctx.fillText(`${val.toFixed(0)} Mb/s`, padL - 8, y + 3);
+    }
+    ctx.textAlign = "left";
+
+    // Analytical regime boundaries with vertical anti-collision label layout
+    const visibleRegs = STATE.data.regimes
+      .filter((r) => r.bw_hi_mbps !== null && r.bw_hi_mbps < maxBw)
+      .map((r) => ({ bw: r.bw_hi_mbps, rawY: yOf(r.bw_hi_mbps), drawY: yOf(r.bw_hi_mbps) }))
+      .sort((a, b) => a.rawY - b.rawY);
+
+    const minGap = 15;
+    for (let i = 1; i < visibleRegs.length; i++) {
+      if (visibleRegs[i].drawY - visibleRegs[i - 1].drawY < minGap) {
+        visibleRegs[i].drawY = visibleRegs[i - 1].drawY + minGap;
+      }
+    }
+    const maxLblY = padT + ph - 4;
+    if (visibleRegs.length && visibleRegs[visibleRegs.length - 1].drawY > maxLblY) {
+      visibleRegs[visibleRegs.length - 1].drawY = maxLblY;
+      for (let i = visibleRegs.length - 2; i >= 0; i--) {
+        if (visibleRegs[i + 1].drawY - visibleRegs[i].drawY < minGap) {
+          visibleRegs[i].drawY = visibleRegs[i + 1].drawY - minGap;
+        }
+      }
     }
 
-    // Q1 regime boundaries
     ctx.save();
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
-    for (const reg of STATE.data.regimes) {
-      if (reg.bw_hi_mbps !== null && reg.bw_hi_mbps < maxBw) {
-        const y = yOf(reg.bw_hi_mbps);
-        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-        ctx.fillStyle = "rgba(245, 158, 11, 0.85)";
-        ctx.fillText(`${reg.bw_hi_mbps} Mb/s`, w - padR - 64, y - 3);
+    for (const reg of visibleRegs) {
+      // Dashed horizontal boundary line
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, reg.rawY); ctx.lineTo(w - padR, reg.rawY); ctx.stroke();
+
+      // Anti-overlap pill label on right margin
+      const txt = `${reg.bw.toFixed(2)} Mb/s`;
+      ctx.font = "10px ui-monospace, monospace";
+      const tw = ctx.measureText(txt).width + 8;
+      const lx = w - padR - tw - 2;
+      const ly = Math.max(padT + 9, Math.min(padT + ph - 3, reg.drawY));
+      if (Math.abs(ly - reg.rawY) > 2) {
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+        ctx.beginPath();
+        ctx.moveTo(lx - 8, reg.rawY);
+        ctx.lineTo(lx, ly - 3);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(12, 15, 22, 0.88)";
+      ctx.fillRect(lx, ly - 10, tw, 13);
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+      ctx.setLineDash([]);
+      ctx.strokeRect(lx, ly - 10, tw, 13);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText(txt, lx + 4, ly);
+    }
+    ctx.restore();
+
+    // Bandwidth line clipped to plot area, revealed progressively up to drawEnd
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, padT, pw, ph);
+    ctx.clip();
+    if (iMax >= iMin) {
+      ctx.beginPath();
+      for (let i = iMin; i <= iMax; i++) {
+        const x = xOf(i), y = yOf(steps[i].bw);
+        if (i === iMin) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      // Leading tip marker at step t
+      if (STATE.t >= vStart && STATE.t <= vEnd) {
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(xOf(STATE.t), yOf(steps[STATE.t].bw), 3.6, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
     ctx.restore();
 
-    // Bandwidth area & line
-    ctx.beginPath();
-    steps.forEach((s, i) => {
-      const x = xOf(i), y = yOf(s.bw);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-
-    drawCursor(ctx, xOf(STATE.t), padT, ph);
+    drawCursor(ctx, xOf(STATE.t), padL, pw, padT, ph);
+    drawXAxisTicks(ctx, padL, pw, h - 6, vStart, vEnd);
   }
 
   function renderCutChart() {
@@ -443,31 +642,41 @@
     const sO = STATE.data.timelines.oracle;
     const sC = STATE.data.timelines[cmp];
     const n = sP.length;
-    const padL = 94, padR = 14, padT = 12, padB = 22;
+    const padL = CHART_PAD_L, padR = CHART_PAD_R, padT = 12, padB = 22;
     const pw = w - padL - padR, ph = h - padT - padB;
-    const xOf = (i) => padL + (i / Math.max(1, n - 1)) * pw;
+    const { vStart, vEnd, iMin, iMax } = getChartBounds(n);
+    const span = Math.max(1e-6, vEnd - vStart);
+    const xOf = (i) => padL + ((i - vStart) / span) * pw;
     const yOf = (idx) => padT + (idx / Math.max(1, splits.length - 1)) * ph;
 
     ctx.font = "10px ui-monospace, monospace";
+    ctx.textAlign = "right";
     splits.forEach((sp, idx) => {
       const y = yOf(idx);
       ctx.strokeStyle = "#1f293b";
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
       ctx.fillStyle = "#93a1b8";
-      ctx.fillText(sp, 6, y + 3);
+      ctx.fillText(sp, padL - 8, y + 3);
     });
+    ctx.textAlign = "left";
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, padT - 4, pw, ph + 8);
+    ctx.clip();
 
     const drawStepLine = (arr, color, width, dash = []) => {
+      if (iMax < iMin) return;
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = width;
       ctx.setLineDash(dash);
       ctx.beginPath();
-      arr.forEach((s, i) => {
-        const x = xOf(i), y = yOf(splits.indexOf(s.cut));
-        if (i === 0) ctx.moveTo(x, y);
+      for (let i = iMin; i <= iMax; i++) {
+        const x = xOf(i), y = yOf(splits.indexOf(arr[i].cut));
+        if (i === iMin) ctx.moveTo(x, y);
         else { ctx.lineTo(x, yOf(splits.indexOf(arr[i - 1].cut))); ctx.lineTo(x, y); }
-      });
+      }
       ctx.stroke();
       ctx.restore();
     };
@@ -476,17 +685,20 @@
     drawStepLine(sC, "rgba(251, 113, 133, 0.65)", 1.3, [5, 3]);
     drawStepLine(sP, "#38bdf8", 2.0);
 
-    // Probe & timeout markers on Primary
-    sP.forEach((s, i) => {
+    // Probe & timeout markers on Primary (only up to iMax)
+    for (let i = iMin; i <= iMax; i++) {
+      const s = sP[i];
       if (s.is_probe || s.timed_out) {
         ctx.fillStyle = s.timed_out ? "#ef4444" : "#2dd4bf";
         ctx.beginPath();
         ctx.arc(xOf(i), yOf(splits.indexOf(s.cut)), 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
-    });
+    }
+    ctx.restore();
 
-    drawCursor(ctx, xOf(STATE.t), padT, ph);
+    drawCursor(ctx, xOf(STATE.t), padL, pw, padT, ph);
+    drawXAxisTicks(ctx, padL, pw, h - 6, vStart, vEnd);
   }
 
   function renderLatChart() {
@@ -497,21 +709,25 @@
     const sC = STATE.data.timelines[cmp];
     const n = sP.length;
     const sla = STATE.data.meta.all_local_ms;
-    const padL = 54, padR = 14, padT = 12, padB = 22;
+    const padL = CHART_PAD_L, padR = CHART_PAD_R, padT = 12, padB = 22;
     const pw = w - padL - padR, ph = h - padT - padB;
+    const { vStart, vEnd, iMin, iMax } = getChartBounds(n);
+    const span = Math.max(1e-6, vEnd - vStart);
     const maxLat = Math.max(sla * 1.15, ...sP.map((s) => s.lat), ...sC.map((s) => s.lat));
-    const xOf = (i) => padL + (i / Math.max(1, n - 1)) * pw;
+    const xOf = (i) => padL + ((i - vStart) / span) * pw;
     const yOf = (v) => padT + ph - (v / maxLat) * ph;
 
     ctx.strokeStyle = "#1f293b";
     ctx.fillStyle = "#93a1b8";
     ctx.font = "10.5px ui-monospace, monospace";
+    ctx.textAlign = "right";
     for (let k = 0; k <= 4; k++) {
       const val = (maxLat * k) / 4;
       const y = yOf(val);
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-      ctx.fillText(val.toFixed(0), 6, y + 3);
+      ctx.fillText(`${val.toFixed(0)} ms`, padL - 8, y + 3);
     }
+    ctx.textAlign = "left";
 
     // All-local SLA line
     ctx.save();
@@ -520,20 +736,35 @@
     ctx.beginPath(); ctx.moveTo(padL, yOf(sla)); ctx.lineTo(w - padR, yOf(sla)); ctx.stroke();
     ctx.restore();
 
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, padT, pw, ph);
+    ctx.clip();
+
     const drawLine = (arr, color, width) => {
+      if (iMax < iMin) return;
       ctx.strokeStyle = color;
       ctx.lineWidth = width;
       ctx.beginPath();
-      arr.forEach((s, i) => {
-        const x = xOf(i), y = yOf(s.lat);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
+      for (let i = iMin; i <= iMax; i++) {
+        const x = xOf(i), y = yOf(arr[i].lat);
+        if (i === iMin) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
       ctx.stroke();
     };
     drawLine(sC, "rgba(251, 113, 133, 0.75)", 1.3);
     drawLine(sP, "#38bdf8", 1.8);
 
-    drawCursor(ctx, xOf(STATE.t), padT, ph);
+    if (STATE.t >= vStart && STATE.t <= vEnd && iMax >= iMin) {
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(xOf(STATE.t), yOf(sP[STATE.t].lat), 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    drawCursor(ctx, xOf(STATE.t), padL, pw, padT, ph);
+    drawXAxisTicks(ctx, padL, pw, h - 6, vStart, vEnd);
   }
 
   // ---- Tab 2: Scorecard, Cut Usage, CDF ----
