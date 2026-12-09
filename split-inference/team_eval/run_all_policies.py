@@ -264,6 +264,13 @@ def init(state):
     OBJ.update(state.get("obj", {}))
 
 
+ONLY = {"names": None}   # --only: tune/evaluate just these policies (references oracle/best_fixed/fix:* always run)
+
+
+def want(name):
+    return ONLY["names"] is None or name in ONLY["names"]
+
+
 OBJ = {"kind": "mean"}   # mean = pooled mean ms (default); composite = Nghia's tuning score (--objective composite)
 
 
@@ -356,6 +363,8 @@ def tune_fold(model, profile, train, rtts, ds, ts, link, workers, owners=("kyuhe
         # Nghia: two-stage grids, same objective (mean)
         if "nghia" in owners:
             for kind, s1, s2, lab in (("p1", p1_stage1, p1_stage2, p1_label), ("p2", p2_stage1, p2_stage2, p2_label)):
+                if not want("adaptive_p1" if kind == "p1" else "ans_ns"):
+                    continue
                 c1 = s1()
                 r1 = pmap(ex, [(kind, i, c) for i, c in enumerate(c1)])
                 b1 = min(r1, key=r1.get)
@@ -396,7 +405,8 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link, own
                 for fam in KY_FAMILIES:
                     t = tuned[fam]
                     res[fam] = run(make_policy(fam, t["probe_every"], **t["params"]), sc, bws, link)
-                res["last+probe0"] = run(make_policy("last", 0), sc, bws, link)
+                if want("last+probe0"):
+                    res["last+probe0"] = run(make_policy("last", 0), sc, bws, link)
             if "cuong" in owners:
                 for fam in CU_FAMILIES:
                     t = tuned[fam]
@@ -404,10 +414,13 @@ def evaluate(model, profile, test, scs, cu_states, tuned, fixed_train, link, own
                     st = cu_states[(st_kind, t["params"]["n_bins"], t["params"]["tail_weight"])]
                     res[fam] = run(cu_make(fam, t["probe_every"], **t["params"], model_state=st), sc, bws, link)
             if "nghia" in owners:
-                res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
-                res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
-                van = make_vanilla_ans_policy(p2_base(), name="vanilla_ans")
-                res["vanilla_ans"] = run(NghiaWrap(lambda: copy.deepcopy(van), "van", model), sc, bws, link)
+                if want("adaptive_p1"):
+                    res["adaptive_p1"] = run(NghiaWrap(p1_factory(tuned["adaptive_p1"]["cfg"]), "p1", model), sc, bws, link)
+                if want("ans_ns"):
+                    res["ans_ns"] = run(NghiaWrap(p2_factory(tuned["ans_ns"]["cfg"]), "p2", model), sc, bws, link)
+                if want("vanilla_ans"):
+                    van = make_vanilla_ans_policy(p2_base(), name="vanilla_ans")
+                    res["vanilla_ans"] = run(NghiaWrap(lambda: copy.deepcopy(van), "van", model), sc, bws, link)
             for name, x in res.items():
                 g = groups.setdefault((r, name), {"lat": [], "olat": [], "hlat": [], "cuts": [], "pairs": [],
                                                    "dns": [], "probes": 0})
@@ -458,6 +471,12 @@ def main():
     ap.add_argument("--owners", default="kyuhee,cuong,nghia",
                     help="comma-separated subset of policy owners to run: kyuhee, cuong, nghia (default: all three)")
     ap.add_argument("--workers", type=int, default=max(1, min(9, (os.cpu_count() or 2) - 1)))
+    ap.add_argument("--lomo-modes", default=None, metavar="MODES",
+                    help="with --lomo-7030: keep only the folds whose held-out mode is listed (e.g. car). "
+                         "Per-fold results are unchanged; the pooled rows then cover these folds only")
+    ap.add_argument("--only", default=None, metavar="POLICIES",
+                    help="comma-separated policies to tune and evaluate (e.g. exp_tmo); oracle and best_fixed always run. "
+                         "Default: all. Other policies' results are unchanged by this option (deterministic simulator)")
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
     owners = tuple(x.strip().lower() for x in a.owners.split(",") if x.strip())
@@ -472,6 +491,11 @@ def main():
     OBJ["kind"] = a.objective
     if a.hyst:
         CU_FAMILIES.update(HYST_FAMILIES)
+    if a.only:
+        ONLY["names"] = set(a.only.split(","))
+        for fams in (KY_FAMILIES, CU_FAMILIES):
+            for k in [k for k in fams if k not in ONLY["names"]]:
+                del fams[k]
     stress = None
     if a.test_trace:
         with a.test_trace.open() as f:
@@ -492,11 +516,13 @@ def main():
         for seed in a.lomo_7030.split(","):
             h = held_out_30(seed)
             for mode in sorted({k.split("_")[1] for k in traces}):
+                if a.lomo_modes and mode not in a.lomo_modes.split(","):
+                    continue
                 unseen = sorted(k for k in traces if k.split("_")[1] == mode)
                 seen30 = [k for k in h if k.split("_")[1] != mode]
                 split_test[f"seed{seed}_{mode}"] = sorted(unseen + seen30)
                 lomo_part[f"seed{seed}_{mode}"] = {"unseen_mode": unseen, "seen_mode_30": seen30}
-        a.folds = "lomo7030_" + a.lomo_7030.replace(",", "")
+        a.folds = "lomo7030_" + a.lomo_7030.replace(",", "") + (f"_{a.lomo_modes.replace(',', '-')}" if a.lomo_modes else "")
     if a.split_7030:
         import random
         for seed in a.split_7030.split(","):
@@ -513,7 +539,7 @@ def main():
     owners_tag = "" if set(owners) == {"kyuhee", "cuong", "nghia"} else "_" + "-".join(owners)
     prof_tag = {"team": "", "monotonic": "mono", "monotonic_nhwc": "mononhwc"}[a.profile_set]
     a.out = a.out or HERE / "results" / (f"{a.folds.replace(',', '-')}_{a.link}_M5{prof_tag}_{a.ds:g}x{a.ts:g}"
-                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + ("_hyst" if a.hyst else "") + ("_objcomp" if a.objective == "composite" else "") + owners_tag + time.strftime("_%Y%m%d_%H%M%S"))
+                                        + ("_norow0" if a.drop_row0 else "") + (("_timeout_localfinish" if a.timeout_local_finish else "_timeout") if TIMEOUT["on"] else "") + (f"_sw{a.switch_cost:g}" if a.switch_cost else "") + ("_hyst" if a.hyst else "") + ("_objcomp" if a.objective == "composite" else "") + owners_tag + (f"_only-{a.only.replace(',', '-')}" if a.only else "") + time.strftime("_%Y%m%d_%H%M%S"))
     a.out.mkdir(parents=True, exist_ok=True)
     rows, lines = [], []
 
