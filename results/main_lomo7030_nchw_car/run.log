@@ -1,0 +1,31 @@
+=== EE49904 Split Inference Eval | layout=nchw | 25x/40x | rtts=[5.0, 20.0, 50.0] | drop_row0=True | timeout=True | local_finish=True | sw=0ms | disable_probe=False | split=lomo7030 (5 folds) | policies=['exp_lat', 'exp_lat_cvar', 'exp_tmo'] ===
+
+[mobilenet_v3_large | seed0_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.5s | exp_lat: 224.5ms (+0.1%) | exp_lat_cvar: 240.6ms (-7.1%) | exp_tmo: 211.2ms (+6.0%)
+
+[mobilenet_v3_large | seed1_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.7s | exp_lat: 245.3ms (+3.4%) | exp_lat_cvar: 259.1ms (-2.1%) | exp_tmo: 240.1ms (+5.4%)
+
+[mobilenet_v3_large | seed2_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.5s | exp_lat: 250.4ms (+1.4%) | exp_lat_cvar: 262.6ms (-3.4%) | exp_tmo: 233.3ms (+8.2%)
+
+[mobilenet_v3_large | seed3_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.9s | exp_lat: 221.8ms (+2.1%) | exp_lat_cvar: 228.3ms (-0.8%) | exp_tmo: 213.8ms (+5.6%)
+
+[mobilenet_v3_large | seed4_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.7s | exp_lat: 273.1ms (+9.1%) | exp_lat_cvar: 292.7ms (+2.5%) | exp_tmo: 270.2ms (+10.1%)
+
+[resnet18 | seed0_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.1s | exp_lat: 138.3ms (-0.0%) | exp_lat_cvar: 138.3ms (-0.0%) | exp_tmo: 138.3ms (-0.0%)
+
+[resnet18 | seed1_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.1s | exp_lat: 138.3ms (-0.0%) | exp_lat_cvar: 138.3ms (-0.0%) | exp_tmo: 138.3ms (-0.0%)
+
+[resnet18 | seed2_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.2s | exp_lat: 138.3ms (-0.0%) | exp_lat_cvar: 138.3ms (-0.0%) | exp_tmo: 138.3ms (-0.0%)
+
+[resnet18 | seed3_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.4s | exp_lat: 138.3ms (-0.0%) | exp_lat_cvar: 138.3ms (-0.0%) | exp_tmo: 138.3ms (-0.0%)
+
+[resnet18 | seed4_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 7.2s | exp_lat: 138.3ms (-0.0%) | exp_lat_cvar: 138.3ms (-0.0%) | exp_tmo: 138.3ms (-0.0%)

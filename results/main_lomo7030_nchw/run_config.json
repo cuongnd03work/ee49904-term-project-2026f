@@ -39,9 +39,9 @@
     "exp_tmo"
   ],
   "profile_sha256": {
-    "mobilenet_v3_large": "ce119b941535",
-    "resnet18": "6e30fbc829f3"
+    "mobilenet_v3_large": "d4b87238f9cb",
+    "resnet18": "a4812bf5eebf"
   },
-  "git_commit": "39a4087",
-  "created_at": "2026-12-09 15:53:35"
+  "git_commit": "737b803",
+  "created_at": "2026-12-09 21:52:46"
 }

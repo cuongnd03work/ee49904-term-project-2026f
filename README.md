@@ -122,6 +122,9 @@ python3 run_reproduce.py --stage q1
 
 # 2. Official Main Evaluation (25 folds, both models)
 #    -> results/main_lomo7030_nchw/ and results/main_lomo7030_nhwc/
+#    results/main_lomo7030_nchw/ was run on the Apple M5 used in the report, so its decision
+#    times (decide_us_*) are the ones the report cites; all other metrics are deterministic
+#    and identical on any machine.
 python3 run_reproduce.py --stage main --layout nchw --workers 8
 python3 run_reproduce.py --stage main --layout nhwc --workers 8
 
@@ -138,8 +141,10 @@ python3 run_reproduce.py --stage all --layout nhwc --workers 8
 
 ### Targeted commands
 ```bash
-# Run a single unseen mode (e.g., car or train) across all 5 seeds:
-python3 src/evaluation/run_eval.py --layout nchw --modes car --seeds 0,1,2,3,4 --workers 8
+# Run a single unseen mode (e.g., car or train) across all 5 seeds.
+# The report's car-held-out columns (Table IV, R5) come from this run:
+#    -> results/main_lomo7030_nchw_car/
+python3 src/evaluation/run_eval.py --layout nchw --modes car --seeds 0,1,2,3,4 --workers 8 --out results/main_lomo7030_nchw_car
 
 # Run specific ablations only (e.g., A4 switch-cost and A5 w-sweep):
 python3 src/evaluation/run_ablations.py --layout nchw --which A4,A5 --workers 8
