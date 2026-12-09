@@ -21,7 +21,7 @@ Two outputs:
      - compute sensitivity   offloading cuts' dev/remote scaled by the live/profile ratio (x) or
                              shifted by the live-profile difference (+ms); all_local unchanged
    The live terms are read from `results/q1_q2/q2_live_runs/*.jsonl` (records of the kit's
-   `split_serve.py --selftest`, 1x/1x, RTT 20 ms, NCHW, 2026-12-03).
+   `split_serve.py --selftest`, 1x/1x, RTT 20 ms: the primary sweep of 2026-12-03 and the 5-repeat parity sweep of 2026-12-07).
 
     python src/evaluation/run_q1_q2_regimes.py          # both outputs, < 1 s, stdlib only
 """

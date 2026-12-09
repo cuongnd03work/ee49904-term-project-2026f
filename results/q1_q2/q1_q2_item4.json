@@ -2,28 +2,28 @@
   "ds": 25.0,
   "ts": 40.0,
   "measured": {
-    "n_requests_records": 66,
+    "n_requests_records": 96,
     "hdr_bytes_live": 1577.0,
-    "tr_fixed_ms": 1.0481400000000107,
-    "rtt_over_ms": 4.57715,
+    "tr_fixed_ms": 1.0134299999999978,
+    "rtt_over_ms": 4.229050000000001,
     "ratio": {
       "mobilenet_v3_large": {
-        "dev": 1.2998082426704478,
-        "rem": 1.2255138058152826
+        "dev": 1.3867951071946032,
+        "rem": 1.5356275410212663
       },
       "resnet18": {
-        "dev": 3.823055139097118,
-        "rem": 4.341957124745802
+        "dev": 3.927274161787558,
+        "rem": 4.874263862332696
       }
     },
     "delta": {
       "mobilenet_v3_large": {
-        "dev": 1.0532000000000001,
-        "rem": 9.090850000000003
+        "dev": 1.0939500000000002,
+        "rem": 22.383499999999998
       },
       "resnet18": {
-        "dev": 9.988199999999999,
-        "rem": 9.64995
+        "dev": 9.22,
+        "rem": 10.1844
       }
     }
   },
@@ -142,11 +142,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 0.975
+            "bw_hi_mbps": 0.974
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 0.975,
+            "bw_lo_mbps": 0.974,
             "bw_hi_mbps": 2.99
           },
           {
@@ -196,11 +196,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 0.981
+            "bw_hi_mbps": 0.98
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 0.981,
+            "bw_lo_mbps": 0.98,
             "bw_hi_mbps": 2.99
           },
           {
@@ -267,26 +267,26 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.107
+            "bw_hi_mbps": 1.149
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.107,
-            "bw_hi_mbps": 2.3
+            "bw_lo_mbps": 1.149,
+            "bw_hi_mbps": 2.156
           },
           {
             "cut": "features4_7",
-            "bw_lo_mbps": 2.3,
-            "bw_hi_mbps": 8.601
+            "bw_lo_mbps": 2.156,
+            "bw_hi_mbps": 8.063
           },
           {
             "cut": "features2_4",
-            "bw_lo_mbps": 8.601,
-            "bw_hi_mbps": 37.019
+            "bw_lo_mbps": 8.063,
+            "bw_hi_mbps": 34.696
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 37.019,
+            "bw_lo_mbps": 34.696,
             "bw_hi_mbps": null
           }
         ],
@@ -294,11 +294,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 0.994
+            "bw_hi_mbps": 1.013
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 0.994,
+            "bw_lo_mbps": 1.013,
             "bw_hi_mbps": 2.99
           },
           {
@@ -309,11 +309,11 @@
           {
             "cut": "features2_4",
             "bw_lo_mbps": 11.181,
-            "bw_hi_mbps": 47.172
+            "bw_hi_mbps": 47.135
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 47.172,
+            "bw_lo_mbps": 47.135,
             "bw_hi_mbps": null
           }
         ]
@@ -458,11 +458,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.0
+            "bw_hi_mbps": 0.999
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.0,
+            "bw_lo_mbps": 0.999,
             "bw_hi_mbps": 2.99
           },
           {
@@ -534,11 +534,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 0.599
+            "bw_hi_mbps": 0.598
           },
           {
             "cut": "features4_7",
-            "bw_lo_mbps": 0.599,
+            "bw_lo_mbps": 0.598,
             "bw_hi_mbps": 5.387
           },
           {
@@ -556,26 +556,26 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.133
+            "bw_hi_mbps": 1.178
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.133,
-            "bw_hi_mbps": 2.3
+            "bw_lo_mbps": 1.178,
+            "bw_hi_mbps": 2.156
           },
           {
             "cut": "features4_7",
-            "bw_lo_mbps": 2.3,
-            "bw_hi_mbps": 8.601
+            "bw_lo_mbps": 2.156,
+            "bw_hi_mbps": 8.063
           },
           {
             "cut": "features2_4",
-            "bw_lo_mbps": 8.601,
-            "bw_hi_mbps": 37.019
+            "bw_lo_mbps": 8.063,
+            "bw_hi_mbps": 34.696
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 37.019,
+            "bw_lo_mbps": 34.696,
             "bw_hi_mbps": null
           }
         ],
@@ -583,11 +583,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.016
+            "bw_hi_mbps": 1.035
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.016,
+            "bw_lo_mbps": 1.035,
             "bw_hi_mbps": 2.99
           },
           {
@@ -598,11 +598,11 @@
           {
             "cut": "features2_4",
             "bw_lo_mbps": 11.181,
-            "bw_hi_mbps": 47.172
+            "bw_hi_mbps": 47.135
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 47.172,
+            "bw_lo_mbps": 47.135,
             "bw_hi_mbps": null
           }
         ]
@@ -774,11 +774,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.045
+            "bw_hi_mbps": 1.044
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.045,
+            "bw_lo_mbps": 1.044,
             "bw_hi_mbps": 2.99
           },
           {
@@ -845,26 +845,26 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.189
+            "bw_hi_mbps": 1.239
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.189,
-            "bw_hi_mbps": 2.3
+            "bw_lo_mbps": 1.239,
+            "bw_hi_mbps": 2.156
           },
           {
             "cut": "features4_7",
-            "bw_lo_mbps": 2.3,
-            "bw_hi_mbps": 8.601
+            "bw_lo_mbps": 2.156,
+            "bw_hi_mbps": 8.063
           },
           {
             "cut": "features2_4",
-            "bw_lo_mbps": 8.601,
-            "bw_hi_mbps": 37.019
+            "bw_lo_mbps": 8.063,
+            "bw_hi_mbps": 34.696
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 37.019,
+            "bw_lo_mbps": 34.696,
             "bw_hi_mbps": null
           }
         ],
@@ -872,11 +872,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 1.061
+            "bw_hi_mbps": 1.081
           },
           {
             "cut": "features7_13",
-            "bw_lo_mbps": 1.061,
+            "bw_lo_mbps": 1.081,
             "bw_hi_mbps": 2.99
           },
           {
@@ -887,11 +887,11 @@
           {
             "cut": "features2_4",
             "bw_lo_mbps": 11.181,
-            "bw_hi_mbps": 47.172
+            "bw_hi_mbps": 47.135
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 47.172,
+            "bw_lo_mbps": 47.135,
             "bw_hi_mbps": null
           }
         ]
@@ -951,11 +951,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 36.938
+            "bw_hi_mbps": 36.929
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 36.938,
+            "bw_lo_mbps": 36.929,
             "bw_hi_mbps": null
           }
         ],
@@ -963,11 +963,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 37.963
+            "bw_hi_mbps": 37.859
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 37.963,
+            "bw_lo_mbps": 37.859,
             "bw_hi_mbps": null
           }
         ],
@@ -975,11 +975,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 38.278
+            "bw_hi_mbps": 38.162
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 38.278,
+            "bw_lo_mbps": 38.162,
             "bw_hi_mbps": null
           }
         ],
@@ -999,11 +999,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 40.182
+            "bw_hi_mbps": 40.054
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 40.182,
+            "bw_lo_mbps": 40.054,
             "bw_hi_mbps": null
           }
         ],
@@ -1011,11 +1011,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 38.419
+            "bw_hi_mbps": 38.325
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 38.419,
+            "bw_lo_mbps": 38.325,
             "bw_hi_mbps": null
           }
         ],
@@ -1023,11 +1023,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 41.448
+            "bw_hi_mbps": 41.502
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 41.448,
+            "bw_lo_mbps": 41.502,
             "bw_hi_mbps": null
           }
         ]
@@ -1085,11 +1085,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 41.724
+            "bw_hi_mbps": 41.712
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 41.724,
+            "bw_lo_mbps": 41.712,
             "bw_hi_mbps": null
           }
         ],
@@ -1097,11 +1097,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 43.036
+            "bw_hi_mbps": 42.903
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 43.036,
+            "bw_lo_mbps": 42.903,
             "bw_hi_mbps": null
           }
         ],
@@ -1109,11 +1109,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 43.442
+            "bw_hi_mbps": 43.293
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 43.442,
+            "bw_lo_mbps": 43.293,
             "bw_hi_mbps": null
           }
         ],
@@ -1133,11 +1133,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 45.911
+            "bw_hi_mbps": 45.744
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 45.911,
+            "bw_lo_mbps": 45.744,
             "bw_hi_mbps": null
           }
         ],
@@ -1145,11 +1145,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 43.623
+            "bw_hi_mbps": 43.502
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 43.623,
+            "bw_lo_mbps": 43.502,
             "bw_hi_mbps": null
           }
         ],
@@ -1157,11 +1157,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 47.57
+            "bw_hi_mbps": 47.641
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 47.57,
+            "bw_lo_mbps": 47.641,
             "bw_hi_mbps": null
           }
         ]
@@ -1219,11 +1219,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 56.318
+            "bw_hi_mbps": 56.295
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 56.318,
+            "bw_lo_mbps": 56.295,
             "bw_hi_mbps": null
           }
         ],
@@ -1231,11 +1231,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 58.734
+            "bw_hi_mbps": 58.487
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 58.734,
+            "bw_lo_mbps": 58.487,
             "bw_hi_mbps": null
           }
         ],
@@ -1243,11 +1243,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 59.493
+            "bw_hi_mbps": 59.213
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 59.493,
+            "bw_lo_mbps": 59.213,
             "bw_hi_mbps": null
           }
         ],
@@ -1267,11 +1267,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 64.222
+            "bw_hi_mbps": 63.897
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 64.222,
+            "bw_lo_mbps": 63.897,
             "bw_hi_mbps": null
           }
         ],
@@ -1279,11 +1279,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 59.833
+            "bw_hi_mbps": 59.605
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 59.833,
+            "bw_lo_mbps": 59.605,
             "bw_hi_mbps": null
           }
         ],
@@ -1291,11 +1291,11 @@
           {
             "cut": "all_local",
             "bw_lo_mbps": 0.0,
-            "bw_hi_mbps": 67.517
+            "bw_hi_mbps": 67.66
           },
           {
             "cut": "input",
-            "bw_lo_mbps": 67.517,
+            "bw_lo_mbps": 67.66,
             "bw_hi_mbps": null
           }
         ]
