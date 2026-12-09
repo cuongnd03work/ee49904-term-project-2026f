@@ -6,7 +6,7 @@ identical on any machine (laptop or Linux server).
 
 Examples:
     python run_reproduce.py --stage smoke       # Fast end-to-end verification (~10 s)
-    python run_reproduce.py --stage q1          # Exact Q1 regime boundaries (< 1 s)
+    python run_reproduce.py --stage q1          # Exact Q1 boundaries + Q2 item 4 corrections (< 1 s)
     python run_reproduce.py --stage main        # Official 25-fold LOMO+70/30 run
     python run_reproduce.py --stage ablations   # Official A1–A5 ablations
     python run_reproduce.py --stage all         # Full suite: q1 + main + ablations
@@ -52,7 +52,7 @@ def main() -> None:
         return
 
     if args.stage in ("q1", "all"):
-        _run([py, "src/evaluation/run_q1_regimes.py", "--models", args.models])
+        _run([py, "src/evaluation/run_q1_q2_regimes.py", "--models", args.models])
 
     if args.stage in ("main", "all"):
         _run([

@@ -30,11 +30,11 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 │       ├── metrics.py                     # All evaluation metrics (see docs/METRICS_GUIDE.md)
 │       ├── run_eval.py                    # Main LOMO+70/30 & LOMO evaluator
 │       ├── run_ablations.py               # Ablation suite A1–A5
-│       └── run_q1_regimes.py              # Exact Q1 regime boundary solver
+│       └── run_q1_q2_regimes.py           # Exact Q1 boundaries (paper model + frozen profile) and Q2 item 4 corrections
 ├── scripts/
 │   └── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
 ├── results/
-│   └── q1_q2/                             # Exact Q1 boundaries, Q2 live parity, switch-cost measurements
+│   └── q1_q2/                             # Exact Q1 boundaries, Q2 item 4 corrections, Q2 live records (q2_live_runs/), live parity, switch-cost measurements
 ├── docs/
 │   ├── METRICS_GUIDE.md                   # Exact formulas & definitions of every metric
 │   ├── EXPERIMENT_PROTOCOL.md             # Frozen protocol, 70/30 counts, clauses, ablations
@@ -101,8 +101,11 @@ All commands default to the frozen team protocol:
 
 ### Full reproduction commands (adjust `--workers` to your CPU core count)
 ```bash
-# 1. Exact Q1 regime boundaries for both NCHW and NHWC (< 1 s)
-#    -> results/q1_q2/q1_boundaries_frozen.md
+# 1. Exact Q1 regime boundaries for both NCHW and NHWC, plus Q2 item 4 (< 1 s)
+#    -> results/q1_q2/q1_boundaries_frozen.md  (frozen profile, as used by the policy evaluation)
+#    -> results/q1_q2/q1_q2_item4.md           (Q1 paper model without ser/deser/header, then each measured
+#                                               Q2 term added: header, ser/deser, transfer overhead, RTT
+#                                               overshoot, NHWC, compute-gap sensitivity)
 python3 run_reproduce.py --stage q1
 
 # 2. Official Main Evaluation (25 folds, both models)

@@ -178,7 +178,7 @@ All ablations run on the exact same frozen profile, split, and defaults (`no_row
 7. **Slide 7 — Q3 (AI-Native System Co-Design — Gap 4) & Live Demo / Backup Video (`<= 2 min`):** Architectural co-design proposal for bounded, verifiable autonomy grounded in our Q1/Q2/Extension A failure modes.
 
 #### Remaining Experiments for Q1 / Q2 / Q3
-- **Q1:** Exact solver (`src/evaluation/run_q1_regimes.py`) already ran for NCHW (< 1 s); re-run once Cuong delivers the NHWC monotonic profiles.
+- **Q1:** Exact solver (`src/evaluation/run_q1_q2_regimes.py`) already ran for NCHW (< 1 s); re-run once Cuong delivers the NHWC monotonic profiles.
 - **Q2:** Already complete (`results/q1_q2/q2_live_parity_sweep.md` & `measured_switch_cost.md`).
 - **Q3:** Pure architectural analysis & co-design proposal (no additional simulator runs required).
 
@@ -219,7 +219,7 @@ ee49904-term-project-2026f/
 │       ├── metrics.py                     # All metrics matching docs/METRICS_GUIDE.md
 │       ├── run_eval.py                    # Unified LOMO+70/30 & LOMO evaluator
 │       ├── run_ablations.py               # Official A1–A5 ablation runner
-│       └── run_q1_regimes.py              # Exact Q1 analytical boundary solver
+│       └── run_q1_q2_regimes.py           # Exact Q1 boundaries + Q2 item 4 corrections
 ├── results/
 │   └── q1_q2/                             # Exact Q1 boundaries + preserved Q2 live parity & switch-cost evidence
 ├── docs/

@@ -7,7 +7,7 @@ Structured reference aligning our empirical evidence with the 6-page IEEE Final 
 ## Q1 — Regime Boundaries & Layout Sensitivity
 
 - **Question:** Where does the optimal split point transition as bandwidth changes, and do those boundaries hold across models and memory layouts?
-- **Exact frozen-profile boundaries (25x/40x, RTT 20 ms, `src/evaluation/run_q1_regimes.py`):**
+- **Exact frozen-profile boundaries (25x/40x, RTT 20 ms, `src/evaluation/run_q1_q2_regimes.py`):**
   - `mobilenet_v3_large` (NCHW): 4 transitions (`all_local -> features7_13 -> features4_7 -> features2_4 -> input`). Because `features13_17` dominates CPU execution (~73% of local runtime on Apple Silicon PyTorch NCHW), intermediate bottleneck cuts (`features7_13` = 89.5 KB, `features4_7` = 127 KB, `features2_4` = 303 KB) create a rich 5-regime split landscape.
   - `resnet18` (NCHW): 1 transition (`all_local -> input` around ~41 Mb/s). Because `all_local` is already fast (`138.3 ms` at 25x), offloading rarely pays off under typical 4G/LTE bandwidths.
 - **Layout sensitivity (`results/q1_q2/q1_measured_nchw_vs_nhwc.md`):**

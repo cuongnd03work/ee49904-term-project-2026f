@@ -1,0 +1,1305 @@
+{
+  "ds": 25.0,
+  "ts": 40.0,
+  "measured": {
+    "n_requests_records": 66,
+    "hdr_bytes_live": 1577.0,
+    "tr_fixed_ms": 1.0481400000000107,
+    "rtt_over_ms": 4.57715,
+    "ratio": {
+      "mobilenet_v3_large": {
+        "dev": 1.2998082426704478,
+        "rem": 1.2255138058152826
+      },
+      "resnet18": {
+        "dev": 3.823055139097118,
+        "rem": 4.341957124745802
+      }
+    },
+    "delta": {
+      "mobilenet_v3_large": {
+        "dev": 1.0532000000000001,
+        "rem": 9.090850000000003
+      },
+      "resnet18": {
+        "dev": 9.988199999999999,
+        "rem": 9.64995
+      }
+    }
+  },
+  "variants": {
+    "mobilenet_v3_large": {
+      "5.0": {
+        "Q1 paper model": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.954
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.954,
+            "bw_hi_mbps": 2.988
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.988,
+            "bw_hi_mbps": 11.178
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.178,
+            "bw_hi_mbps": 47.97
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.97,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ payload header": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.973
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.973,
+            "bw_hi_mbps": 2.988
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.988,
+            "bw_hi_mbps": 11.178
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.178,
+            "bw_hi_mbps": 47.97
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.97,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ ser/deser": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.955
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.955,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.973
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.973,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ transfer overhead": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.975
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.975,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ RTT overshoot": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.979
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.979,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "all measured terms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.981
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.981,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.591
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 0.591,
+            "bw_hi_mbps": 5.387
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 5.387,
+            "bw_hi_mbps": 9.26
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 9.26,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC + all": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.593
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 0.593,
+            "bw_hi_mbps": 5.387
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 5.387,
+            "bw_hi_mbps": 9.26
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 9.26,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute x ratio": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.107
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.107,
+            "bw_hi_mbps": 2.3
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.3,
+            "bw_hi_mbps": 8.601
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 8.601,
+            "bw_hi_mbps": 37.019
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 37.019,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute + ms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.994
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.994,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 47.172
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.172,
+            "bw_hi_mbps": null
+          }
+        ]
+      },
+      "20.0": {
+        "Q1 paper model": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.974
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.974,
+            "bw_hi_mbps": 2.988
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.988,
+            "bw_hi_mbps": 11.178
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.178,
+            "bw_hi_mbps": 47.97
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.97,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ payload header": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.993
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.993,
+            "bw_hi_mbps": 2.988
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.988,
+            "bw_hi_mbps": 11.178
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.178,
+            "bw_hi_mbps": 47.97
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.97,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ ser/deser": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.974
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.974,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.993
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.993,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ transfer overhead": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.995
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 0.995,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ RTT overshoot": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.0
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.0,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "all measured terms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.001
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.001,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.597
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 0.597,
+            "bw_hi_mbps": 5.387
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 5.387,
+            "bw_hi_mbps": 9.26
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 9.26,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC + all": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.599
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 0.599,
+            "bw_hi_mbps": 5.387
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 5.387,
+            "bw_hi_mbps": 9.26
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 9.26,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute x ratio": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.133
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.133,
+            "bw_hi_mbps": 2.3
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.3,
+            "bw_hi_mbps": 8.601
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 8.601,
+            "bw_hi_mbps": 37.019
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 37.019,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute + ms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.016
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.016,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 47.172
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.172,
+            "bw_hi_mbps": null
+          }
+        ]
+      },
+      "50.0": {
+        "Q1 paper model": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.016
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.016,
+            "bw_hi_mbps": 2.988
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.988,
+            "bw_hi_mbps": 11.178
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.178,
+            "bw_hi_mbps": 47.97
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.97,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ payload header": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.036
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.036,
+            "bw_hi_mbps": 2.988
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.988,
+            "bw_hi_mbps": 11.178
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.178,
+            "bw_hi_mbps": 47.97
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.97,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ ser/deser": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.017
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.017,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.037
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.037,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ transfer overhead": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.038
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.038,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ RTT overshoot": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.043
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.043,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "all measured terms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.045
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.045,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 48.166
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 48.166,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.607
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 0.607,
+            "bw_hi_mbps": 5.387
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 5.387,
+            "bw_hi_mbps": 9.26
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 9.26,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC + all": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 0.609
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 0.609,
+            "bw_hi_mbps": 5.387
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 5.387,
+            "bw_hi_mbps": 9.26
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 9.26,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute x ratio": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.189
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.189,
+            "bw_hi_mbps": 2.3
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.3,
+            "bw_hi_mbps": 8.601
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 8.601,
+            "bw_hi_mbps": 37.019
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 37.019,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute + ms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 1.061
+          },
+          {
+            "cut": "features7_13",
+            "bw_lo_mbps": 1.061,
+            "bw_hi_mbps": 2.99
+          },
+          {
+            "cut": "features4_7",
+            "bw_lo_mbps": 2.99,
+            "bw_hi_mbps": 11.181
+          },
+          {
+            "cut": "features2_4",
+            "bw_lo_mbps": 11.181,
+            "bw_hi_mbps": 47.172
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.172,
+            "bw_hi_mbps": null
+          }
+        ]
+      }
+    },
+    "resnet18": {
+      "5.0": {
+        "Q1 paper model": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 36.181
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 36.181,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ payload header": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 36.283
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 36.283,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ ser/deser": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 36.541
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 36.541,
+            "bw_hi_mbps": null
+          }
+        ],
+        "frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 36.645
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 36.645,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ transfer overhead": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 36.938
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 36.938,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ RTT overshoot": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 37.963
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 37.963,
+            "bw_hi_mbps": null
+          }
+        ],
+        "all measured terms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 38.278
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 38.278,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 38.386
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 38.386,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC + all": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 40.182
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 40.182,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute x ratio": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 38.419
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 38.419,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute + ms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 41.448
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 41.448,
+            "bw_hi_mbps": null
+          }
+        ]
+      },
+      "20.0": {
+        "Q1 paper model": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 40.775
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 40.775,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ payload header": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 40.891
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 40.891,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ ser/deser": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 41.233
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 41.233,
+            "bw_hi_mbps": null
+          }
+        ],
+        "frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 41.35
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 41.35,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ transfer overhead": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 41.724
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 41.724,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ RTT overshoot": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 43.036
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 43.036,
+            "bw_hi_mbps": null
+          }
+        ],
+        "all measured terms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 43.442
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 43.442,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 43.581
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 43.581,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC + all": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 45.911
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 45.911,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute x ratio": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 43.623
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 43.623,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute + ms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 47.57
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 47.57,
+            "bw_hi_mbps": null
+          }
+        ]
+      },
+      "50.0": {
+        "Q1 paper model": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 54.655
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 54.655,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ payload header": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 54.81
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 54.81,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ ser/deser": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 55.481
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 55.481,
+            "bw_hi_mbps": null
+          }
+        ],
+        "frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 55.638
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 55.638,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ transfer overhead": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 56.318
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 56.318,
+            "bw_hi_mbps": null
+          }
+        ],
+        "+ RTT overshoot": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 58.734
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 58.734,
+            "bw_hi_mbps": null
+          }
+        ],
+        "all measured terms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 59.493
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 59.493,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC frozen profile": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 59.753
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 59.753,
+            "bw_hi_mbps": null
+          }
+        ],
+        "NHWC + all": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 64.222
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 64.222,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute x ratio": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 59.833
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 59.833,
+            "bw_hi_mbps": null
+          }
+        ],
+        "sens.: compute + ms": [
+          {
+            "cut": "all_local",
+            "bw_lo_mbps": 0.0,
+            "bw_hi_mbps": 67.517
+          },
+          {
+            "cut": "input",
+            "bw_lo_mbps": 67.517,
+            "bw_hi_mbps": null
+          }
+        ]
+      }
+    }
+  }
+}
