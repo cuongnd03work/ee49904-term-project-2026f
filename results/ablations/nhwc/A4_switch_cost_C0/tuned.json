@@ -1,0 +1,2419 @@
+{
+  "mobilenet_v3_large": {
+    "seed0_bus": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 474.183
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 522.567
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 454.713
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0002.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0004.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_bus_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0005.csv",
+          "report_bus_0006.csv",
+          "report_bus_0007.csv",
+          "report_bus_0008.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_bus_0011.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0001.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_foot_0004.csv",
+          "report_foot_0008.csv",
+          "report_train_0001.csv",
+          "report_tram_0001.csv",
+          "report_tram_0003.csv"
+        ]
+      }
+    },
+    "seed0_car": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 466.166
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 15,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 515.38
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 447.356
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0004.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_car_0001.csv",
+          "report_car_0002.csv",
+          "report_car_0003.csv",
+          "report_car_0004.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_foot_0004.csv",
+          "report_foot_0008.csv",
+          "report_train_0001.csv",
+          "report_tram_0001.csv",
+          "report_tram_0003.csv"
+        ]
+      }
+    },
+    "seed0_foot": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 440.998
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 486.004
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 424.48
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_foot_0001.csv",
+          "report_foot_0002.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_foot_0006.csv",
+          "report_foot_0007.csv",
+          "report_foot_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_train_0001.csv",
+          "report_tram_0001.csv",
+          "report_tram_0003.csv"
+        ]
+      }
+    },
+    "seed0_train": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 425.652
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 470.495
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 10,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 406.434
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0004.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_train_0001.csv",
+          "report_train_0002.csv",
+          "report_train_0003.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_foot_0004.csv",
+          "report_foot_0008.csv",
+          "report_tram_0001.csv",
+          "report_tram_0003.csv"
+        ]
+      }
+    },
+    "seed0_tram": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 423.294
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 466.948
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 404.057
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0004.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_tram_0001.csv",
+          "report_tram_0002.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv",
+          "report_tram_0005.csv",
+          "report_tram_0006.csv",
+          "report_tram_0007.csv",
+          "report_tram_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_foot_0004.csv",
+          "report_foot_0008.csv",
+          "report_train_0001.csv"
+        ]
+      }
+    },
+    "seed1_bus": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 441.705
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 500.661
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 424.388
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_car_0001.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0002.csv",
+        "report_car_0005.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_train_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_bus_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0005.csv",
+          "report_bus_0006.csv",
+          "report_bus_0007.csv",
+          "report_bus_0008.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_bus_0011.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_car_0002.csv",
+          "report_car_0005.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_train_0002.csv",
+          "report_tram_0005.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed1_car": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 415.67
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 474.726
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 401.935
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0008.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_train_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_car_0001.csv",
+          "report_car_0002.csv",
+          "report_car_0003.csv",
+          "report_car_0004.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0003.csv",
+          "report_bus_0008.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_train_0002.csv",
+          "report_tram_0005.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed1_foot": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 392.671
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 439.888
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 385.41
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0008.csv",
+        "report_car_0002.csv",
+        "report_car_0005.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_foot_0001.csv",
+          "report_foot_0002.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_foot_0006.csv",
+          "report_foot_0007.csv",
+          "report_foot_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0003.csv",
+          "report_bus_0008.csv",
+          "report_car_0002.csv",
+          "report_car_0005.csv",
+          "report_train_0002.csv",
+          "report_tram_0005.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed1_train": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 361.102
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 422.961
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 15,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 352.897
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0008.csv",
+        "report_car_0002.csv",
+        "report_car_0005.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0005.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_train_0001.csv",
+          "report_train_0002.csv",
+          "report_train_0003.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0003.csv",
+          "report_bus_0008.csv",
+          "report_car_0002.csv",
+          "report_car_0005.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_tram_0005.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed1_tram": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 371.717
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 403.843
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 361.69
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0003.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0008.csv",
+        "report_car_0002.csv",
+        "report_car_0005.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_train_0002.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_tram_0001.csv",
+          "report_tram_0002.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv",
+          "report_tram_0005.csv",
+          "report_tram_0006.csv",
+          "report_tram_0007.csv",
+          "report_tram_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0003.csv",
+          "report_bus_0008.csv",
+          "report_car_0002.csv",
+          "report_car_0005.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_train_0002.csv"
+        ]
+      }
+    },
+    "seed2_bus": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 417.517
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 462.935
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 396.945
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0001.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_bus_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0005.csv",
+          "report_bus_0006.csv",
+          "report_bus_0007.csv",
+          "report_bus_0008.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_bus_0011.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv",
+          "report_foot_0002.csv",
+          "report_foot_0008.csv",
+          "report_train_0001.csv",
+          "report_tram_0001.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed2_car": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 438.403
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 487.151
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 413.619
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0011.csv",
+        "report_foot_0001.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0004.csv",
+        "report_bus_0010.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_car_0001.csv",
+          "report_car_0002.csv",
+          "report_car_0003.csv",
+          "report_car_0004.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0004.csv",
+          "report_bus_0010.csv",
+          "report_foot_0002.csv",
+          "report_foot_0008.csv",
+          "report_train_0001.csv",
+          "report_tram_0001.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed2_foot": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 414.805
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 452.923
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 395.548
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0004.csv",
+        "report_bus_0010.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_foot_0001.csv",
+          "report_foot_0002.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_foot_0006.csv",
+          "report_foot_0007.csv",
+          "report_foot_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0004.csv",
+          "report_bus_0010.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv",
+          "report_train_0001.csv",
+          "report_tram_0001.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed2_train": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 368.742
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 426.775
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 10,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 363.209
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0001.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0004.csv",
+        "report_bus_0010.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_train_0001.csv",
+          "report_train_0002.csv",
+          "report_train_0003.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0004.csv",
+          "report_bus_0010.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv",
+          "report_foot_0002.csv",
+          "report_foot_0008.csv",
+          "report_tram_0001.csv",
+          "report_tram_0008.csv"
+        ]
+      }
+    },
+    "seed2_tram": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 385.371
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 426.172
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 375.29
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_foot_0001.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0004.csv",
+        "report_bus_0010.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_tram_0001.csv",
+          "report_tram_0002.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv",
+          "report_tram_0005.csv",
+          "report_tram_0006.csv",
+          "report_tram_0007.csv",
+          "report_tram_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0001.csv",
+          "report_bus_0004.csv",
+          "report_bus_0010.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv",
+          "report_foot_0002.csv",
+          "report_foot_0008.csv",
+          "report_train_0001.csv"
+        ]
+      }
+    },
+    "seed3_bus": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 472.169
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 524.591
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 449.776
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0008.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0004.csv",
+        "report_foot_0001.csv",
+        "report_foot_0007.csv",
+        "report_train_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_bus_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0005.csv",
+          "report_bus_0006.csv",
+          "report_bus_0007.csv",
+          "report_bus_0008.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_bus_0011.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_car_0001.csv",
+          "report_car_0004.csv",
+          "report_foot_0001.csv",
+          "report_foot_0007.csv",
+          "report_train_0001.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed3_car": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 30,
+          "tail_weight": 0.0,
+          "probe_every": 1,
+          "train_mean_ms": 460.562
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 508.888
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 30,
+          "tail_weight": 0.05,
+          "probe_every": 1,
+          "train_mean_ms": 439.664
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0008.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0002.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0007.csv",
+        "report_train_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_car_0001.csv",
+          "report_car_0002.csv",
+          "report_car_0003.csv",
+          "report_car_0004.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0002.csv",
+          "report_bus_0008.csv",
+          "report_bus_0011.csv",
+          "report_foot_0001.csv",
+          "report_foot_0007.csv",
+          "report_train_0001.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed3_foot": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 412.504
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 462.949
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 10,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 398.172
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0002.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0004.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_foot_0001.csv",
+          "report_foot_0002.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_foot_0006.csv",
+          "report_foot_0007.csv",
+          "report_foot_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0002.csv",
+          "report_bus_0008.csv",
+          "report_bus_0011.csv",
+          "report_car_0001.csv",
+          "report_car_0004.csv",
+          "report_train_0001.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed3_train": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 15,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 394.182
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 20,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 461.214
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 15,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 378.926
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0008.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0002.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0004.csv",
+        "report_foot_0001.csv",
+        "report_foot_0007.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_train_0001.csv",
+          "report_train_0002.csv",
+          "report_train_0003.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0002.csv",
+          "report_bus_0008.csv",
+          "report_bus_0011.csv",
+          "report_car_0001.csv",
+          "report_car_0004.csv",
+          "report_foot_0001.csv",
+          "report_foot_0007.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed3_tram": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 383.889
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 420.812
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 10,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 377.075
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0008.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0002.csv",
+        "report_bus_0008.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0004.csv",
+        "report_foot_0001.csv",
+        "report_foot_0007.csv",
+        "report_train_0001.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_tram_0001.csv",
+          "report_tram_0002.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv",
+          "report_tram_0005.csv",
+          "report_tram_0006.csv",
+          "report_tram_0007.csv",
+          "report_tram_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0002.csv",
+          "report_bus_0008.csv",
+          "report_bus_0011.csv",
+          "report_car_0001.csv",
+          "report_car_0004.csv",
+          "report_foot_0001.csv",
+          "report_foot_0007.csv",
+          "report_train_0001.csv"
+        ]
+      }
+    },
+    "seed4_bus": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 15,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 386.233
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 425.183
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 15,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 367.735
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0009.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0004.csv",
+        "report_car_0008.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_bus_0001.csv",
+          "report_bus_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0005.csv",
+          "report_bus_0006.csv",
+          "report_bus_0007.csv",
+          "report_bus_0008.csv",
+          "report_bus_0009.csv",
+          "report_bus_0010.csv",
+          "report_bus_0011.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_car_0004.csv",
+          "report_car_0008.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_train_0003.csv",
+          "report_tram_0002.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed4_car": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 15,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 363.375
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 419.345
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 10,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 359.361
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0009.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0004.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_car_0008.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_car_0001.csv",
+          "report_car_0002.csv",
+          "report_car_0003.csv",
+          "report_car_0004.csv",
+          "report_car_0005.csv",
+          "report_car_0006.csv",
+          "report_car_0007.csv",
+          "report_car_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0009.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_train_0003.csv",
+          "report_tram_0002.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed4_foot": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 20,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 327.437
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 391.381
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 20,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 319.71
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0009.csv",
+        "report_car_0004.csv",
+        "report_car_0008.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_foot_0001.csv",
+          "report_foot_0002.csv",
+          "report_foot_0003.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_foot_0006.csv",
+          "report_foot_0007.csv",
+          "report_foot_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0009.csv",
+          "report_car_0004.csv",
+          "report_car_0008.csv",
+          "report_train_0003.csv",
+          "report_tram_0002.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed4_train": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 328.416
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 382.984
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 20,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 315.708
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_tram_0001.csv",
+        "report_tram_0003.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0009.csv",
+        "report_car_0004.csv",
+        "report_car_0008.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv",
+        "report_train_0003.csv",
+        "report_tram_0002.csv",
+        "report_tram_0004.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_train_0001.csv",
+          "report_train_0002.csv",
+          "report_train_0003.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0009.csv",
+          "report_car_0004.csv",
+          "report_car_0008.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_tram_0002.csv",
+          "report_tram_0004.csv"
+        ]
+      }
+    },
+    "seed4_tram": {
+      "tuned": {
+        "exp_lat": {
+          "family": "exp_lat",
+          "n_bins": 10,
+          "tail_weight": 0.0,
+          "probe_every": 0,
+          "train_mean_ms": 351.134
+        },
+        "exp_lat_cvar": {
+          "family": "exp_lat_cvar",
+          "n_bins": 30,
+          "tail_weight": 0.1,
+          "probe_every": 1,
+          "train_mean_ms": 397.115
+        },
+        "exp_tmo": {
+          "family": "exp_tmo",
+          "n_bins": 15,
+          "tail_weight": 0.05,
+          "probe_every": 0,
+          "train_mean_ms": 341.298
+        }
+      },
+      "best_fixed_train": {
+        "5.0": "input",
+        "20.0": "input",
+        "50.0": "input"
+      },
+      "train_traces": [
+        "report_bicycle_0001.csv",
+        "report_bus_0001.csv",
+        "report_bus_0002.csv",
+        "report_bus_0005.csv",
+        "report_bus_0006.csv",
+        "report_bus_0007.csv",
+        "report_bus_0008.csv",
+        "report_bus_0010.csv",
+        "report_bus_0011.csv",
+        "report_car_0001.csv",
+        "report_car_0002.csv",
+        "report_car_0003.csv",
+        "report_car_0005.csv",
+        "report_car_0006.csv",
+        "report_car_0007.csv",
+        "report_foot_0001.csv",
+        "report_foot_0002.csv",
+        "report_foot_0003.csv",
+        "report_foot_0006.csv",
+        "report_foot_0007.csv",
+        "report_foot_0008.csv",
+        "report_train_0001.csv",
+        "report_train_0002.csv"
+      ],
+      "test_traces": [
+        "report_bicycle_0002.csv",
+        "report_bus_0003.csv",
+        "report_bus_0004.csv",
+        "report_bus_0009.csv",
+        "report_car_0004.csv",
+        "report_car_0008.csv",
+        "report_foot_0004.csv",
+        "report_foot_0005.csv",
+        "report_train_0003.csv",
+        "report_tram_0001.csv",
+        "report_tram_0002.csv",
+        "report_tram_0003.csv",
+        "report_tram_0004.csv",
+        "report_tram_0005.csv",
+        "report_tram_0006.csv",
+        "report_tram_0007.csv",
+        "report_tram_0008.csv"
+      ],
+      "test_parts": {
+        "unseen_mode": [
+          "report_tram_0001.csv",
+          "report_tram_0002.csv",
+          "report_tram_0003.csv",
+          "report_tram_0004.csv",
+          "report_tram_0005.csv",
+          "report_tram_0006.csv",
+          "report_tram_0007.csv",
+          "report_tram_0008.csv"
+        ],
+        "seen_mode_30": [
+          "report_bicycle_0002.csv",
+          "report_bus_0003.csv",
+          "report_bus_0004.csv",
+          "report_bus_0009.csv",
+          "report_car_0004.csv",
+          "report_car_0008.csv",
+          "report_foot_0004.csv",
+          "report_foot_0005.csv",
+          "report_train_0003.csv"
+        ]
+      }
+    }
+  }
+}

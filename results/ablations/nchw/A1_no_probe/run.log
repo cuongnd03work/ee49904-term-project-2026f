@@ -1,0 +1,76 @@
+=== EE49904 Split Inference Eval | layout=nchw | 25x/40x | rtts=[5.0, 20.0, 50.0] | drop_row0=True | timeout=True | local_finish=True | sw=0ms | disable_probe=True | split=lomo7030 (25 folds) | policies=['exp_lat', 'exp_lat_cvar', 'exp_tmo'] ===
+
+[mobilenet_v3_large | seed0_bus] train=21 traces, test=19 traces (unseen=11, seen30=8)
+  done in 5.1s | exp_lat: 698.9ms (-211.5%) | exp_lat_cvar: 841.6ms (-275.1%) | exp_tmo: 575.1ms (-156.3%)
+
+[mobilenet_v3_large | seed0_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.8s | exp_lat: 692.0ms (-208.0%) | exp_lat_cvar: 866.6ms (-285.7%) | exp_tmo: 618.9ms (-175.5%)
+
+[mobilenet_v3_large | seed0_foot] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.6s | exp_lat: 657.7ms (-169.2%) | exp_lat_cvar: 774.4ms (-217.0%) | exp_tmo: 612.2ms (-150.6%)
+
+[mobilenet_v3_large | seed0_train] train=27 traces, test=13 traces (unseen=3, seen30=10)
+  done in 4.2s | exp_lat: 655.0ms (-148.2%) | exp_lat_cvar: 781.3ms (-196.1%) | exp_tmo: 252.0ms (+4.5%)
+
+[mobilenet_v3_large | seed0_tram] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 708.1ms (-173.1%) | exp_lat_cvar: 809.8ms (-212.3%) | exp_tmo: 707.9ms (-173.0%)
+
+[mobilenet_v3_large | seed1_bus] train=21 traces, test=19 traces (unseen=11, seen30=8)
+  done in 5.3s | exp_lat: 721.7ms (-205.3%) | exp_lat_cvar: 865.2ms (-265.9%) | exp_tmo: 719.4ms (-204.3%)
+
+[mobilenet_v3_large | seed1_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.6s | exp_lat: 781.0ms (-207.7%) | exp_lat_cvar: 866.7ms (-241.5%) | exp_tmo: 779.5ms (-207.2%)
+
+[mobilenet_v3_large | seed1_foot] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.7s | exp_lat: 779.6ms (-188.9%) | exp_lat_cvar: 895.5ms (-231.9%) | exp_tmo: 723.6ms (-168.1%)
+
+[mobilenet_v3_large | seed1_train] train=27 traces, test=13 traces (unseen=3, seen30=10)
+  done in 4.2s | exp_lat: 882.3ms (-187.2%) | exp_lat_cvar: 928.3ms (-202.2%) | exp_tmo: 292.8ms (+4.7%)
+
+[mobilenet_v3_large | seed1_tram] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.5s | exp_lat: 885.5ms (-203.5%) | exp_lat_cvar: 944.2ms (-223.7%) | exp_tmo: 273.8ms (+6.2%)
+
+[mobilenet_v3_large | seed2_bus] train=21 traces, test=19 traces (unseen=11, seen30=8)
+  done in 4.7s | exp_lat: 775.1ms (-195.8%) | exp_lat_cvar: 853.2ms (-225.6%) | exp_tmo: 736.5ms (-181.1%)
+
+[mobilenet_v3_large | seed2_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.5s | exp_lat: 751.6ms (-195.9%) | exp_lat_cvar: 817.9ms (-222.0%) | exp_tmo: 623.5ms (-145.5%)
+
+[mobilenet_v3_large | seed2_foot] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.5s | exp_lat: 704.4ms (-160.8%) | exp_lat_cvar: 711.0ms (-163.2%) | exp_tmo: 680.1ms (-151.8%)
+
+[mobilenet_v3_large | seed2_train] train=27 traces, test=13 traces (unseen=3, seen30=10)
+  done in 4.6s | exp_lat: 762.9ms (-142.5%) | exp_lat_cvar: 836.1ms (-165.7%) | exp_tmo: 293.0ms (+6.9%)
+
+[mobilenet_v3_large | seed2_tram] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 795.7ms (-173.8%) | exp_lat_cvar: 842.8ms (-190.0%) | exp_tmo: 270.2ms (+7.0%)
+
+[mobilenet_v3_large | seed3_bus] train=21 traces, test=19 traces (unseen=11, seen30=8)
+  done in 4.3s | exp_lat: 768.0ms (-229.7%) | exp_lat_cvar: 820.4ms (-252.3%) | exp_tmo: 656.8ms (-182.0%)
+
+[mobilenet_v3_large | seed3_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 748.6ms (-230.4%) | exp_lat_cvar: 769.0ms (-239.4%) | exp_tmo: 685.8ms (-202.7%)
+
+[mobilenet_v3_large | seed3_foot] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.4s | exp_lat: 783.9ms (-193.7%) | exp_lat_cvar: 903.0ms (-238.4%) | exp_tmo: 478.0ms (-79.1%)
+
+[mobilenet_v3_large | seed3_train] train=27 traces, test=13 traces (unseen=3, seen30=10)
+  done in 4.2s | exp_lat: 801.1ms (-180.4%) | exp_lat_cvar: 892.6ms (-212.5%) | exp_tmo: 271.7ms (+4.9%)
+
+[mobilenet_v3_large | seed3_tram] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 819.8ms (-184.9%) | exp_lat_cvar: 872.2ms (-203.1%) | exp_tmo: 270.0ms (+6.2%)
+
+[mobilenet_v3_large | seed4_bus] train=21 traces, test=19 traces (unseen=11, seen30=8)
+  done in 5.0s | exp_lat: 831.6ms (-191.8%) | exp_lat_cvar: 860.8ms (-202.0%) | exp_tmo: 270.8ms (+5.0%)
+
+[mobilenet_v3_large | seed4_car] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 823.5ms (-174.2%) | exp_lat_cvar: 843.1ms (-180.7%) | exp_tmo: 282.8ms (+5.8%)
+
+[mobilenet_v3_large | seed4_foot] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 313.3ms (+2.6%) | exp_lat_cvar: 895.9ms (-178.3%) | exp_tmo: 300.7ms (+6.6%)
+
+[mobilenet_v3_large | seed4_train] train=27 traces, test=13 traces (unseen=3, seen30=10)
+  done in 4.1s | exp_lat: 338.3ms (+5.2%) | exp_lat_cvar: 924.3ms (-158.9%) | exp_tmo: 332.8ms (+6.8%)
+
+[mobilenet_v3_large | seed4_tram] train=23 traces, test=17 traces (unseen=8, seen30=9)
+  done in 4.3s | exp_lat: 886.0ms (-180.6%) | exp_lat_cvar: 898.6ms (-184.6%) | exp_tmo: 294.7ms (+6.7%)

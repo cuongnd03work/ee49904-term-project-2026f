@@ -1,0 +1,45 @@
+{
+  "models": [
+    "mobilenet_v3_large"
+  ],
+  "layout": "nhwc",
+  "ds": 25.0,
+  "ts": 40.0,
+  "rtts": [
+    5.0,
+    20.0,
+    50.0
+  ],
+  "drop_row0": true,
+  "timeout_on": true,
+  "timeout_local_finish": true,
+  "switch_cost_ms": 0.0,
+  "disable_probe": true,
+  "split_mode": "lomo7030",
+  "modes": [
+    "bus",
+    "car",
+    "foot",
+    "train",
+    "tram"
+  ],
+  "include_bicycle_fold": false,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_folds": 25,
+  "policies": [
+    "exp_lat",
+    "exp_lat_cvar",
+    "exp_tmo"
+  ],
+  "profile_sha256": {
+    "mobilenet_v3_large": "5de5efb8d8d0"
+  },
+  "git_commit": "2fff467",
+  "created_at": "2026-12-09 20:12:16"
+}

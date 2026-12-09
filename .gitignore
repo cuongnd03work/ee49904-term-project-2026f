@@ -3,3 +3,5 @@
 .venv/
 .DS_Store
 results/smoke_check/
+results/ablations/*/*/per_trace_results.csv
+results/ablations/*/*/model_states.json
