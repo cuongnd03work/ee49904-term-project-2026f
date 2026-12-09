@@ -1,0 +1,580 @@
+=== all team policies · M5 profiles (monotonic) · 25x/40x · link=rate · RTT [5.0, 20.0, 50.0] · folds lomo7030_01234_car · row0=dropped · timeout=on+local_finish · switch_cost=0 ms · hyst=off · objective=mean ===
+  split seed0_car: test 17 = unseen mode 8 + seen-mode 30% 9 (bicycle_0001, bus_0002, bus_0009, bus_0010, foot_0004, foot_0008, train_0001, tram_0001, tram_0003); train 23
+  split seed1_car: test 17 = unseen mode 8 + seen-mode 30% 9 (bicycle_0002, bus_0001, bus_0003, bus_0008, foot_0003, foot_0004, train_0002, tram_0005, tram_0008); train 23
+  split seed2_car: test 17 = unseen mode 8 + seen-mode 30% 9 (bicycle_0002, bus_0001, bus_0004, bus_0010, foot_0002, foot_0008, train_0001, tram_0001, tram_0008); train 23
+  split seed3_car: test 17 = unseen mode 8 + seen-mode 30% 9 (bicycle_0002, bus_0002, bus_0008, bus_0011, foot_0001, foot_0007, train_0001, tram_0003, tram_0004); train 23
+  split seed4_car: test 17 = unseen mode 8 + seen-mode 30% 9 (bicycle_0002, bus_0003, bus_0004, bus_0009, foot_0004, foot_0005, train_0003, tram_0002, tram_0004); train 23
+
+######## mobilenet_v3_large · test=seed0_car (17 traces) · train 23 traces
+
+  [mobilenet_v3_large · test=seed0_car · RTT 5 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           167.4   324.1   1018.8     0.0    0.0   -35.8    -18.2   0.00   21.8      0 100.0     0     6.0
+  exp_tmo               Cuong               191.4   346.1   1018.8    24.1   14.4   -11.8     -6.4   0.75   12.9     73  54.9     0     0.7
+  last                  Kyuhee              192.4   351.9   1018.8    25.0   14.9   -10.8     -6.0   0.84   22.7     72  64.0     1     6.0
+  best_fixed(hindsight) reference           203.2   356.5   2142.5    35.8   21.4     0.0     -0.7   1.46    0.0      0  46.9     0     0.2
+  best_fixed(train)     reference           204.6   394.5   2577.8    37.2   22.2     1.4     -0.0   1.49    0.0      0  46.8     0     0.2
+  exp_lat               Cuong               204.8   391.2   1018.8    37.5   22.4     1.6      0.1   0.71   23.0    124  57.6     0     6.4
+  exp_lat_cvar          Cuong               221.4   484.2   1018.8    54.1   32.3    18.2      8.2   0.58   25.8    285  47.2     0     6.2
+
+  [mobilenet_v3_large · test=seed0_car · RTT 20 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           182.2   339.1   1018.8     0.0    0.0   -35.8    -17.0   0.00   21.8      0 100.0     0     5.9
+  exp_tmo               Cuong               206.2   361.1   1018.8    24.0   13.2   -11.9     -6.0   0.76   12.9     73  54.9     0     0.5
+  last                  Kyuhee              207.1   366.9   1018.8    24.8   13.6   -11.0     -5.7   0.85   22.7     73  63.9     1     6.2
+  best_fixed(hindsight) reference           218.1   371.5   2157.5    35.8   19.7     0.0     -0.6   1.46    0.0      0  47.0     0     0.2
+  best_fixed(train)     reference           219.5   409.5   2592.8    37.2   20.4     1.4      0.0   1.51    0.0      0  46.8     0     0.2
+  exp_lat               Cuong               219.5   406.2   1018.8    37.3   20.5     1.5      0.0   0.72   23.0    124  57.6     0     6.4
+  exp_lat_cvar          Cuong               235.8   499.2   1018.8    53.6   29.4    17.7      7.5   0.59   25.8    285  47.2     0     6.1
+
+  [mobilenet_v3_large · test=seed0_car · RTT 50 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           211.9   369.1   1018.8     0.0    0.0   -36.5    -15.2   0.00   21.8      0 100.0     0     6.2
+  exp_tmo               Cuong               235.9   391.1   1018.8    24.0   11.3   -12.5     -5.6   0.76   12.9     73  54.9     0     0.6
+  last                  Kyuhee              236.8   396.9   1018.8    24.9   11.7   -11.6     -5.3   0.85   22.7     73  63.9     1     6.0
+  best_fixed(hindsight) reference           248.4   390.7   1595.9    36.5   17.2     0.0     -0.6   1.38    0.0      0  46.1     0     0.2
+  exp_lat               Cuong               249.0   436.2   1018.8    37.1   17.5     0.6     -0.4   0.72   23.0    124  57.6     0     6.3
+  best_fixed(train)     reference           249.9   439.5   3566.1    38.0   17.9     1.5      0.0   1.59    0.0      0  46.8     0     0.2
+  exp_lat_cvar          Cuong               264.6   529.2   1018.8    52.7   24.9    16.2      5.9   0.59   25.8    285  47.2     0     6.2
+
+  [mobilenet_v3_large · test=seed0_car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 187.17 | 1018.8 | +0.00% | +16.69% | +16.15% | 0.00% | 21.82 | 6.0 |
+  | best_fixed(hindsight) | Ref | 223.22 | 1723.1 | +19.26% | +0.64% | +0.00% | 1.43% | 0.03 | 0.0 |
+  | best_fixed(train) | Ref | 224.67 | 2580.2 | +20.03% | +0.00% | -0.65% | 1.53% | 0.00 | 0.0 |
+  | exp_tmo | Cuong | 211.18 | 1018.8 | +12.83% | +6.01% | +5.40% | 0.76% | 12.95 | 0.6 |
+  | last | Kyuhee | 212.07 | 1018.8 | +13.30% | +5.61% | +5.00% | 0.85% | 22.69 | 6.1 |
+  | exp_lat | Cuong | 224.46 | 1018.8 | +19.92% | +0.09% | -0.55% | 0.72% | 22.97 | 6.4 |
+  | exp_lat_cvar | Cuong | 240.62 | 1018.8 | +28.55% | -7.10% | -7.79% | 0.59% | 25.79 | 6.2 |
+
+  tuned: last={'params': {}, 'probe_every': 1, 'train_mean_ms': 272.113}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 279.058}; exp_lat_cvar={'params': {'n_bins': 10, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 300.106}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 268.6}
+  fold time 19 s
+
+######## mobilenet_v3_large · test=seed1_car (17 traces) · train 23 traces
+
+  [mobilenet_v3_large · test=seed1_car · RTT 5 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           180.2   342.1   1018.8     0.0    0.0   -53.8    -23.0   0.00   22.5      0 100.0     0     2.9
+  exp_tmo               Cuong               220.6   424.7   1327.6    40.4   22.4   -13.4     -5.7   1.16   15.7    151  53.2     0     0.3
+  last                  Kyuhee              223.3   408.4   3566.0    43.1   23.9   -10.7     -4.6   1.39   23.8    109  63.5     1     2.8
+  exp_lat               Cuong               225.8   427.1   1143.8    45.6   25.3    -8.2     -3.5   1.12   28.9    151  58.9     0     2.9
+  best_fixed(hindsight) reference           234.0   437.3   3566.1    53.8   29.9     0.0      0.0   2.33    0.0      0  45.8     0     0.1
+  best_fixed(train)     reference           234.0   437.3   3566.1    53.8   29.9     0.0      0.0   2.33    0.0      0  45.8     0     0.1
+  exp_lat_cvar          Cuong               239.9   488.3   1018.8    59.7   33.1     5.9      2.5   0.92   39.6    231  52.5     0     2.9
+
+  [mobilenet_v3_large · test=seed1_car · RTT 20 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           195.0   357.1   1018.8     0.0    0.0   -53.8    -21.6   0.00   22.5      0 100.0     0     3.8
+  exp_tmo               Cuong               235.2   439.7   1342.6    40.2   20.6   -13.6     -5.5   1.16   15.7    151  53.2     0     0.3
+  last                  Kyuhee              238.0   423.4   3566.0    43.0   22.1   -10.8     -4.3   1.39   23.8    109  63.5     1     2.8
+  exp_lat               Cuong               240.4   442.1   1158.8    45.4   23.3    -8.4     -3.4   1.12   28.9    151  58.9     0     2.8
+  best_fixed(hindsight) reference           248.8   452.3   3566.1    53.8   27.6     0.0     -0.0   2.33    0.0      0  45.8     0     0.1
+  best_fixed(train)     reference           248.8   452.3   3566.1    53.8   27.6     0.0     -0.0   2.33    0.0      0  45.8     0     0.1
+  exp_lat_cvar          Cuong               254.3   503.3   1018.8    59.3   30.4     5.5      2.2   0.92   39.6    231  52.5     0     3.0
+
+  [mobilenet_v3_large · test=seed1_car · RTT 50 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           224.5   387.1   1018.8     0.0    0.0   -54.1    -19.4   0.00   22.5      0 100.0     0     3.0
+  exp_tmo               Cuong               264.4   469.7   1372.6    39.9   17.8   -14.1     -5.1   1.16   15.7    151  53.2     0     0.3
+  last                  Kyuhee              267.4   453.4   3566.0    42.9   19.1   -11.1     -4.0   1.39   23.8    109  63.5     1     3.1
+  exp_lat               Cuong               269.7   472.1   1188.8    45.2   20.1    -8.9     -3.2   1.12   28.9    151  58.9     0     2.9
+  best_fixed(hindsight) reference           278.6   482.3   3566.1    54.1   24.1     0.0     -0.0   2.39    0.0      0  45.8     0     0.1
+  best_fixed(train)     reference           278.6   482.3   3566.1    54.1   24.1     0.0     -0.0   2.39    0.0      0  45.8     0     0.1
+  exp_lat_cvar          Cuong               283.2   533.3   1018.8    58.7   26.1     4.7      1.7   0.92   39.6    231  52.5     0     2.9
+
+  [mobilenet_v3_large · test=seed1_car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 199.91 | 1018.8 | -0.00% | +21.23% | +21.23% | 0.00% | 22.49 | 3.1 |
+  | best_fixed(hindsight) | Ref | 253.79 | 3566.1 | +26.96% | -0.00% | -0.00% | 2.35% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 253.79 | 3566.1 | +26.96% | -0.00% | -0.00% | 2.35% | 0.00 | 0.0 |
+  | exp_tmo | Cuong | 240.06 | 1342.6 | +20.09% | +5.41% | +5.41% | 1.16% | 15.74 | 0.3 |
+  | last | Kyuhee | 242.93 | 3566.0 | +21.52% | +4.28% | +4.28% | 1.39% | 23.77 | 2.9 |
+  | exp_lat | Cuong | 245.30 | 1188.8 | +22.71% | +3.35% | +3.35% | 1.12% | 28.85 | 2.9 |
+  | exp_lat_cvar | Cuong | 259.15 | 1018.8 | +29.64% | -2.11% | -2.11% | 0.92% | 39.61 | 3.0 |
+
+  tuned: last={'params': {}, 'probe_every': 1, 'train_mean_ms': 249.458}; exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 253.767}; exp_lat_cvar={'params': {'n_bins': 30, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 271.185}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 248.03}
+  fold time 19 s
+
+######## mobilenet_v3_large · test=seed2_car (17 traces) · train 23 traces
+
+  [mobilenet_v3_large · test=seed2_car · RTT 5 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           180.8   380.0   1018.8     0.0    0.0   -49.8    -22.8   0.00   22.0      0 100.0     0     2.7
+  last                  Kyuhee              213.5   422.5   1147.8    32.7   18.1   -17.1     -8.8   1.18   23.1     91  64.4     1     2.7
+  exp_tmo               Cuong               213.7   422.4   1018.8    32.9   18.2   -16.9     -8.7   0.98   13.6    133  51.7     0     0.3
+  best_fixed(hindsight) reference           230.6   426.9   3566.1    49.8   27.6     0.0     -1.5   1.98    0.1      0  45.6     0     0.1
+  exp_lat               Cuong               231.1   490.5   1018.8    50.4   27.9     0.6     -1.2   0.90   28.8    241  60.2     0     2.8
+  best_fixed(train)     reference           234.0   527.4   3566.1    53.3   29.5     3.4      0.0   2.15    0.0      0  45.4     0     0.1
+  exp_lat_cvar          Cuong               243.5  1018.8   1018.8    62.8   34.7    12.9      4.1   0.81   27.3    338  45.8     0     2.8
+
+  [mobilenet_v3_large · test=seed2_car · RTT 20 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           195.6   395.0   1018.8     0.0    0.0   -49.8    -21.4   0.00   22.0      0 100.0     0     2.8
+  last                  Kyuhee              228.1   437.5   1162.8    32.6   16.6   -17.3     -8.3   1.20   23.1     92  64.3     1     2.7
+  exp_tmo               Cuong               228.3   437.4   1018.8    32.8   16.8   -17.1     -8.2   0.99   13.6    133  51.7     0     0.3
+  best_fixed(hindsight) reference           245.4   441.9   3566.1    49.8   25.5     0.0     -1.4   1.98    0.1      0  45.6     0     0.1
+  exp_lat               Cuong               245.6   505.5   1018.8    50.0   25.6     0.2     -1.3   0.91   28.8    241  60.2     0     2.8
+  best_fixed(train)     reference           248.8   542.4   3566.1    53.3   27.2     3.4      0.0   2.16    0.0      0  45.5     0     0.1
+  exp_lat_cvar          Cuong               257.8  1018.8   1018.8    62.2   31.8    12.4      3.6   0.82   27.3    338  45.8     0     2.8
+
+  [mobilenet_v3_large · test=seed2_car · RTT 50 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           225.1   425.0   1018.8     0.0    0.0   -50.5    -19.4   0.00   22.0      0 100.0     0     3.4
+  last                  Kyuhee              257.7   467.5   1192.8    32.6   14.5   -17.9     -7.7   1.21   23.1     92  64.3     1     3.3
+  exp_tmo               Cuong               257.7   467.4   1018.8    32.6   14.5   -17.9     -7.7   1.00   13.6    133  51.7     0     0.3
+  exp_lat               Cuong               274.4   535.5   1018.8    49.3   21.9    -1.1     -1.7   0.91   28.8    241  60.2     0     3.4
+  best_fixed(hindsight) reference           275.6   461.2   3566.0    50.5   22.4     0.0     -1.3   1.93    0.1      0  44.8     0     0.1
+  best_fixed(train)     reference           279.2   572.4   3566.1    54.0   24.0     3.6     -0.0   2.28    0.0      0  45.5     0     0.1
+  exp_lat_cvar          Cuong               286.4  1018.8   1018.8    61.3   27.2    10.8      2.6   0.82   27.3    338  45.8     0     4.0
+
+  [mobilenet_v3_large · test=seed2_car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 200.49 | 1018.8 | +0.00% | +21.07% | +19.97% | 0.00% | 22.04 | 3.3 |
+  | best_fixed(hindsight) | Ref | 250.52 | 3566.0 | +24.96% | +1.37% | -0.00% | 1.96% | 0.05 | 0.0 |
+  | best_fixed(train) | Ref | 254.00 | 3566.1 | +26.69% | -0.00% | -1.39% | 2.20% | 0.00 | 0.0 |
+  | last | Kyuhee | 233.11 | 1232.8 | +16.27% | +8.22% | +6.95% | 1.20% | 23.11 | 3.3 |
+  | exp_tmo | Cuong | 233.26 | 1018.8 | +16.35% | +8.17% | +6.89% | 0.99% | 13.62 | 0.3 |
+  | exp_lat | Cuong | 250.38 | 1018.8 | +24.89% | +1.42% | +0.05% | 0.91% | 28.82 | 3.4 |
+  | exp_lat_cvar | Cuong | 262.58 | 1018.8 | +30.97% | -3.38% | -4.81% | 0.82% | 27.27 | 3.4 |
+
+  tuned: last={'params': {}, 'probe_every': 1, 'train_mean_ms': 256.979}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 264.594}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 274.144}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 254.502}
+  fold time 17 s
+
+######## mobilenet_v3_large · test=seed3_car (17 traces) · train 23 traces
+
+  [mobilenet_v3_large · test=seed3_car · RTT 5 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           163.6   316.1   1018.8     0.0    0.0   -43.0    -20.8   0.00   23.9      0 100.0     0     6.1
+  last                  Kyuhee              193.5   355.2   1028.4    30.0   18.3   -13.0     -6.3   1.03   25.0     78  68.2     1     5.6
+  exp_tmo               Cuong               194.1   347.4   1018.8    30.5   18.7   -12.4     -6.0   0.93   15.2    101  55.5     0     0.5
+  exp_lat               Cuong               202.2   369.0   1018.8    38.7   23.6    -4.3     -2.1   0.85   24.8    137  59.7     0     5.8
+  best_fixed(hindsight) reference           206.6   375.4   3566.1    43.0   26.3     0.0     -0.0   1.88    0.0      0  46.9     0     0.2
+  best_fixed(train)     reference           206.6   375.4   3566.1    43.0   26.3     0.0     -0.0   1.88    0.0      0  46.9     0     0.2
+  exp_lat_cvar          Cuong               208.9   397.6   1018.8    45.3   27.7     2.4      1.1   0.81   21.6    169  47.8     0     6.0
+
+  [mobilenet_v3_large · test=seed3_car · RTT 20 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           178.4   331.1   1018.8     0.0    0.0   -43.0    -19.4   0.00   23.9      0 100.0     0     6.0
+  last                  Kyuhee              208.2   370.2   1043.4    29.8   16.7   -13.2     -6.0   1.04   25.0     79  68.1     1     5.6
+  exp_tmo               Cuong               208.8   362.4   1018.8    30.4   17.1   -12.6     -5.7   0.95   15.2    101  55.5     0     0.6
+  exp_lat               Cuong               216.9   384.0   1018.8    38.5   21.6    -4.5     -2.0   0.87   24.8    137  59.7     0     5.9
+  best_fixed(hindsight) reference           221.4   390.4   3566.1    43.0   24.1     0.0     -0.0   1.88    0.0      0  47.0     0     0.2
+  best_fixed(train)     reference           221.4   390.4   3566.1    43.0   24.1     0.0     -0.0   1.88    0.0      0  47.0     0     0.2
+  exp_lat_cvar          Cuong               223.5   412.6   1018.8    45.1   25.3     2.1      0.9   0.82   21.6    169  47.7     0     5.8
+
+  [mobilenet_v3_large · test=seed3_car · RTT 50 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           208.0   361.1   1018.8     0.0    0.0   -43.6    -17.3   0.00   23.9      0 100.0     0     5.6
+  last                  Kyuhee              237.9   400.2   1073.4    29.8   14.3   -13.8     -5.5   1.04   25.0     79  68.1     1     5.9
+  exp_tmo               Cuong               238.4   392.4   1018.8    30.3   14.6   -13.3     -5.3   0.95   15.2    101  55.5     0     0.6
+  exp_lat               Cuong               246.1   414.0   1018.8    38.1   18.3    -5.5     -2.2   0.87   24.8    137  59.7     0     6.0
+  best_fixed(hindsight) reference           251.7   395.1   3566.0    43.6   21.0     0.0     -0.0   1.81    0.0      0  46.2     0     0.2
+  best_fixed(train)     reference           251.7   420.4   3566.1    43.7   21.0     0.0     -0.0   1.95    0.0      0  47.0     0     0.2
+  exp_lat_cvar          Cuong               252.6   442.6   1018.8    44.6   21.4     1.0      0.4   0.82   21.6    169  47.7     0     6.0
+
+  [mobilenet_v3_large · test=seed3_car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 183.34 | 1018.8 | -0.00% | +19.07% | +19.07% | 0.00% | 23.94 | 6.0 |
+  | best_fixed(hindsight) | Ref | 226.54 | 3566.1 | +23.56% | +0.01% | +0.00% | 1.86% | 0.01 | 0.0 |
+  | best_fixed(train) | Ref | 226.55 | 3566.1 | +23.57% | -0.00% | -0.01% | 1.91% | 0.00 | 0.0 |
+  | last | Kyuhee | 213.19 | 1066.5 | +16.28% | +5.90% | +5.89% | 1.04% | 25.02 | 5.8 |
+  | exp_tmo | Cuong | 213.78 | 1018.8 | +16.60% | +5.64% | +5.63% | 0.94% | 15.22 | 0.5 |
+  | exp_lat | Cuong | 221.76 | 1018.8 | +20.95% | +2.12% | +2.11% | 0.86% | 24.84 | 5.9 |
+  | exp_lat_cvar | Cuong | 228.34 | 1018.8 | +24.54% | -0.79% | -0.80% | 0.82% | 21.66 | 6.0 |
+
+  tuned: last={'params': {}, 'probe_every': 1, 'train_mean_ms': 269.401}; exp_lat={'params': {'n_bins': 20, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 276.099}; exp_lat_cvar={'params': {'n_bins': 15, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 285.991}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 265.374}
+  fold time 19 s
+
+######## mobilenet_v3_large · test=seed4_car (17 traces) · train 23 traces
+
+  [mobilenet_v3_large · test=seed4_car · RTT 5 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           193.4   434.4   1018.8     0.0    0.0   -80.1    -31.1   0.00   23.4      0 100.0     0     2.7
+  last                  Kyuhee              250.0   580.7   3566.0    56.5   29.2   -23.6    -11.0   2.11   25.4    159  63.0     1     2.7
+  exp_tmo               Cuong               251.0  1018.8   3566.0    57.6   29.8   -22.5    -10.6   1.69   18.9    255  50.4     0     0.3
+  exp_lat               Cuong               253.9  1018.8   3566.0    60.5   31.3   -19.6     -9.6   1.65   26.1    255  52.9     0     2.8
+  best_fixed(hindsight) reference           273.5   547.0   3566.1    80.1   41.4     0.0     -2.6   3.34    0.0      0  43.4     0     0.1
+  exp_lat_cvar          Cuong               273.8  1018.8   2654.3    80.4   41.5     0.2     -2.5   1.37   35.0    335  47.3     0     2.7
+  best_fixed(train)     reference           280.8   657.1   3566.1    87.4   45.2     7.3      0.0   3.73    0.0      0  44.3     0     0.1
+
+  [mobilenet_v3_large · test=seed4_car · RTT 20 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           208.0   449.4   1018.8     0.0    0.0   -80.2    -29.6   0.00   23.4      0 100.0     0     4.8
+  last                  Kyuhee              264.5   595.7   3566.0    56.5   27.1   -23.7    -10.5   2.11   25.4    159  63.0     1     3.0
+  exp_tmo               Cuong               265.3  1018.8   3566.0    57.3   27.6   -22.8    -10.2   1.69   18.9    255  50.4     0     0.3
+  exp_lat               Cuong               268.2  1018.8   3566.0    60.2   29.0   -19.9     -9.2   1.65   26.1    255  52.9     0     2.9
+  exp_lat_cvar          Cuong               287.9  1018.8   2669.3    79.9   38.4    -0.2     -2.5   1.37   35.0    335  47.3     0     2.8
+  best_fixed(hindsight) reference           288.2   562.0   3566.1    80.2   38.5     0.0     -2.4   3.34    0.0      0  43.4     0     0.1
+  best_fixed(train)     reference           295.4   672.1   3566.1    87.4   42.0     7.2      0.0   3.76    0.0      0  44.3     0     0.1
+
+  [mobilenet_v3_large · test=seed4_car · RTT 50 ms · best_fixed(train)=features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           237.2   479.4   1018.8     0.0    0.0   -80.5    -27.0   0.00   23.4      0 100.0     0     2.7
+  last                  Kyuhee              293.7   628.3   3566.0    56.5   23.8   -24.0     -9.6   2.11   25.4    160  63.0     1     2.7
+  exp_tmo               Cuong               294.1  1018.8   3566.0    56.9   24.0   -23.6     -9.5   1.69   18.9    255  50.4     0     0.3
+  exp_lat               Cuong               297.0  1018.8   3566.0    59.8   25.2   -20.7     -8.6   1.65   26.1    255  52.9     0     2.8
+  exp_lat_cvar          Cuong               316.3  1018.8   2699.3    79.1   33.4    -1.4     -2.6   1.38   35.0    335  47.3     0     2.8
+  best_fixed(hindsight) reference           317.7   592.0   3566.1    80.5   34.0     0.0     -2.2   3.38    0.0      0  43.4     0     0.1
+  best_fixed(train)     reference           324.8   702.1   3566.1    87.6   37.0     7.1      0.0   3.80    0.0      0  44.3     0     0.1
+
+  [mobilenet_v3_large · test=seed4_car · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 212.87 | 1018.8 | +0.00% | +29.12% | +27.38% | 0.00% | 23.37 | 3.3 |
+  | best_fixed(hindsight) | Ref | 293.14 | 3566.1 | +37.71% | +2.39% | +0.00% | 3.35% | 0.03 | 0.0 |
+  | best_fixed(train) | Ref | 300.33 | 3566.1 | +41.09% | +0.00% | -2.45% | 3.77% | 0.00 | 0.0 |
+  | last | Kyuhee | 269.37 | 3566.0 | +26.54% | +10.31% | +8.11% | 2.11% | 25.41 | 2.9 |
+  | exp_tmo | Cuong | 270.16 | 3566.0 | +26.91% | +10.05% | +7.84% | 1.69% | 18.91 | 0.3 |
+  | exp_lat | Cuong | 273.06 | 3566.0 | +28.27% | +9.08% | +6.85% | 1.65% | 26.06 | 2.9 |
+  | exp_lat_cvar | Cuong | 292.68 | 2654.3 | +37.49% | +2.55% | +0.16% | 1.37% | 35.03 | 2.8 |
+
+  tuned: last={'params': {}, 'probe_every': 1, 'train_mean_ms': 230.358}; exp_lat={'params': {'n_bins': 30, 'tail_weight': 0.0}, 'probe_every': 1, 'train_mean_ms': 235.163}; exp_lat_cvar={'params': {'n_bins': 20, 'tail_weight': 0.1}, 'probe_every': 1, 'train_mean_ms': 257.093}; exp_tmo={'params': {'n_bins': 30, 'tail_weight': 0.05}, 'probe_every': 1, 'train_mean_ms': 231.191}
+  fold time 18 s
+
+######## mobilenet_v3_large · seed0: all 6 modes (each test set = unseen mode + seen-mode 30%)
+
+  [mobilenet_v3_large · seed0 all modes · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           167.4   324.1   1018.8     0.0    0.0   -35.8    -18.2   0.00   21.8      0 100.0     0     6.0
+  exp_tmo               Cuong               191.4   346.1   1018.8    24.1   14.4   -11.8     -6.4   0.75   12.9     73  54.9     0     0.7
+  last                  Kyuhee              192.4   351.9   1018.8    25.0   14.9   -10.8     -6.0   0.84   22.7     72  64.0     1     6.0
+  best_fixed(hindsight) reference           203.2   356.5   2142.5    35.8   21.4     0.0     -0.7   1.46    0.0      0  46.9     0     0.2
+  best_fixed(train)     reference           204.6   394.5   2577.8    37.2   22.2     1.4     -0.0   1.49    0.0      0  46.8     0     0.2
+  exp_lat               Cuong               204.8   391.2   1018.8    37.5   22.4     1.6      0.1   0.71   23.0    124  57.6     0     6.4
+  exp_lat_cvar          Cuong               221.4   484.2   1018.8    54.1   32.3    18.2      8.2   0.58   25.8    285  47.2     0     6.2
+
+  [mobilenet_v3_large · seed0 all modes · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           182.2   339.1   1018.8     0.0    0.0   -35.8    -17.0   0.00   21.8      0 100.0     0     5.9
+  exp_tmo               Cuong               206.2   361.1   1018.8    24.0   13.2   -11.9     -6.0   0.76   12.9     73  54.9     0     0.5
+  last                  Kyuhee              207.1   366.9   1018.8    24.8   13.6   -11.0     -5.7   0.85   22.7     73  63.9     1     6.2
+  best_fixed(hindsight) reference           218.1   371.5   2157.5    35.8   19.7     0.0     -0.6   1.46    0.0      0  47.0     0     0.2
+  best_fixed(train)     reference           219.5   409.5   2592.8    37.2   20.4     1.4      0.0   1.51    0.0      0  46.8     0     0.2
+  exp_lat               Cuong               219.5   406.2   1018.8    37.3   20.5     1.5      0.0   0.72   23.0    124  57.6     0     6.4
+  exp_lat_cvar          Cuong               235.8   499.2   1018.8    53.6   29.4    17.7      7.5   0.59   25.8    285  47.2     0     6.1
+
+  [mobilenet_v3_large · seed0 all modes · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           211.9   369.1   1018.8     0.0    0.0   -36.5    -15.2   0.00   21.8      0 100.0     0     6.2
+  exp_tmo               Cuong               235.9   391.1   1018.8    24.0   11.3   -12.5     -5.6   0.76   12.9     73  54.9     0     0.6
+  last                  Kyuhee              236.8   396.9   1018.8    24.9   11.7   -11.6     -5.3   0.85   22.7     73  63.9     1     6.0
+  best_fixed(hindsight) reference           248.4   390.7   1595.9    36.5   17.2     0.0     -0.6   1.38    0.0      0  46.1     0     0.2
+  exp_lat               Cuong               249.0   436.2   1018.8    37.1   17.5     0.6     -0.4   0.72   23.0    124  57.6     0     6.3
+  best_fixed(train)     reference           249.9   439.5   3566.1    38.0   17.9     1.5      0.0   1.59    0.0      0  46.8     0     0.2
+  exp_lat_cvar          Cuong               264.6   529.2   1018.8    52.7   24.9    16.2      5.9   0.59   25.8    285  47.2     0     6.2
+
+  [mobilenet_v3_large · seed0 all modes · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 187.17 | 1018.8 | +0.00% | +16.69% | +16.15% | 0.00% | 21.82 | 6.0 |
+  | best_fixed(hindsight) | Ref | 223.22 | 1723.1 | +19.26% | +0.64% | +0.00% | 1.43% | 0.03 | 0.0 |
+  | best_fixed(train) | Ref | 224.67 | 2580.2 | +20.03% | +0.00% | -0.65% | 1.53% | 0.00 | 0.0 |
+  | exp_tmo | Cuong | 211.18 | 1018.8 | +12.83% | +6.01% | +5.40% | 0.76% | 12.95 | 0.6 |
+  | last | Kyuhee | 212.07 | 1018.8 | +13.30% | +5.61% | +5.00% | 0.85% | 22.69 | 6.1 |
+  | exp_lat | Cuong | 224.46 | 1018.8 | +19.92% | +0.09% | -0.55% | 0.72% | 22.97 | 6.4 |
+  | exp_lat_cvar | Cuong | 240.62 | 1018.8 | +28.55% | -7.10% | -7.79% | 0.59% | 25.79 | 6.2 |
+
+######## mobilenet_v3_large · seed1: all 6 modes (each test set = unseen mode + seen-mode 30%)
+
+  [mobilenet_v3_large · seed1 all modes · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           180.2   342.1   1018.8     0.0    0.0   -53.8    -23.0   0.00   22.5      0 100.0     0     2.9
+  exp_tmo               Cuong               220.6   424.7   1327.6    40.4   22.4   -13.4     -5.7   1.16   15.7    151  53.2     0     0.3
+  last                  Kyuhee              223.3   408.4   3566.0    43.1   23.9   -10.7     -4.6   1.39   23.8    109  63.5     1     2.8
+  exp_lat               Cuong               225.8   427.1   1143.8    45.6   25.3    -8.2     -3.5   1.12   28.9    151  58.9     0     2.9
+  best_fixed(hindsight) reference           234.0   437.3   3566.1    53.8   29.9     0.0      0.0   2.33    0.0      0  45.8     0     0.1
+  best_fixed(train)     reference           234.0   437.3   3566.1    53.8   29.9     0.0      0.0   2.33    0.0      0  45.8     0     0.1
+  exp_lat_cvar          Cuong               239.9   488.3   1018.8    59.7   33.1     5.9      2.5   0.92   39.6    231  52.5     0     2.9
+
+  [mobilenet_v3_large · seed1 all modes · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           195.0   357.1   1018.8     0.0    0.0   -53.8    -21.6   0.00   22.5      0 100.0     0     3.8
+  exp_tmo               Cuong               235.2   439.7   1342.6    40.2   20.6   -13.6     -5.5   1.16   15.7    151  53.2     0     0.3
+  last                  Kyuhee              238.0   423.4   3566.0    43.0   22.1   -10.8     -4.3   1.39   23.8    109  63.5     1     2.8
+  exp_lat               Cuong               240.4   442.1   1158.8    45.4   23.3    -8.4     -3.4   1.12   28.9    151  58.9     0     2.8
+  best_fixed(hindsight) reference           248.8   452.3   3566.1    53.8   27.6     0.0     -0.0   2.33    0.0      0  45.8     0     0.1
+  best_fixed(train)     reference           248.8   452.3   3566.1    53.8   27.6     0.0     -0.0   2.33    0.0      0  45.8     0     0.1
+  exp_lat_cvar          Cuong               254.3   503.3   1018.8    59.3   30.4     5.5      2.2   0.92   39.6    231  52.5     0     3.0
+
+  [mobilenet_v3_large · seed1 all modes · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           224.5   387.1   1018.8     0.0    0.0   -54.1    -19.4   0.00   22.5      0 100.0     0     3.0
+  exp_tmo               Cuong               264.4   469.7   1372.6    39.9   17.8   -14.1     -5.1   1.16   15.7    151  53.2     0     0.3
+  last                  Kyuhee              267.4   453.4   3566.0    42.9   19.1   -11.1     -4.0   1.39   23.8    109  63.5     1     3.1
+  exp_lat               Cuong               269.7   472.1   1188.8    45.2   20.1    -8.9     -3.2   1.12   28.9    151  58.9     0     2.9
+  best_fixed(hindsight) reference           278.6   482.3   3566.1    54.1   24.1     0.0     -0.0   2.39    0.0      0  45.8     0     0.1
+  best_fixed(train)     reference           278.6   482.3   3566.1    54.1   24.1     0.0     -0.0   2.39    0.0      0  45.8     0     0.1
+  exp_lat_cvar          Cuong               283.2   533.3   1018.8    58.7   26.1     4.7      1.7   0.92   39.6    231  52.5     0     2.9
+
+  [mobilenet_v3_large · seed1 all modes · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 199.91 | 1018.8 | -0.00% | +21.23% | +21.23% | 0.00% | 22.49 | 3.1 |
+  | best_fixed(hindsight) | Ref | 253.79 | 3566.1 | +26.96% | -0.00% | -0.00% | 2.35% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 253.79 | 3566.1 | +26.96% | -0.00% | -0.00% | 2.35% | 0.00 | 0.0 |
+  | exp_tmo | Cuong | 240.06 | 1342.6 | +20.09% | +5.41% | +5.41% | 1.16% | 15.74 | 0.3 |
+  | last | Kyuhee | 242.93 | 3566.0 | +21.52% | +4.28% | +4.28% | 1.39% | 23.77 | 2.9 |
+  | exp_lat | Cuong | 245.30 | 1188.8 | +22.71% | +3.35% | +3.35% | 1.12% | 28.85 | 2.9 |
+  | exp_lat_cvar | Cuong | 259.15 | 1018.8 | +29.64% | -2.11% | -2.11% | 0.92% | 39.61 | 3.0 |
+
+######## mobilenet_v3_large · seed2: all 6 modes (each test set = unseen mode + seen-mode 30%)
+
+  [mobilenet_v3_large · seed2 all modes · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           180.8   380.0   1018.8     0.0    0.0   -49.8    -22.8   0.00   22.0      0 100.0     0     2.7
+  last                  Kyuhee              213.5   422.5   1147.8    32.7   18.1   -17.1     -8.8   1.18   23.1     91  64.4     1     2.7
+  exp_tmo               Cuong               213.7   422.4   1018.8    32.9   18.2   -16.9     -8.7   0.98   13.6    133  51.7     0     0.3
+  best_fixed(hindsight) reference           230.6   426.9   3566.1    49.8   27.6     0.0     -1.5   1.98    0.1      0  45.6     0     0.1
+  exp_lat               Cuong               231.1   490.5   1018.8    50.4   27.9     0.6     -1.2   0.90   28.8    241  60.2     0     2.8
+  best_fixed(train)     reference           234.0   527.4   3566.1    53.3   29.5     3.4      0.0   2.15    0.0      0  45.4     0     0.1
+  exp_lat_cvar          Cuong               243.5  1018.8   1018.8    62.8   34.7    12.9      4.1   0.81   27.3    338  45.8     0     2.8
+
+  [mobilenet_v3_large · seed2 all modes · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           195.6   395.0   1018.8     0.0    0.0   -49.8    -21.4   0.00   22.0      0 100.0     0     2.8
+  last                  Kyuhee              228.1   437.5   1162.8    32.6   16.6   -17.3     -8.3   1.20   23.1     92  64.3     1     2.7
+  exp_tmo               Cuong               228.3   437.4   1018.8    32.8   16.8   -17.1     -8.2   0.99   13.6    133  51.7     0     0.3
+  best_fixed(hindsight) reference           245.4   441.9   3566.1    49.8   25.5     0.0     -1.4   1.98    0.1      0  45.6     0     0.1
+  exp_lat               Cuong               245.6   505.5   1018.8    50.0   25.6     0.2     -1.3   0.91   28.8    241  60.2     0     2.8
+  best_fixed(train)     reference           248.8   542.4   3566.1    53.3   27.2     3.4      0.0   2.16    0.0      0  45.5     0     0.1
+  exp_lat_cvar          Cuong               257.8  1018.8   1018.8    62.2   31.8    12.4      3.6   0.82   27.3    338  45.8     0     2.8
+
+  [mobilenet_v3_large · seed2 all modes · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           225.1   425.0   1018.8     0.0    0.0   -50.5    -19.4   0.00   22.0      0 100.0     0     3.4
+  last                  Kyuhee              257.7   467.5   1192.8    32.6   14.5   -17.9     -7.7   1.21   23.1     92  64.3     1     3.3
+  exp_tmo               Cuong               257.7   467.4   1018.8    32.6   14.5   -17.9     -7.7   1.00   13.6    133  51.7     0     0.3
+  exp_lat               Cuong               274.4   535.5   1018.8    49.3   21.9    -1.1     -1.7   0.91   28.8    241  60.2     0     3.4
+  best_fixed(hindsight) reference           275.6   461.2   3566.0    50.5   22.4     0.0     -1.3   1.93    0.1      0  44.8     0     0.1
+  best_fixed(train)     reference           279.2   572.4   3566.1    54.0   24.0     3.6     -0.0   2.28    0.0      0  45.5     0     0.1
+  exp_lat_cvar          Cuong               286.4  1018.8   1018.8    61.3   27.2    10.8      2.6   0.82   27.3    338  45.8     0     4.0
+
+  [mobilenet_v3_large · seed2 all modes · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 200.49 | 1018.8 | +0.00% | +21.07% | +19.97% | 0.00% | 22.04 | 3.3 |
+  | best_fixed(hindsight) | Ref | 250.52 | 3566.0 | +24.96% | +1.37% | -0.00% | 1.96% | 0.05 | 0.0 |
+  | best_fixed(train) | Ref | 254.00 | 3566.1 | +26.69% | -0.00% | -1.39% | 2.20% | 0.00 | 0.0 |
+  | last | Kyuhee | 233.11 | 1232.8 | +16.27% | +8.22% | +6.95% | 1.20% | 23.11 | 3.3 |
+  | exp_tmo | Cuong | 233.26 | 1018.8 | +16.35% | +8.17% | +6.89% | 0.99% | 13.62 | 0.3 |
+  | exp_lat | Cuong | 250.38 | 1018.8 | +24.89% | +1.42% | +0.05% | 0.91% | 28.82 | 3.4 |
+  | exp_lat_cvar | Cuong | 262.58 | 1018.8 | +30.97% | -3.38% | -4.81% | 0.82% | 27.27 | 3.4 |
+
+######## mobilenet_v3_large · seed3: all 6 modes (each test set = unseen mode + seen-mode 30%)
+
+  [mobilenet_v3_large · seed3 all modes · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           163.6   316.1   1018.8     0.0    0.0   -43.0    -20.8   0.00   23.9      0 100.0     0     6.1
+  last                  Kyuhee              193.5   355.2   1028.4    30.0   18.3   -13.0     -6.3   1.03   25.0     78  68.2     1     5.6
+  exp_tmo               Cuong               194.1   347.4   1018.8    30.5   18.7   -12.4     -6.0   0.93   15.2    101  55.5     0     0.5
+  exp_lat               Cuong               202.2   369.0   1018.8    38.7   23.6    -4.3     -2.1   0.85   24.8    137  59.7     0     5.8
+  best_fixed(hindsight) reference           206.6   375.4   3566.1    43.0   26.3     0.0     -0.0   1.88    0.0      0  46.9     0     0.2
+  best_fixed(train)     reference           206.6   375.4   3566.1    43.0   26.3     0.0     -0.0   1.88    0.0      0  46.9     0     0.2
+  exp_lat_cvar          Cuong               208.9   397.6   1018.8    45.3   27.7     2.4      1.1   0.81   21.6    169  47.8     0     6.0
+
+  [mobilenet_v3_large · seed3 all modes · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           178.4   331.1   1018.8     0.0    0.0   -43.0    -19.4   0.00   23.9      0 100.0     0     6.0
+  last                  Kyuhee              208.2   370.2   1043.4    29.8   16.7   -13.2     -6.0   1.04   25.0     79  68.1     1     5.6
+  exp_tmo               Cuong               208.8   362.4   1018.8    30.4   17.1   -12.6     -5.7   0.95   15.2    101  55.5     0     0.6
+  exp_lat               Cuong               216.9   384.0   1018.8    38.5   21.6    -4.5     -2.0   0.87   24.8    137  59.7     0     5.9
+  best_fixed(hindsight) reference           221.4   390.4   3566.1    43.0   24.1     0.0     -0.0   1.88    0.0      0  47.0     0     0.2
+  best_fixed(train)     reference           221.4   390.4   3566.1    43.0   24.1     0.0     -0.0   1.88    0.0      0  47.0     0     0.2
+  exp_lat_cvar          Cuong               223.5   412.6   1018.8    45.1   25.3     2.1      0.9   0.82   21.6    169  47.7     0     5.8
+
+  [mobilenet_v3_large · seed3 all modes · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           208.0   361.1   1018.8     0.0    0.0   -43.6    -17.3   0.00   23.9      0 100.0     0     5.6
+  last                  Kyuhee              237.9   400.2   1073.4    29.8   14.3   -13.8     -5.5   1.04   25.0     79  68.1     1     5.9
+  exp_tmo               Cuong               238.4   392.4   1018.8    30.3   14.6   -13.3     -5.3   0.95   15.2    101  55.5     0     0.6
+  exp_lat               Cuong               246.1   414.0   1018.8    38.1   18.3    -5.5     -2.2   0.87   24.8    137  59.7     0     6.0
+  best_fixed(hindsight) reference           251.7   395.1   3566.0    43.6   21.0     0.0     -0.0   1.81    0.0      0  46.2     0     0.2
+  best_fixed(train)     reference           251.7   420.4   3566.1    43.7   21.0     0.0     -0.0   1.95    0.0      0  47.0     0     0.2
+  exp_lat_cvar          Cuong               252.6   442.6   1018.8    44.6   21.4     1.0      0.4   0.82   21.6    169  47.7     0     6.0
+
+  [mobilenet_v3_large · seed3 all modes · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 183.34 | 1018.8 | -0.00% | +19.07% | +19.07% | 0.00% | 23.94 | 6.0 |
+  | best_fixed(hindsight) | Ref | 226.54 | 3566.1 | +23.56% | +0.01% | +0.00% | 1.86% | 0.01 | 0.0 |
+  | best_fixed(train) | Ref | 226.55 | 3566.1 | +23.57% | -0.00% | -0.01% | 1.91% | 0.00 | 0.0 |
+  | last | Kyuhee | 213.19 | 1066.5 | +16.28% | +5.90% | +5.89% | 1.04% | 25.02 | 5.8 |
+  | exp_tmo | Cuong | 213.78 | 1018.8 | +16.60% | +5.64% | +5.63% | 0.94% | 15.22 | 0.5 |
+  | exp_lat | Cuong | 221.76 | 1018.8 | +20.95% | +2.12% | +2.11% | 0.86% | 24.84 | 5.9 |
+  | exp_lat_cvar | Cuong | 228.34 | 1018.8 | +24.54% | -0.79% | -0.80% | 0.82% | 21.66 | 6.0 |
+
+######## mobilenet_v3_large · seed4: all 6 modes (each test set = unseen mode + seen-mode 30%)
+
+  [mobilenet_v3_large · seed4 all modes · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           193.4   434.4   1018.8     0.0    0.0   -80.1    -31.1   0.00   23.4      0 100.0     0     2.7
+  last                  Kyuhee              250.0   580.7   3566.0    56.5   29.2   -23.6    -11.0   2.11   25.4    159  63.0     1     2.7
+  exp_tmo               Cuong               251.0  1018.8   3566.0    57.6   29.8   -22.5    -10.6   1.69   18.9    255  50.4     0     0.3
+  exp_lat               Cuong               253.9  1018.8   3566.0    60.5   31.3   -19.6     -9.6   1.65   26.1    255  52.9     0     2.8
+  best_fixed(hindsight) reference           273.5   547.0   3566.1    80.1   41.4     0.0     -2.6   3.34    0.0      0  43.4     0     0.1
+  exp_lat_cvar          Cuong               273.8  1018.8   2654.3    80.4   41.5     0.2     -2.5   1.37   35.0    335  47.3     0     2.7
+  best_fixed(train)     reference           280.8   657.1   3566.1    87.4   45.2     7.3      0.0   3.73    0.0      0  44.3     0     0.1
+
+  [mobilenet_v3_large · seed4 all modes · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           208.0   449.4   1018.8     0.0    0.0   -80.2    -29.6   0.00   23.4      0 100.0     0     4.8
+  last                  Kyuhee              264.5   595.7   3566.0    56.5   27.1   -23.7    -10.5   2.11   25.4    159  63.0     1     3.0
+  exp_tmo               Cuong               265.3  1018.8   3566.0    57.3   27.6   -22.8    -10.2   1.69   18.9    255  50.4     0     0.3
+  exp_lat               Cuong               268.2  1018.8   3566.0    60.2   29.0   -19.9     -9.2   1.65   26.1    255  52.9     0     2.9
+  exp_lat_cvar          Cuong               287.9  1018.8   2669.3    79.9   38.4    -0.2     -2.5   1.37   35.0    335  47.3     0     2.8
+  best_fixed(hindsight) reference           288.2   562.0   3566.1    80.2   38.5     0.0     -2.4   3.34    0.0      0  43.4     0     0.1
+  best_fixed(train)     reference           295.4   672.1   3566.1    87.4   42.0     7.2      0.0   3.76    0.0      0  44.3     0     0.1
+
+  [mobilenet_v3_large · seed4 all modes · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           237.2   479.4   1018.8     0.0    0.0   -80.5    -27.0   0.00   23.4      0 100.0     0     2.7
+  last                  Kyuhee              293.7   628.3   3566.0    56.5   23.8   -24.0     -9.6   2.11   25.4    160  63.0     1     2.7
+  exp_tmo               Cuong               294.1  1018.8   3566.0    56.9   24.0   -23.6     -9.5   1.69   18.9    255  50.4     0     0.3
+  exp_lat               Cuong               297.0  1018.8   3566.0    59.8   25.2   -20.7     -8.6   1.65   26.1    255  52.9     0     2.8
+  exp_lat_cvar          Cuong               316.3  1018.8   2699.3    79.1   33.4    -1.4     -2.6   1.38   35.0    335  47.3     0     2.8
+  best_fixed(hindsight) reference           317.7   592.0   3566.1    80.5   34.0     0.0     -2.2   3.38    0.0      0  43.4     0     0.1
+  best_fixed(train)     reference           324.8   702.1   3566.1    87.6   37.0     7.1      0.0   3.80    0.0      0  44.3     0     0.1
+
+  [mobilenet_v3_large · seed4 all modes · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 212.87 | 1018.8 | +0.00% | +29.12% | +27.38% | 0.00% | 23.37 | 3.3 |
+  | best_fixed(hindsight) | Ref | 293.14 | 3566.1 | +37.71% | +2.39% | +0.00% | 3.35% | 0.03 | 0.0 |
+  | best_fixed(train) | Ref | 300.33 | 3566.1 | +41.09% | +0.00% | -2.45% | 3.77% | 0.00 | 0.0 |
+  | last | Kyuhee | 269.37 | 3566.0 | +26.54% | +10.31% | +8.11% | 2.11% | 25.41 | 2.9 |
+  | exp_tmo | Cuong | 270.16 | 3566.0 | +26.91% | +10.05% | +7.84% | 1.69% | 18.91 | 0.3 |
+  | exp_lat | Cuong | 273.06 | 3566.0 | +28.27% | +9.08% | +6.85% | 1.65% | 26.06 | 2.9 |
+  | exp_lat_cvar | Cuong | 292.68 | 2654.3 | +37.49% | +2.55% | +0.16% | 1.37% | 35.03 | 2.8 |
+
+######## mobilenet_v3_large · ALL FOLDS · unseen-mode part only (every trace of the held-out mode; each trace once per seed)
+
+  [mobilenet_v3_large · all folds · unseen mode · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           156.3   284.3    743.0     0.0    0.0   -32.7    -17.3   0.00   22.3      0 100.0     0     6.0
+  last                  Kyuhee              181.4   308.3   1018.8    25.1   16.1    -7.6     -4.0   0.78   23.2    155  71.8     1     5.8
+  exp_tmo               Cuong               182.5   308.8   1018.8    26.3   16.8    -6.4     -3.4   0.71   11.4    189  53.5     0     0.5
+  best_fixed(hindsight) reference           189.0   299.7   1612.7    32.7   20.9     0.0     -0.0   1.47    0.0      0  47.6     0     0.2
+  best_fixed(train)     reference           189.0   299.7   1612.7    32.7   20.9     0.0     -0.0   1.47    0.0      0  47.6     0     0.2
+  exp_lat               Cuong               189.5   325.9   1018.8    33.3   21.3     0.6      0.3   0.70   21.3    232  59.2     0     5.9
+  exp_lat_cvar          Cuong               199.7   356.8   1018.8    43.5   27.8    10.8      5.7   0.63   24.5    321  49.9     0     6.0
+
+  [mobilenet_v3_large · all folds · unseen mode · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           171.1   299.3    758.0     0.0    0.0   -32.7    -16.0   0.00   22.3      0 100.0     0     5.8
+  last                  Kyuhee              196.2   323.3   1018.8    25.1   14.7    -7.6     -3.7   0.78   23.2    155  71.8     1     5.8
+  exp_tmo               Cuong               197.3   323.8   1018.8    26.1   15.3    -6.6     -3.2   0.71   11.4    189  53.5     0     0.5
+  best_fixed(hindsight) reference           203.8   314.7   1627.7    32.7   19.1     0.0     -0.0   1.47    0.0      0  47.6     0     0.2
+  best_fixed(train)     reference           203.8   314.7   1627.7    32.7   19.1     0.0     -0.0   1.47    0.0      0  47.6     0     0.2
+  exp_lat               Cuong               204.2   340.9   1018.8    33.1   19.4     0.4      0.2   0.70   21.3    232  59.2     0     6.0
+  exp_lat_cvar          Cuong               214.4   371.8   1018.8    43.3   25.3    10.6      5.2   0.63   24.5    321  49.9     0     5.8
+
+  [mobilenet_v3_large · all folds · unseen mode · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           200.8   329.3    788.0     0.0    0.0   -33.3    -14.2   0.00   22.3      0 100.0     0     5.8
+  last                  Kyuhee              226.1   353.3   1018.8    25.3   12.6    -8.0     -3.4   0.78   23.2    155  71.8     1     5.8
+  exp_tmo               Cuong               227.0   353.8   1018.8    26.2   13.1    -7.1     -3.0   0.71   11.4    189  53.5     0     0.5
+  exp_lat               Cuong               233.8   370.9   1018.8    33.0   16.4    -0.3     -0.1   0.70   21.3    232  59.2     0     6.0
+  best_fixed(hindsight) reference           234.1   344.7   1657.7    33.3   16.6     0.0     -0.0   1.53    0.0      0  47.6     0     0.2
+  best_fixed(train)     reference           234.1   344.7   1657.7    33.3   16.6     0.0     -0.0   1.53    0.0      0  47.6     0     0.2
+  exp_lat_cvar          Cuong               243.7   401.8   1018.8    42.9   21.4     9.6      4.1   0.63   24.5    321  49.9     0     6.0
+
+  [mobilenet_v3_large · all folds · unseen mode · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 176.06 | 769.7 | +0.00% | +15.74% | +15.74% | 0.00% | 22.33 | 5.9 |
+  | best_fixed(hindsight) | Ref | 208.96 | 1627.7 | +18.69% | +0.00% | +0.00% | 1.49% | 0.00 | 0.0 |
+  | best_fixed(train) | Ref | 208.96 | 1627.7 | +18.69% | +0.00% | +0.00% | 1.49% | 0.00 | 0.0 |
+  | last | Kyuhee | 201.22 | 1018.8 | +14.29% | +3.71% | +3.71% | 0.78% | 23.19 | 5.8 |
+  | exp_tmo | Cuong | 202.26 | 1018.8 | +14.88% | +3.21% | +3.21% | 0.71% | 11.36 | 0.5 |
+  | exp_lat | Cuong | 209.19 | 1018.8 | +18.82% | -0.11% | -0.11% | 0.70% | 21.32 | 6.0 |
+  | exp_lat_cvar | Cuong | 219.29 | 1018.8 | +24.55% | -4.94% | -4.94% | 0.63% | 24.48 | 6.0 |
+
+######## mobilenet_v3_large · ALL FOLDS · seen-mode 30% part only (held-out traces of modes that were tuned on; each held-out trace is tested in 5 folds per seed)
+
+  [mobilenet_v3_large · all folds · seen-mode 30% · RTT 5 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           193.6   412.9   1018.8     0.0    0.0   -68.1    -27.2   0.00   23.0      0 100.0     0     5.8
+  exp_tmo               Cuong               239.3   526.9   2180.5    45.6   23.6   -22.5    -10.1   1.41   18.4    524  52.9     0     0.5
+  last                  Kyuhee              240.8   486.5   3566.0    47.2   24.4   -20.9     -9.5   1.73   24.6    354  59.2     1     5.8
+  exp_lat               Cuong               250.7   612.0   1569.4    57.0   29.5   -11.1     -5.8   1.32   30.3    676  56.8     0     6.0
+  best_fixed(hindsight) reference           261.7   505.1   3566.1    68.1   35.2     0.0     -1.6   2.77    0.0      0  44.2     0     0.2
+  best_fixed(train)     reference           266.1   605.7   3566.1    72.4   37.4     4.3      0.0   2.99    0.0      0  44.5     0     0.2
+  exp_lat_cvar          Cuong               267.6  1018.8   1111.1    73.9   38.2     5.8      0.6   1.11   34.2   1037  46.8     0     5.9
+
+  [mobilenet_v3_large · all folds · seen-mode 30% · RTT 20 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           208.3   427.9   1018.8     0.0    0.0   -68.1    -25.8   0.00   23.0      0 100.0     0     5.8
+  exp_tmo               Cuong               253.8   541.9   2195.5    45.4   21.8   -22.7     -9.6   1.42   18.4    524  52.8     0     0.5
+  last                  Kyuhee              255.3   501.5   3566.0    47.0   22.6   -21.2     -9.1   1.75   24.6    357  59.1     1     5.8
+  exp_lat               Cuong               265.1   627.0   1584.4    56.7   27.2   -11.4     -5.6   1.33   30.3    676  56.8     0     5.9
+  best_fixed(hindsight) reference           276.5   520.1   3566.1    68.1   32.7     0.0     -1.5   2.77    0.0      0  44.3     0     0.2
+  best_fixed(train)     reference           280.8   620.7   3566.1    72.5   34.8     4.3      0.0   3.00    0.0      0  44.5     0     0.2
+  exp_lat_cvar          Cuong               281.7  1018.8   1126.1    73.4   35.2     5.3      0.3   1.12   34.2   1037  46.8     0     5.8
+
+  [mobilenet_v3_large · all folds · seen-mode 30% · RTT 50 ms · best_fixed(train)=5 per-fold choices]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           237.7   457.9   1018.8     0.0    0.0   -68.6    -23.5   0.00   23.0      0 100.0     0     5.7
+  exp_tmo               Cuong               282.7   571.9   2225.5    45.0   18.9   -23.5     -9.0   1.43   18.4    524  52.8     0     0.5
+  last                  Kyuhee              284.6   531.5   3566.0    46.9   19.7   -21.7     -8.4   1.75   24.6    358  59.1     1     5.8
+  exp_lat               Cuong               293.8   657.0   1614.4    56.1   23.6   -12.4     -5.4   1.33   30.3    676  56.8     0     5.8
+  best_fixed(hindsight) reference           306.3   528.1   3566.1    68.6   28.9     0.0     -1.4   2.69    0.1      0  43.4     0     0.2
+  exp_lat_cvar          Cuong               310.0  1018.8   1156.1    72.3   30.4     3.7     -0.2   1.13   34.2   1037  46.7     0     5.8
+  best_fixed(train)     reference           310.7   650.7   3566.1    73.0   30.7     4.4     -0.0   3.09    0.0      0  44.5     0     0.2
+
+  [mobilenet_v3_large · all folds · seen-mode 30% · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 213.22 | 1018.8 | +0.00% | +25.41% | +24.25% | 0.00% | 23.03 | 5.8 |
+  | best_fixed(hindsight) | Ref | 281.49 | 3566.1 | +32.02% | +1.52% | -0.00% | 2.74% | 0.04 | 0.0 |
+  | best_fixed(train) | Ref | 285.84 | 3566.1 | +34.06% | +0.00% | -1.55% | 3.03% | 0.00 | 0.0 |
+  | exp_tmo | Cuong | 258.58 | 2195.5 | +21.28% | +9.54% | +8.14% | 1.42% | 18.36 | 0.5 |
+  | last | Kyuhee | 260.23 | 3566.0 | +22.05% | +8.96% | +7.55% | 1.74% | 24.61 | 5.8 |
+  | exp_lat | Cuong | 269.86 | 1614.4 | +26.56% | +5.59% | +4.13% | 1.33% | 30.28 | 6.0 |
+  | exp_lat_cvar | Cuong | 286.43 | 1131.0 | +34.34% | -0.21% | -1.76% | 1.12% | 34.24 | 5.9 |
+
+######## mobilenet_v3_large · ALL FOLDS (5 folds = seeds x modes; both parts)
+
+  [mobilenet_v3_large · all 5 folds · RTT 5 ms · best_fixed(train)=seed0_car:features2_4, seed1_car:features2_4, seed2_car:features2_4, seed3_car:features2_4, seed4_car:features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           177.2   355.0   1018.8     0.0    0.0   -52.5    -23.7   0.00   22.7      0 100.0     0     5.9
+  exp_tmo               Cuong               214.3   416.5   1128.9    37.1   20.9   -15.4     -7.7   1.10   15.3    713  53.1     0     0.5
+  last                  Kyuhee              214.7   407.9   1994.7    37.5   21.1   -15.0     -7.5   1.31   24.0    509  64.6     1     5.8
+  exp_lat               Cuong               223.7   441.8   1046.2    46.6   26.3    -5.9     -3.6   1.05   26.3    908  57.8     0     6.0
+  best_fixed(hindsight) reference           229.7   415.7   3566.1    52.5   29.6     0.0     -1.0   2.20    0.0      0  45.7     0     0.2
+  best_fixed(train)     reference           232.1   467.9   3566.1    54.9   31.0     2.4      0.0   2.32    0.0      0  45.8     0     0.2
+  exp_lat_cvar          Cuong               237.7   567.6   1018.8    60.5   34.2     8.0      2.4   0.90   29.9   1358  48.1     0     5.9
+
+  [mobilenet_v3_large · all 5 folds · RTT 20 ms · best_fixed(train)=seed0_car:features2_4, seed1_car:features2_4, seed2_car:features2_4, seed3_car:features2_4, seed4_car:features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           191.9   370.0   1018.8     0.0    0.0   -52.5    -22.3   0.00   22.7      0 100.0     0     5.8
+  exp_tmo               Cuong               228.9   431.5   1143.9    36.9   19.2   -15.6     -7.3   1.11   15.3    713  53.1     0     0.5
+  last                  Kyuhee              229.3   422.9   1996.6    37.3   19.4   -15.2     -7.1   1.32   24.0    512  64.6     1     5.8
+  exp_lat               Cuong               238.3   456.8   1061.2    46.3   24.1    -6.2     -3.5   1.05   26.3    908  57.8     0     6.0
+  best_fixed(hindsight) reference           244.5   430.7   3566.1    52.5   27.4     0.0     -1.0   2.20    0.0      0  45.7     0     0.2
+  best_fixed(train)     reference           246.9   482.9   3566.1    54.9   28.6     2.4      0.0   2.33    0.0      0  45.9     0     0.2
+  exp_lat_cvar          Cuong               252.1   582.6   1018.8    60.1   31.3     7.6      2.1   0.91   29.9   1358  48.1     0     5.8
+
+  [mobilenet_v3_large · all 5 folds · RTT 50 ms · best_fixed(train)=seed0_car:features2_4, seed1_car:features2_4, seed2_car:features2_4, seed3_car:features2_4, seed4_car:features2_4]
+  policy                owner                mean     p95      p99  dynReg   dyn% statReg vsTrain%  miss% sw/100 probes  det% delay  dec_us
+  oracle                reference           221.5   400.0   1018.8     0.0    0.0   -53.0    -20.0   0.00   22.7      0 100.0     0     5.8
+  exp_tmo               Cuong               258.2   461.5   1173.9    36.7   16.6   -16.3     -6.8   1.11   15.3    713  53.1     0     0.5
+  last                  Kyuhee              258.8   452.9   2026.6    37.4   16.9   -15.7     -6.6   1.32   24.0    513  64.6     1     5.8
+  exp_lat               Cuong               267.4   486.8   1091.2    46.0   20.8    -7.1     -3.4   1.05   26.3    908  57.8     0     5.9
+  best_fixed(hindsight) reference           274.5   450.2   3566.0    53.0   23.9     0.0     -0.9   2.18    0.0      0  45.2     0     0.2
+  best_fixed(train)     reference           276.9   512.9   3566.1    55.5   25.1     2.5      0.0   2.40    0.0      0  45.9     0     0.2
+  exp_lat_cvar          Cuong               280.8   612.6   1018.8    59.4   26.8     6.3      1.4   0.91   29.9   1358  48.1     0     6.0
+
+  [mobilenet_v3_large · all 5 folds · pooled over RTT [5.0, 20.0, 50.0]]
+  | Policy | Author | Pooled Mean (ms) | p99 (ms) | Dyn Regret% | Gain vs BF(train) | Gain vs BF(hind) | Miss% | Sw/100 | Replan p99 (us) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | oracle | Ref | 196.85 | 1018.8 | -0.00% | +21.88% | +21.12% | 0.00% | 22.72 | 5.8 |
+  | best_fixed(hindsight) | Ref | 249.55 | 3566.1 | +26.77% | +0.97% | +0.00% | 2.19% | 0.02 | 0.0 |
+  | best_fixed(train) | Ref | 251.98 | 3566.1 | +28.00% | -0.00% | -0.98% | 2.35% | 0.00 | 0.0 |
+  | exp_tmo | Cuong | 233.78 | 1143.9 | +18.76% | +7.22% | +6.32% | 1.11% | 15.28 | 0.5 |
+  | last | Kyuhee | 234.24 | 1996.6 | +18.99% | +7.04% | +6.13% | 1.32% | 23.99 | 5.8 |
+  | exp_lat | Cuong | 243.14 | 1067.6 | +23.51% | +3.51% | +2.57% | 1.05% | 26.34 | 6.0 |
+  | exp_lat_cvar | Cuong | 256.86 | 1018.8 | +30.48% | -1.94% | -2.93% | 0.90% | 29.94 | 5.9 |
