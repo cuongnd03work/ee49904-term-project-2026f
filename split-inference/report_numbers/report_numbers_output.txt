@@ -1,0 +1,26 @@
+== Setup / Q1: traces (row 0 dropped)
+traces 40, samples 17996, x3 RTTs 53988
+pooled median 28.8 Mb/s; p5-p95 5.1-58.8 Mb/s
+median per-trace lag-1 ACF 0.68
+median per-trace lag-30 ACF 0.22
+MobileNetV3 boundaries, Q1 reference cost model, RTT 20 ms: [0.974, 2.988, 11.178, 47.97]
+regime persistence: median 2 s, mean 4.2 s, single-sample visits 37%
+
+== Setup: monotonic stage profile
+earlier per-cut profile (profiles/resnet18.json), ResNet-18 device ms: {'layer4': 8.13, 'all_local': 6.29}
+NCHW mobilenet_v3_large: max stage spread (max/min) 1.19x at features0_2, median/min there 1.02
+NCHW resnet18: max stage spread (max/min) 1.26x at layer2, median/min there 1.01
+NHWC mobilenet_v3_large: max stage spread (max/min) 3.22x at features4_7, median/min there 1.06
+NHWC resnet18: max stage spread (max/min) 1.66x at layer4, median/min there 1.06
+
+== Ext A, cost of re-planning (R7): 30-fold runs re-pooled over the 25 non-bicycle folds
+C=5 ms: best fixed 271.7 ms; exp_tmo 251.8 ms (-7.35%, miss 3.53%), exp_lat 259.4 ms (-4.55%, miss 3.95%), exp_lat_cvar 277.3 ms (+2.03%, miss 5.65%); requests 564561
+C=20 ms: best fixed 271.7 ms; exp_tmo 254.9 ms (-6.22%, miss 3.43%), exp_lat 263.4 ms (-3.08%, miss 3.96%), exp_lat_cvar 282.4 ms (+3.93%, miss 5.76%); requests 564561
+C=50 ms: best fixed 271.7 ms; exp_tmo 260.8 ms (-4.02%, miss 3.26%), exp_lat 271.3 ms (-0.16%, miss 3.96%), exp_lat_cvar 292.3 ms (+7.56%, miss 5.84%); requests 564561
+
+== Ext A, per-fold comparison exp_tmo vs best fixed (R4, Exp. 1)
+folds 25
+mean lower 25
+miss lower 25
+p99 lower 15, p99 higher 0
+p95 higher 8
