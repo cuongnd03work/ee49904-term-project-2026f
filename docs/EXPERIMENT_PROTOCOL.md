@@ -6,10 +6,14 @@ This document records the exact, frozen experimental protocol used across all of
 
 ## 1. Frozen Profiles & Hardware Assumptions
 
-- **Default frozen profiles:** `profiles/nchw/{mobilenet_v3_large,resnet18}.json` (monotonic per-stage minima measured on Apple M5, PyTorch 2.8.0, fp32, NCHW, 4 threads, timestamp `2026-12-07T21:36:17`).
-  - `mobilenet_v3_large`: `all_local = 40.753 ms` (`1018.8 ms` at 25x device slowdown).
-  - `resnet18`: `all_local = 5.531 ms` (`138.3 ms` at 25x device slowdown).
-- **NHWC support:** Place `mobilenet_v3_large.json` and `resnet18.json` inside `profiles/nhwc/` and pass `--layout nhwc`.
+- **Frozen profiles (both layouts included by default):**
+  - `profiles/nchw/{mobilenet_v3_large,resnet18}.json` (monotonic per-stage minima measured on Apple M5, PyTorch 2.8.0, fp32, NCHW, 4 threads, timestamp `2026-12-07T21:36:17`):
+    - `mobilenet_v3_large`: `all_local = 40.753 ms` (`1018.8 ms` at 25x device slowdown).
+    - `resnet18`: `all_local = 5.531 ms` (`138.3 ms` at 25x device slowdown).
+  - `profiles/nhwc/{mobilenet_v3_large,resnet18}.json` (monotonic per-stage minima measured on Apple M5, PyTorch 2.8.0, fp32, NHWC `channels_last`, 4 threads, timestamp `2026-12-08T19:21:45`):
+    - `mobilenet_v3_large`: `all_local = 89.943 ms` (`2248.6 ms` at 25x device slowdown).
+    - `resnet18`: `all_local = 5.291 ms` (`132.3 ms` at 25x device slowdown).
+- **Layout selection:** Pass `--layout nchw` (default) or `--layout nhwc`.
 - **Re-profiling on new hardware:** Optional via `src/profiling/build_monotonic_profile.py`; never invoked by default so evaluation results are bit-for-bit reproducible on any CPU/OS.
 - **Scenario scaling (default):** `--ds 25.0 --ts 40.0` (25x slower edge device, 40x faster server).
 

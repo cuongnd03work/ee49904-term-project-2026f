@@ -90,7 +90,7 @@ def load_profile(profile_root: Path, layout: str, model: str) -> dict[str, Any]:
 
 
 class Scenario:
-    """Analytical latency model matching starter/run_trace_eval.py with unified timeout."""
+    """Analytical latency model with unified timeout and local-finish physics."""
 
     def __init__(
         self,

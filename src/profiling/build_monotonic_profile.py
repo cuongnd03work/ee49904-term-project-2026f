@@ -2,7 +2,7 @@
 """Optional hardware re-profiling script for building monotonic split profiles.
 
 By default, all official project evaluations use the frozen Apple M5 monotonic profiles
-in `profiles/nchw/` (and `profiles/nhwc/` when available) so results are bit-for-bit
+in `profiles/nchw/` and `profiles/nhwc/` so results are bit-for-bit
 reproducible on any machine. Run this script only when measuring a new hardware target.
 
 Usage:

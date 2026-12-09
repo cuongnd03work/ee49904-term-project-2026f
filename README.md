@@ -10,124 +10,153 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 
 ```text
 .
-├── README.md                              # Reproduction & server execution guide
+├── README.md                              # Setup, reproduction guide, and output overview
 ├── AI_USE_DISCLOSURE.md                   # Required generative-AI disclosure
 ├── NOTICE.md
-├── requirements.txt
+├── requirements.txt                       # Optional PyTorch dependencies (starter kit & re-profiling)
 ├── run_reproduce.py                       # One-command reproduction entrypoint
-├── starter/                               # Unmodified course starter kit
+├── starter/                               # Unmodified course starter kit (see starter/README.md)
 ├── data/traces/                           # 40 Belgian 4G/LTE traces (report_*.csv)
 ├── profiles/
 │   ├── nchw/                              # Frozen monotonic Apple M5 NCHW profiles (2026-12-07)
-│   └── nhwc/                              # Ready for frozen NHWC profiles (--layout nhwc)
+│   └── nhwc/                              # Frozen monotonic Apple M5 NHWC profiles (2026-12-08)
 ├── src/
-│   ├── profiling/build_monotonic_profile.py   # Optional re-profiling on a new machine
+│   ├── profiling/
+│   │   ├── build_monotonic_profile.py     # Optional per-stage re-profiling on a new device
+│   │   ├── freeze_profile.py              # Profile extraction helper
+│   │   └── measure_switch_cost.py         # Switch-cost measurement helper
 │   ├── policies/
 │   │   ├── cost_model.py                  # Unified latency, timeout+local-finish, per-step RTT
 │   │   └── cuong_policies.py              # exp_lat, exp_lat_cvar, exp_tmo (+ state serialization)
 │   └── evaluation/
-│       ├── metrics.py                     # All metrics matching docs/METRICS_GUIDE.md
+│       ├── metrics.py                     # All evaluation metrics (see docs/METRICS_GUIDE.md)
 │       ├── run_eval.py                    # Main LOMO+70/30 & LOMO evaluator
 │       ├── run_ablations.py               # Ablation suite A1–A5
 │       └── run_q1_regimes.py              # Exact Q1 regime boundary solver
+├── scripts/
+│   ├── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
+│   └── legacy/                            # Archived early standalone scripts
 ├── results/
-│   └── q1_q2/                             # Preserved Q1/Q2 live parity & switch-cost evidence
+│   └── q1_q2/                             # Exact Q1 boundaries, Q2 live parity, switch-cost measurements
 ├── docs/
 │   ├── METRICS_GUIDE.md                   # Exact formulas & definitions of every metric
 │   ├── EXPERIMENT_PROTOCOL.md             # Frozen protocol, 70/30 counts, clauses, ablations
 │   └── Q1_Q2_Q3_NOTES.md                  # Q1/Q2/Q3 synthesis & 7-slide workshop outline
 └── tests/
-    └── test_sanity.py                     # Unit tests (leakage, monotonicity, timeout, state reload)
+    └── test_sanity.py                     # Unit tests (monotonicity, leakage, timeout, state parity)
 ```
 
 ---
 
-## 2. Quickstart on Any New Machine (Frozen Profiles by Default)
+## 2. Environment Setup
 
-> **Important:** By default, **every evaluation command uses the frozen profiles stored in `profiles/<layout>/`** so results are identical across laptops and Linux servers regardless of host CPU speed. Simulator evaluation and unit tests require **Python 3.10+ stdlib only** (no GPU or PyTorch required unless you explicitly re-profile hardware).
+> **Default Frozen Profiles:** Every evaluation and ablation command loads the frozen monotonic profiles in `profiles/nchw/` and `profiles/nhwc/` by default, so all simulator results are bit-for-bit reproducible on any machine (Linux, macOS, or Windows) regardless of host CPU speed.
 
-### Step 1 — Clone & verify environment
+### Option A — Reproducing Official Evaluations, Ablations, Q1, & Tests (Python Stdlib Only)
+The entire evaluation, ablation, Q1 regime solver, and unit-test suite requires **Python 3.10+ standard library only** (no GPU or PyTorch installation needed):
+
 ```bash
 git clone https://github.com/cuongnd03work/ee49904-term-project-2026f.git
 cd ee49904-term-project-2026f
-python3 --version   # Python 3.10+
+
+# Create and activate a clean virtual environment (optional but recommended)
+python3 -m venv .venv
+source .venv/bin/activate        # Linux / macOS
+# .venv\Scripts\Activate.ps1     # Windows PowerShell
+
+python3 --version                # Confirm Python 3.10+
 ```
 
-### Step 2 — Run sanity tests (~1 second)
+### Option B — Running the Original Course Starter Kit (`starter/`) or Hardware Re-Profiling
+If you want to run the unmodified course starter kit (`split_bench.py`, `split_serve.py`, `smoke_test.sh`) or measure new profiles on a different machine, install PyTorch and torchvision:
+
 ```bash
-python3 -m unittest discover -s tests -v
+pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-### Step 3 — Fast smoke test (~10 seconds, 1 fold `car`, seed 0)
-```bash
-python3 run_reproduce.py --stage smoke
-```
-Outputs are written to `results/smoke_check/` (`report.md`, `summary_overall.csv`, `summary_by_fold.csv`, `per_trace_results.csv`, `tuned.json`, `model_states.json`, `run_config.json`, `run.log`).
+To run the original course starter kit directly (benchmarking, live loopback harness, and starter smoke test), follow the official instructions in [`starter/README.md`](starter/README.md).
 
 ---
 
-## 3. Running Official Experiments on a Server (Linux / `ROSE`)
+## 3. Quick Verification
 
-All defaults match the frozen team protocol:
-- **Profiles:** `profiles/nchw/` (frozen 2026-12-07 Apple M5 monotonic profiles; pass `--layout nhwc` once NHWC profiles are placed in `profiles/nhwc/`)
-- **Scenario:** `--ds 25.0 --ts 40.0`
-- **Traces:** 40 Belgian 4G/LTE traces with **row 0 dropped by default** (`no_row0`)
-- **RTT:** reads per-step `rtt_ms` directly from trace CSV if present; otherwise sweeps `5, 20, 50 ms`
-- **Timeout:** ON with local finish by default (`max(250 ms, 2.5 * T_all_local)`)
-- **Split:** `LOMO + 70/30` across 5 seeds (`0..4`) × 5 non-bicycle modes (`bus, car, foot, train, tram`) = **25 folds** (`bicycle` stays 1 train / 1 test in the 70/30 seen-mode pool)
-- **Policies:** `exp_lat`, `exp_lat_cvar`, `exp_tmo` + `oracle`, `best_fixed(train)`, `best_fixed(hindsight)`
-
-### Recommended server execution commands
 ```bash
-# 1. Exact Q1 regime boundaries (< 1 s) -> results/q1_q2/q1_boundaries_frozen.md
-python3 run_reproduce.py --stage q1
+# 1. Run all sanity & reproducibility unit tests (~1 s)
+python3 -m unittest discover -s tests -v
 
-# 2. Official Main Evaluation (25 folds, both models, NCHW) -> results/main_lomo7030_nchw/
-python3 run_reproduce.py --stage main --layout nchw --workers 8
-
-# 3. Official Ablation Suite (A1 no-probe, A2 no-timeout, A3 no-local-finish,
-#    A4 switch-cost C=0/5/10/20/50, A5 w-sweep) -> results/ablations/nchw/
-python3 run_reproduce.py --stage ablations --layout nchw --workers 8
-
-# Or run the entire suite in one command:
-python3 run_reproduce.py --stage all --layout nchw --workers 8
+# 2. Fast end-to-end smoke check (1 fold: car, seed 0, MobileNetV3, ~15–30 s)
+python3 run_reproduce.py --stage smoke
 ```
 
-### Useful targeted commands
+---
+
+## 4. Reproducing All Official Experiments
+
+All commands default to the frozen team protocol:
+- **Profiles:** Frozen monotonic Apple M5 profiles for both `nchw` (`profiles/nchw/`, measured `2026-12-07`) and `nhwc` (`profiles/nhwc/`, measured `2026-12-08`)
+- **Scenario:** `--ds 25.0 --ts 40.0` (25x device slowdown / 40x server tail speedup)
+- **Traces:** 40 Belgian 4G/LTE traces with **row 0 dropped by default** (`no_row0`)
+- **RTT:** Reads per-step `rtt_ms` directly from trace CSV when present; otherwise sweeps `5, 20, 50 ms`
+- **Timeout:** Enabled with local finish by default (`max(250 ms, 2.5 * T_all_local)`)
+- **Split:** `LOMO + 70/30` across 5 seeds (`0..4`) × 5 non-bicycle modes (`bus, car, foot, train, tram`) = **25 folds** (`bicycle` remains 1 train / 1 test in the 70/30 seen-mode pool)
+- **Policies:** `exp_lat`, `exp_lat_cvar`, `exp_tmo` alongside `oracle`, `best_fixed(train)`, and `best_fixed(hindsight)`
+
+### Full reproduction commands (adjust `--workers` to your CPU core count)
 ```bash
-# Run a single best-performing mode (e.g., car or train) across all 5 seeds:
+# 1. Exact Q1 regime boundaries for both NCHW and NHWC (< 1 s)
+#    -> results/q1_q2/q1_boundaries_frozen.md
+python3 run_reproduce.py --stage q1
+
+# 2. Official Main Evaluation (25 folds, both models)
+#    -> results/main_lomo7030_nchw/ and results/main_lomo7030_nhwc/
+python3 run_reproduce.py --stage main --layout nchw --workers 8
+python3 run_reproduce.py --stage main --layout nhwc --workers 8
+
+# 3. Official Ablation Suite (A1 no-probe, A2 no-timeout, A3 no-local-finish,
+#    A4 switch-cost C=0/5/10/20/50, A5 w-sweep)
+#    -> results/ablations/nchw/ and results/ablations/nhwc/
+python3 run_reproduce.py --stage ablations --layout nchw --workers 8
+python3 run_reproduce.py --stage ablations --layout nhwc --workers 8
+
+# Or run Q1 + Main + Ablations for a layout in one command:
+python3 run_reproduce.py --stage all --layout nchw --workers 8
+python3 run_reproduce.py --stage all --layout nhwc --workers 8
+```
+
+### Targeted commands
+```bash
+# Run a single unseen mode (e.g., car or train) across all 5 seeds:
 python3 src/evaluation/run_eval.py --layout nchw --modes car --seeds 0,1,2,3,4 --workers 8
 
 # Run specific ablations only (e.g., A4 switch-cost and A5 w-sweep):
 python3 src/evaluation/run_ablations.py --layout nchw --which A4,A5 --workers 8
-
-# Run NHWC once profiles/nhwc/{mobilenet_v3_large,resnet18}.json are added:
-python3 run_reproduce.py --stage all --layout nhwc --workers 8
+python3 src/evaluation/run_ablations.py --layout nhwc --which A4,A5 --workers 8
 ```
 
 ---
 
-## 4. Understanding Output Files
+## 5. Output Files
 
-Every run writes a self-contained directory containing:
+Every evaluation writes a self-contained output directory:
 
 | File | Description |
 |---|---|
-| `report.md` | Human-readable Markdown summary: overall pooled table, unseen vs seen-30% breakdown, per-mode comparison + best non-bicycle mode spotlight, complete cut-point selection counts/percentages, and `best_fixed` cut distribution. |
+| `report.md` | Markdown evaluation summary: overall pooled table, unseen vs seen-30% breakdown, per-mode comparison + best non-bicycle mode spotlight, cut-point selection counts/percentages, and `best_fixed` cut distribution. |
 | `summary_overall.csv` | Aggregated metrics across `all_folds`, `unseen_mode`, `seen_mode_30`, `mode:<m>`, and `seed:<s>` (both pooled and per-RTT), including JSON cut counts and shares. |
-| `summary_by_fold.csv` | Per-fold pooled metrics and selected hyperparameters. |
+| `summary_by_fold.csv` | Per-fold pooled metrics and tuned hyperparameters. |
 | `per_trace_results.csv` | Per-trace metrics for every `(model, layout, fold, trace, rtt, policy)` including `best_fixed_train_cut`, `best_fixed_hindsight_cut`, `cuts_count_json`, and `cuts_pct_json`. |
 | `tuned.json` | Selected hyperparameters (`n_bins`, `tail_weight`, `probe_every`), `best_fixed_train`, and exact train/test trace lists per fold. |
 | `model_states.json` | Fitted quantile bin edges and conditional distributions per fold/policy for instant zero-refit reloading. |
-| `run_config.json` & `run.log` | Exact CLI flags, profile SHA-256 checksums, git commit hash, and full console log. |
+| `run_config.json` & `run.log` | Exact CLI flags, profile SHA-256 checksums, git commit hash, and full execution log. |
 
-See [`docs/METRICS_GUIDE.md`](docs/METRICS_GUIDE.md) for exact mathematical definitions of every metric and [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) for full protocol details.
+See [`docs/METRICS_GUIDE.md`](docs/METRICS_GUIDE.md) for exact mathematical definitions of every metric and [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) for the complete protocol.
 
 ---
 
-## 5. Optional: Re-Profiling on a New Device
+## 6. Optional: Re-Profiling on a New Device
 
-Only needed if you want to measure new stage latencies on different hardware (requires PyTorch & torchvision; see `requirements.txt`):
+Only needed if you wish to measure new stage profiles on different hardware (requires Option B environment with PyTorch):
 
 ```bash
 python3 src/profiling/build_monotonic_profile.py --layout nchw --threads 4 --repeats 20

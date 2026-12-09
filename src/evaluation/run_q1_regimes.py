@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact analytical Q1 bandwidth regime boundary solver on frozen profiles.
 
-For each available layout (`nchw`, and `nhwc` once present) and model (`mobilenet_v3_large`,
+For each layout (`nchw`, `nhwc`) and model (`mobilenet_v3_large`,
 `resnet18`), computes the exact bandwidth crossover thresholds where the optimal split point
 transitions under 25x device slowdown / 40x tail speedup across RTT in {5, 20, 50} ms.
 """

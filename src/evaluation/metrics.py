@@ -11,7 +11,7 @@ from typing import Any
 
 
 def percentile(sorted_vals: list[float], p: float) -> float:
-    """Nearest-rank percentile matching starter/run_trace_eval.py."""
+    """Nearest-rank percentile matching the team evaluation convention."""
     if not sorted_vals:
         return 0.0
     idx = min(len(sorted_vals) - 1, max(0, int(round((p / 100.0) * (len(sorted_vals) - 1)))))

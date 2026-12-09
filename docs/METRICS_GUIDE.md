@@ -14,7 +14,7 @@ per-switch penalty $C$) over $N$ evaluated requests, sorted as $L_{(1)} \le \dot
 | Metric | Column Name | Formula | Unit | Interpretation |
 |---|---|---|---|---|
 | **Mean Latency** | `mean_ms` | $\frac{1}{N} \sum_{t=1}^{N} L_t$ | ms | Primary average-case performance indicator (lower is better). |
-| **Median Latency (p50)** | `p50_ms` | $L_{(i)},\; i = \text{round}(0.50 \cdot (N-1))$ | ms | Typical request latency (nearest-rank quantile matching `starter/run_trace_eval.py`). |
+| **Median Latency (p50)** | `p50_ms` | $L_{(i)},\; i = \text{round}(0.50 \cdot (N-1))$ | ms | Typical request latency (nearest-rank quantile). |
 | **95th Percentile (p95)** | `p95_ms` | $L_{(i)},\; i = \text{round}(0.95 \cdot (N-1))$ | ms | Near-tail latency; exposes how often conservative fallback stays on `all_local`. |
 | **99th Percentile (p99)** | `p99_ms` | $L_{(i)},\; i = \text{round}(0.99 \cdot (N-1))$ | ms | Extreme-tail latency (Acceptance Clause 2 target; lower is better). |
 | **Worst-Case Latency (Max)** | `max_ms` | $L_{(N)}$ | ms | Worst single request observed across the evaluated sequence. Under `timeout + local_finish`, bounded by $T_{\text{dev}} + T_{\text{ser}} + T_{\text{tmo}} + (T_{\text{local}} - T_{\text{dev}})$. |

@@ -305,7 +305,7 @@ def write_report_md(
     split_orders: dict[str, list[str]],
     policy_specs: list[str],
 ) -> None:
-    """Write a clean, human-readable Markdown report summarizing all results."""
+    """Write a structured Markdown evaluation summary report."""
     lines: list[str] = [
         "# Adaptive Split Inference — Evaluation Report",
         "",
