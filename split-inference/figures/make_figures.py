@@ -56,15 +56,14 @@ def latest(pattern):
 
 # ---------------------------------------------------------------- fig 1
 def fig1():
-    from run_q1_regimes import envelope, lines_from_bench
-    folder = latest("q1_regimes/results/q1_*")
-    path = folder / "bench_NCHW.csv"
+    # Q1 paper model (numel x 4 bytes, no ser/deser, no header) on the frozen NCHW profile,
+    # i.e. the "Q1 paper model" column of run_q1_q2_regimes.py / q2_item4_frozen.py
+    from run_q1_regimes import envelope
+    from q2_item4_frozen import PROF, lines
     rtt = 20.0
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.3))
     for ax, model, title in zip(axes, ("mobilenet_v3_large", "resnet18"), ("MobileNetV3-Large", "ResNet-18")):
-        L = lines_from_bench(path, model, rtt)
-        cuts = {c: (v["dev"] + v["rem"] + (rtt if c != "all_local" else 0.0), v["bytes"] * 8 / 1000 if c != "all_local" else 0.0)
-                for c, v in L.items()}
+        cuts = lines(model, "NCHW", rtt, set(), None)
         bws = [0.1 * (10000 ** (i / 400)) for i in range(401)]
         for j, (c, (C, k)) in enumerate(cuts.items()):
             ax.plot(bws, [C + k / b for b in bws], color=SERIES[j % 8], lw=1.0, label=c)
@@ -73,21 +72,21 @@ def fig1():
         bnds, _, _ = envelope(cuts, rtt)
         for x, _, _ in bnds:
             ax.axvline(x, color=INK2, lw=0.7, ls="--")
-            ax.annotate(f"{x:.3g}", (x, 1.0), xycoords=("data", "axes fraction"), ha="center", va="bottom",
+            ax.annotate(f"{x:.2f}" if x < 10 else f"{x:.1f}", (x, 1.0), xycoords=("data", "axes fraction"), ha="center", va="bottom",
                         fontsize=6.5, color=INK2)
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_xlim(0.1, 1000); ax.set_ylim(30, 30000)
         ax.set_xlabel("bandwidth (Mb/s)"); ax.set_title(title, pad=10, loc="left")
-        ax.legend(loc="upper right", ncol=1, handlelength=1.4)
+        ax.legend(loc="upper right", ncol=2, handlelength=1.2, fontsize=5.8, columnspacing=0.8,
+                  labelspacing=0.25, frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
     axes[0].set_ylabel("predicted latency (ms)")
-    fig.suptitle("Q1: latency per cut, 25x device / 40x server, RTT 20 ms (kit split_bench, NCHW). "
-                 "Dashed lines = regime boundaries (Mb/s)", fontsize=7.5, color=INK2, y=1.04)
-    save(fig, "fig1_q1_envelope", [path])
+    save(fig, "fig1_q1_envelope", [PROF["NCHW"] / f"{m}.json" for m in ("mobilenet_v3_large", "resnet18")])
 
 
 # ---------------------------------------------------------------- fig 2
-FINAL = {"exp_lat_cvar": SERIES[0], "exp_lat": SERIES[1], "adaptive_p1": SERIES[2]}
+FINAL = {"exp_tmo": SERIES[0], "exp_lat_cvar": SERIES[1], "exp_lat": SERIES[2], "adaptive_p1": SERIES[3], "ema": SERIES[4]}
 REFS = ("oracle", "best_fixed(train)")
+LIVE_POL = "exp_tmo"   # policy drawn in the live timeline (fig5)
 
 
 def pooled(summary, model):
@@ -139,7 +138,8 @@ def fig3():
             ax.plot(Cs, ys, color=MUTED, ls="--", lw=1.2, label="best_fixed(train)")
         ax.set_xticks(Cs); ax.set_xlabel("switch cost C per cut change (ms)"); ax.set_ylabel(lab)
     axes[0].legend(loc="upper left")
-    axes[1].annotate("best_fixed(train) p99 = 3686.8 at every C", (0.02, 0.96), xycoords="axes fraction",
+    bf99 = float(data[Cs[0]]["best_fixed(train)"]["p99_ms"])
+    axes[1].annotate(f"best_fixed(train) p99 = {bf99:.1f} at every C", (0.02, 0.96), xycoords="axes fraction",
                      fontsize=6.5, color=INK2, va="top")
     fig.suptitle("Switch-cost sensitivity, Exp 1, MobileNetV3-Large, all folds. Measured partition switch: "
                  "preload <=0.7 ms, reload 6-14 ms, recompile 53-209 ms", fontsize=7.5, color=INK2, y=1.03)
@@ -180,19 +180,19 @@ def fig5():
         print("fig5_live_timeline: skipped (no live_policy run yet)"); return
     rows = list(csv.DictReader(open(folder / "steps.csv")))
     tr = sorted({r["trace"] for r in rows})[0]
-    g = {p: [r for r in rows if r["policy"] == p and r["trace"] == tr] for p in ("oracle(model)", "exp_lat_cvar")}
+    g = {p: [r for r in rows if r["policy"] == p and r["trace"] == tr] for p in ("oracle(model)", LIVE_POL)}
     order = ["all_local", "features13_17", "features7_13", "features4_7", "features2_4", "features0_2", "input"]
     fig, axes = plt.subplots(3, 1, figsize=(7.0, 4.6), sharex=True, gridspec_kw={"height_ratios": [1, 1.2, 1.2]})
-    steps = [int(r["step"]) for r in g["exp_lat_cvar"]]
-    axes[0].step(steps, [float(r["bw_mbps"]) for r in g["exp_lat_cvar"]], where="post", color=INK2, lw=1.2)
+    steps = [int(r["step"]) for r in g[LIVE_POL]]
+    axes[0].step(steps, [float(r["bw_mbps"]) for r in g[LIVE_POL]], where="post", color=INK2, lw=1.2)
     axes[0].set_ylabel("bandwidth\n(Mb/s)")
-    for j, p in enumerate(("oracle(model)", "exp_lat_cvar")):
+    for j, p in enumerate(("oracle(model)", LIVE_POL)):
         axes[1].step([int(r["step"]) for r in g[p]], [order.index(r["cut"]) + (0.12 if j else -0.12) for r in g[p]],
                      where="post", color=(INK if j == 0 else SERIES[0]), lw=1.4, label=p)
     axes[1].set_yticks(range(len(order))); axes[1].set_yticklabels(order, fontsize=6.5)
     axes[1].set_ylabel("cut"); axes[1].legend(loc="upper right", ncol=2)
-    axes[2].plot(steps, [float(r["measured_ms"]) for r in g["exp_lat_cvar"]], color=SERIES[0], lw=1.4, label="exp_lat_cvar measured (live)")
-    axes[2].plot(steps, [float(r["predicted_ms"]) for r in g["exp_lat_cvar"]], color=MUTED, lw=1.2, ls="--", label="scenario-model prediction")
+    axes[2].plot(steps, [float(r["measured_ms"]) for r in g[LIVE_POL]], color=SERIES[0], lw=1.4, label=f"{LIVE_POL} measured (live)")
+    axes[2].plot(steps, [float(r["predicted_ms"]) for r in g[LIVE_POL]], color=MUTED, lw=1.2, ls="--", label="scenario-model prediction")
     axes[2].set_yscale("log"); axes[2].set_ylabel("latency (ms)"); axes[2].set_xlabel("request (1 per trace second)")
     axes[2].legend(loc="upper right")
     meta = json.loads((folder / "meta.json").read_text())
