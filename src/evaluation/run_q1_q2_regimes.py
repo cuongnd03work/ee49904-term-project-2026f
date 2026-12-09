@@ -104,7 +104,7 @@ def solve_lines(lines: list[tuple[float, float, str]]) -> list[dict[str, Any]]:
 # ------------------------------------------------------------------ measured live terms
 def measured_terms(run_dir: Path) -> dict[str, Any]:
     """Unmodelled terms from the Q2 live records (offloading requests only)."""
-    rs = [json.loads(line) for p in sorted(run_dir.glob("*.jsonl")) for line in p.open(encoding="utf-8")]
+    rs = [json.loads(line) for p in sorted(run_dir.rglob("*.jsonl")) for line in p.open(encoding="utf-8")]
     off = [r for r in rs if r["bytes_predicted"]]
     if not off:
         raise FileNotFoundError(f"No Q2 live records (*.jsonl) with offloading requests in {run_dir}")
