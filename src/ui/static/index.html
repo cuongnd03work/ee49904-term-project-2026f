@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EE49904 — Adaptive Split Inference Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Control Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">S1-2</div>
+        <div>
+          <h1>Split Inference</h1>
+          <p>EE49904 Brief 2 · Extension A</p>
+        </div>
+      </div>
+
+      <section class="ctrl-group">
+        <h2>Model &amp; Layout</h2>
+        <div class="row-2">
+          <label>
+            <span>Model</span>
+            <select id="selModel">
+              <option value="mobilenet_v3_large">MobileNetV3-Large</option>
+              <option value="resnet18">ResNet-18</option>
+            </select>
+          </label>
+          <label>
+            <span>Layout</span>
+            <select id="selLayout">
+              <option value="nchw">NCHW</option>
+              <option value="nhwc">NHWC</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="ctrl-group">
+        <h2>Bandwidth Trace</h2>
+        <label>
+          <span>Belgian 4G/LTE Trace (40 files)</span>
+          <select id="selTrace"></select>
+        </label>
+        <div class="custom-upload-row">
+          <label class="file-btn">
+            <input type="file" id="fileCustomCsv" accept=".csv,.txt" hidden />
+            Upload Custom CSV
+          </label>
+          <button id="btnClearCustom" class="btn-ghost hidden" type="button">Clear</button>
+        </div>
+        <div id="customTraceBadge" class="badge-info hidden"></div>
+      </section>
+
+      <section class="ctrl-group">
+        <h2>Scenario &amp; Mechanisms</h2>
+        <div class="row-3">
+          <label>
+            <span>RTT (ms)</span>
+            <input id="inpRtt" type="number" step="1" min="0" value="20" />
+          </label>
+          <label>
+            <span>Dev Slow (x)</span>
+            <input id="inpDs" type="number" step="1" min="1" value="25" />
+          </label>
+          <label>
+            <span>Srv Speed (x)</span>
+            <input id="inpTs" type="number" step="1" min="1" value="40" />
+          </label>
+        </div>
+        <div class="row-2">
+          <label>
+            <span>Switch Cost (ms)</span>
+            <input id="inpSw" type="number" step="1" min="0" value="0" />
+          </label>
+          <label>
+            <span>exp_tmo Risk w</span>
+            <input id="inpW" type="number" step="0.01" min="0" max="0.5" value="0.05" />
+          </label>
+        </div>
+        <div class="checks">
+          <label class="chk"><input id="chkDropRow0" type="checkbox" checked /> Drop Row 0 (no_row0)</label>
+          <label class="chk"><input id="chkTimeout" type="checkbox" checked /> Hard Timeout (2.5x local)</label>
+          <label class="chk"><input id="chkLocalFinish" type="checkbox" checked /> Local Finish Fallback</label>
+        </div>
+      </section>
+
+      <section class="ctrl-group">
+        <h2>Compare Policies</h2>
+        <div class="row-2">
+          <label>
+            <span>Primary</span>
+            <select id="selPrimary">
+              <option value="exp_tmo" selected>exp_tmo</option>
+              <option value="exp_lat">exp_lat</option>
+              <option value="exp_lat_cvar">exp_lat_cvar</option>
+              <option value="oracle">oracle</option>
+              <option value="best_fixed(train)">best_fixed(train)</option>
+            </select>
+          </label>
+          <label>
+            <span>Compare</span>
+            <select id="selCompare">
+              <option value="best_fixed(train)" selected>best_fixed(train)</option>
+              <option value="oracle">oracle</option>
+              <option value="exp_lat">exp_lat</option>
+              <option value="exp_lat_cvar">exp_lat_cvar</option>
+              <option value="best_fixed(hindsight)">best_fixed(hindsight)</option>
+            </select>
+          </label>
+        </div>
+        <button id="btnRun" class="btn-primary" type="button">Run Evaluation</button>
+      </section>
+
+      <section class="ctrl-group meta-box" id="metaBox">
+        <div class="meta-line"><span>State Source</span><strong id="metaState">—</strong></div>
+        <div class="meta-line"><span>All-Local SLA</span><strong id="metaLocal">—</strong></div>
+        <div class="meta-line"><span>Timeout Cap</span><strong id="metaTmo">—</strong></div>
+        <div class="meta-line"><span>BF(train) Cut</span><strong id="metaBfTrain">—</strong></div>
+        <div class="meta-line"><span>BF(hindsight)</span><strong id="metaBfHind">—</strong></div>
+      </section>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <nav class="tabs">
+          <button class="tab active" data-tab="studio" type="button">1. Live Split Studio</button>
+          <button class="tab" data-tab="scorecard" type="button">2. Scorecard &amp; Cut Usage</button>
+          <button class="tab" data-tab="results" type="button">3. Official Results &amp; Q1</button>
+        </nav>
+        <div class="status-pill" id="statusPill">Ready</div>
+      </header>
+
+      <!-- TAB 1: LIVE SPLIT STUDIO -->
+      <section class="tab-panel active" id="tab-studio">
+        <div class="card playback-bar">
+          <div class="pb-left">
+            <button id="btnPlay" class="btn-primary btn-sm" type="button">Play</button>
+            <button id="btnPrev" class="btn-ghost btn-sm" type="button">-1</button>
+            <button id="btnNext" class="btn-ghost btn-sm" type="button">+1</button>
+            <button id="btnReset" class="btn-ghost btn-sm" type="button">Reset</button>
+            <select id="selHz" class="select-sm">
+              <option value="1">1 Hz</option>
+              <option value="2">2 Hz</option>
+              <option value="4" selected>4 Hz</option>
+              <option value="8">8 Hz</option>
+              <option value="16">16 Hz</option>
+            </select>
+          </div>
+          <div class="pb-scrub">
+            <input id="scrubber" type="range" min="0" max="100" value="0" />
+            <span id="stepReadout" class="mono">t = 0 / 0</span>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="kpiStrip"></div>
+
+        <!-- Animated Dual-Lane DNN Pipeline -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Live DNN Split-Pipeline Schematic</h3>
+            <div class="legend-inline">
+              <span><i class="dot dot-dev"></i>Device</span>
+              <span><i class="dot dot-cut"></i>Active Split Cut</span>
+              <span><i class="dot dot-srv"></i>Server</span>
+              <span><i class="dot dot-probe"></i>Probe</span>
+              <span><i class="dot dot-tmo"></i>Timeout + Local Finish</span>
+            </div>
+          </div>
+          <div id="pipelineContainer" class="pipeline-lanes"></div>
+        </div>
+
+        <!-- Step Breakdown Bar -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Step <span id="bdStepIdx">0</span> Latency Breakdown (<span id="bdPolLabel">exp_tmo</span> vs <span id="bdCmpLabel">best_fixed(train)</span>)</h3>
+            <span class="mono muted" id="bdSummaryText"></span>
+          </div>
+          <div id="breakdownContainer" class="breakdown-wrap"></div>
+        </div>
+
+        <!-- 3 Synchronized Charts -->
+        <div class="charts-stack">
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Bandwidth Timeline (Mb/s) &amp; Exact Q1 Regime Boundaries</h3>
+              <span class="muted small">Click anywhere on a chart to jump to step t</span>
+            </div>
+            <canvas id="chartBw" height="150"></canvas>
+          </div>
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Cut-Point Trajectory (Primary vs Oracle vs Compare)</h3>
+              <div class="legend-inline">
+                <span><i class="dot dot-p"></i>Primary</span>
+                <span><i class="dot dot-o"></i>Oracle</span>
+                <span><i class="dot dot-c"></i>Compare</span>
+              </div>
+            </div>
+            <canvas id="chartCut" height="165"></canvas>
+          </div>
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Per-Request Latency (ms) vs All-Local Deadline</h3>
+              <div class="legend-inline">
+                <span><i class="dot dot-p"></i>Primary</span>
+                <span><i class="dot dot-c"></i>Compare</span>
+                <span><i class="dot dot-sla"></i>All-Local SLA</span>
+              </div>
+            </div>
+            <canvas id="chartLat" height="160"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCORECARD & CUT USAGE -->
+      <section class="tab-panel" id="tab-scorecard">
+        <div class="card">
+          <div class="card-head">
+            <h3>Complete 6-Policy Scorecard (Selected Trace)</h3>
+            <span class="mono muted" id="scTraceSubtitle"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="tblScorecard"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Cut-Point Selection Counts &amp; Shares Across Trace</h3>
+            <span class="muted small">Shows how often each policy selects every candidate split point</span>
+          </div>
+          <div id="cutDistBars" class="cut-bars-wrap"></div>
+          <div class="table-wrap" style="margin-top: 12px;">
+            <table id="tblCutCounts"></table>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3>Latency CDF (Cumulative Distribution Function)</h3>
+            <div class="legend-inline">
+              <span><i class="dot dot-o"></i>oracle</span>
+              <span><i class="dot dot-p"></i>exp_tmo</span>
+              <span><i class="dot dot-lat"></i>exp_lat</span>
+              <span><i class="dot dot-cvar"></i>exp_lat_cvar</span>
+              <span><i class="dot dot-c"></i>best_fixed(train)</span>
+            </div>
+          </div>
+          <canvas id="chartCdf" height="230"></canvas>
+        </div>
+      </section>
+
+      <!-- TAB 3: OFFICIAL RESULTS & Q1 REGIMES -->
+      <section class="tab-panel" id="tab-results">
+        <div class="card">
+          <div class="card-head">
+            <h3>Q1 Exact Bandwidth Regime Boundaries (Frozen Profiles)</h3>
+            <div class="pb-left">
+              <select id="selResLayout" class="select-sm">
+                <option value="nchw" selected>Layout: NCHW</option>
+                <option value="nhwc">Layout: NHWC</option>
+              </select>
+              <button id="btnRefreshRes" class="btn-ghost btn-sm" type="button">Refresh Results</button>
+            </div>
+          </div>
+          <div id="q1Panel" class="q1-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Official 25-Fold LOMO + 70/30 Summary (Pooled RTT 5/20/50 ms)</h3>
+            <span class="muted small" id="resStatusNote"></span>
+          </div>
+          <div id="officialOverallWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Per-Fold Ranking (Sorted by Gain vs best_fixed(train))</h3>
+            <select id="selFoldPolicy" class="select-sm">
+              <option value="exp_tmo" selected>exp_tmo</option>
+              <option value="exp_lat">exp_lat</option>
+              <option value="exp_lat_cvar">exp_lat_cvar</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table id="tblFoldRank"></table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

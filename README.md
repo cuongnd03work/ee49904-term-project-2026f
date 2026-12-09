@@ -26,11 +26,15 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 │   ├── policies/
 │   │   ├── cost_model.py                  # Unified latency, timeout+local-finish, per-step RTT
 │   │   └── cuong_policies.py              # exp_lat, exp_lat_cvar, exp_tmo (+ state serialization)
-│   └── evaluation/
-│       ├── metrics.py                     # All evaluation metrics (see docs/METRICS_GUIDE.md)
-│       ├── run_eval.py                    # Main LOMO+70/30 & LOMO evaluator
-│       ├── run_ablations.py               # Ablation suite A1–A5
-│       └── run_q1_q2_regimes.py           # Exact Q1 boundaries (paper model + frozen profile) and Q2 item 4 corrections
+│   ├── evaluation/
+│   │   ├── metrics.py                     # All evaluation metrics (see docs/METRICS_GUIDE.md)
+│   │   ├── run_eval.py                    # Main LOMO+70/30 & LOMO evaluator
+│   │   ├── run_ablations.py               # Ablation suite A1–A5
+│   │   └── run_q1_q2_regimes.py           # Exact Q1 boundaries (paper model + frozen profile) and Q2 item 4 corrections
+│   └── ui/
+│       ├── server.py                      # Zero-dependency offline HTTP server
+│       ├── runner.py                      # Single-trace & custom-CSV simulation backend
+│       └── static/                        # Offline HTML/CSS/JS Workshop workbench
 ├── scripts/
 │   └── prepare_belgian_traces.py          # Converts raw Belgian 4G/LTE logs into CSV traces
 ├── results/
@@ -38,9 +42,10 @@ Reproducible codebase for **Brief 2 (Split Inference)** covering **Q1** (analyti
 ├── docs/
 │   ├── METRICS_GUIDE.md                   # Exact formulas & definitions of every metric
 │   ├── EXPERIMENT_PROTOCOL.md             # Frozen protocol, 70/30 counts, clauses, ablations
-│   └── Q1_Q2_Q3_NOTES.md                  # Q1/Q2/Q3 synthesis & 7-slide workshop outline
+│   ├── Q1_Q2_Q3_NOTES.md                  # Q1/Q2/Q3 synthesis & 7-slide workshop outline
+│   └── UI_DESIGN_PLAN.md                  # Offline Workshop UI architecture & feature guide
 └── tests/
-    └── test_sanity.py                     # Unit tests (monotonicity, leakage, timeout, state parity)
+    └── test_sanity.py                     # Unit tests (monotonicity, leakage, timeout, state parity, UI)
 ```
 
 ---
@@ -154,7 +159,20 @@ See [`docs/METRICS_GUIDE.md`](docs/METRICS_GUIDE.md) for exact mathematical defi
 
 ---
 
-## 6. Optional: Re-Profiling on a New Device
+## 6. Interactive Offline Workshop UI
+
+Launch the self-contained, 100% offline web workbench (Python standard library only, no external CDNs) to test any of the 40 Belgian 4G/LTE traces or upload a custom CSV trace, animate DNN split decisions step by step, inspect cut-point usage distributions and latency CDFs, and browse official saved results:
+
+```bash
+python3 -m src.ui.server --host 127.0.0.1 --port 8080
+# Open http://127.0.0.1:8080 in your browser
+```
+
+When official main results (`results/main_lomo7030_<layout>/model_states.json`) are present, the UI automatically loads a frozen fold in which the selected trace was held out as test (zero leakage); otherwise it performs an on-the-fly leak-free fit on the remaining traces. See [`docs/UI_DESIGN_PLAN.md`](docs/UI_DESIGN_PLAN.md) for full UI architecture details.
+
+---
+
+## 7. Optional: Re-Profiling on a New Device
 
 Only needed if you wish to measure new stage profiles on different hardware (requires Option B environment with PyTorch):
 

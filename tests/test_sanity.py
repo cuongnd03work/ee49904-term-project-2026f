@@ -145,5 +145,51 @@ class TestCostModelAndPolicies(unittest.TestCase):
         self.assertEqual(st["switch_count"], 2)
 
 
+class TestOfflineUI(unittest.TestCase):
+    def test_ui_catalog_belgian_run_and_custom_csv(self) -> None:
+        from src.ui.runner import list_catalog, run_ui_experiment
+
+        cat = list_catalog()
+        self.assertEqual(len(cat["traces"]), 40)
+        self.assertEqual(cat["models"], ["mobilenet_v3_large", "resnet18"])
+        self.assertIn("nchw", cat["layouts"])
+        self.assertIn("nhwc", cat["layouts"])
+
+        res = run_ui_experiment(
+            {
+                "model": "mobilenet_v3_large",
+                "layout": "nchw",
+                "trace_name": "report_car_0008.csv",
+                "rtt_ms": 20.0,
+                "ds": 25.0,
+                "ts": 40.0,
+            }
+        )
+        self.assertEqual(set(res["scorecard"].keys()), {
+            "oracle",
+            "best_fixed(train)",
+            "best_fixed(hindsight)",
+            "exp_lat",
+            "exp_lat_cvar",
+            "exp_tmo",
+        })
+        self.assertGreater(res["meta"]["steps"], 100)
+        self.assertEqual(len(res["timelines"]["exp_tmo"]), res["meta"]["steps"])
+
+        custom = "elapsed_s,bw_mbps,rtt_ms\n0.0,1.0,10.0\n1.0,45.0,12.0\n2.0,0.4,50.0\n3.0,30.0,18.0\n"
+        cres = run_ui_experiment(
+            {
+                "model": "mobilenet_v3_large",
+                "layout": "nhwc",
+                "custom_csv": custom,
+                "custom_name": "demo.csv",
+                "drop_row0": True,
+            }
+        )
+        self.assertEqual(cres["meta"]["trace_name"], "demo.csv")
+        self.assertEqual(cres["meta"]["steps"], 3)
+        self.assertTrue(cres["meta"]["has_rtt_column"])
+
+
 if __name__ == "__main__":
     unittest.main()
